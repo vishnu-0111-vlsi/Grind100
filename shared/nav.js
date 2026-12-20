@@ -30,6 +30,25 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    // Safety net: rewrite any leftover # bottom-nav links
+    if (inMobile()) {
+      const map = {
+        Dashboard: "index.html",
+        Syllabus: "syllabus-tree.html",
+        Planner: "adaptive-planner.html",
+        Mentor: "mentor-mode.html",
+      };
+      document.querySelectorAll("a").forEach((a) => {
+        const label = (a.textContent || "").replace(/\s+/g, " ").trim();
+        for (const [name, href] of Object.entries(map)) {
+          if (label === name || label.endsWith(name)) {
+            const cur = a.getAttribute("href") || "";
+            if (!cur || cur === "#" || cur.startsWith("#")) a.setAttribute("href", href);
+          }
+        }
+      });
+    }
+
     // Mission play buttons → focus / mock practice
     if (inMobile()) {
       document.querySelectorAll('button[aria-label^="Start"]').forEach((btn) => {

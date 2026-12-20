@@ -2,13 +2,14 @@
   "name": "grind100",
   "version": "0.1.0",
   "private": true,
-  "description": "GRIND100 — gamified government exam prep coach (mobile + mentor admin)",
+  "description": "GRIND100 \u2014 gamified government exam prep coach (mobile + mentor admin)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "cap:sync": "npm run build && npx cap sync android",
-    "apk:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug"
+    "cap:sync": "npm run build:apk && npx cap sync android",
+    "apk:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "build:apk": "node scripts/build-apk-web.mjs"
   },
   "devDependencies": {
     "vite": "^6.3.5"

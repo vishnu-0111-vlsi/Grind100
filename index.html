@@ -2,13 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="refresh" content="0; url=/mobile/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>GRIND100</title>
-    <script>location.replace("/mobile/");</script>
+    <script>
+      // Capacitor / static hosts do not auto-serve directory indexes for "/mobile/"
+      location.replace("./mobile/index.html");
+    </script>
+    <meta http-equiv="refresh" content="0; url=./mobile/index.html" />
   </head>
-  <body style="background:#121319;color:#e3e1ea;font-family:Inter,sans-serif;padding:24px;">
+  <body style="background:#121319;color:#e3e1ea;font-family:system-ui,sans-serif;padding:24px;">
     Opening GRIND100…
-    <p><a href="/mobile/" style="color:#00ff87">Student App</a> · <a href="/hub.html" style="color:#d2bbff">Hub</a> · <a href="/admin/" style="color:#d2bbff">Mentor Admin</a></p>
+    <p><a href="./mobile/index.html" style="color:#00ff87">Open Student App</a></p>
   </body>
 </html>

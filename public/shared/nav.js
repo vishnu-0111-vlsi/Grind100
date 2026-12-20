@@ -127,7 +127,7 @@
                 `<a href="${href}" style="display:block;padding:10px 12px;border-radius:10px;background:#121319;color:#e3e1ea;text-decoration:none;font:600 13px Inter,sans-serif;">${label}</a>`
             )
             .join("")}
-          <a href="/admin/" style="display:block;padding:10px 12px;border-radius:10px;background:#6001d1;color:#eaddff;text-decoration:none;font:600 13px Inter,sans-serif;">Mentor Admin →</a>
+          <a href="../admin/index.html" style="display:block;padding:10px 12px;border-radius:10px;background:#6001d1;color:#eaddff;text-decoration:none;font:600 13px Inter,sans-serif;">Mentor Admin →</a>
         </div>
       </div>`;
     document.body.appendChild(wrap);

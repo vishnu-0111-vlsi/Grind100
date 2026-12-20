@@ -3,6 +3,12 @@
   "appName": "GRIND100",
   "webDir": "dist",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "allowNavigation": [
+      "https://cdn.tailwindcss.com",
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com",
+      "https://lh3.googleusercontent.com"
+    ]
   }
 }

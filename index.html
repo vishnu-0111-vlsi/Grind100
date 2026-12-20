@@ -1,137 +1,14 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GRIND100 — Exam Prep Coach</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/design-system/tokens.css" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        min-height: 100dvh;
-        font-family: var(--g100-font-body);
-        color: var(--g100-on-surface);
-        background:
-          radial-gradient(ellipse 80% 50% at 20% 0%, rgba(0, 255, 135, 0.12), transparent 55%),
-          radial-gradient(ellipse 60% 40% at 90% 10%, rgba(96, 1, 209, 0.18), transparent 50%),
-          var(--g100-surface);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-      }
-      .shell {
-        width: min(720px, 100%);
-      }
-      .brand {
-        font-family: var(--g100-font-display);
-        font-size: clamp(40px, 8vw, 64px);
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        margin: 0 0 8px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .brand span.bolt {
-        color: var(--g100-primary-container);
-        filter: drop-shadow(0 0 12px rgba(0, 255, 135, 0.45));
-      }
-      .tag {
-        color: var(--g100-on-surface-variant);
-        font-size: 16px;
-        line-height: 1.5;
-        margin: 0 0 32px;
-        max-width: 36ch;
-      }
-      .grid {
-        display: grid;
-        gap: 14px;
-      }
-      @media (min-width: 640px) {
-        .grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      a.card {
-        display: block;
-        text-decoration: none;
-        color: inherit;
-        background: var(--g100-surface-low);
-        border: 1px solid var(--g100-outline-variant);
-        border-radius: 16px;
-        padding: 22px;
-        transition:
-          transform 0.15s ease,
-          border-color 0.15s ease,
-          box-shadow 0.15s ease;
-      }
-      a.card:hover {
-        transform: translateY(-2px);
-        border-color: var(--g100-primary-container);
-        box-shadow: 0 0 24px rgba(0, 255, 135, 0.12);
-      }
-      a.card.mentor:hover {
-        border-color: var(--g100-secondary);
-        box-shadow: 0 0 24px rgba(96, 1, 209, 0.25);
-      }
-      a.card h2 {
-        font-family: var(--g100-font-display);
-        font-size: 22px;
-        margin: 0 0 8px;
-      }
-      a.card p {
-        margin: 0;
-        color: var(--g100-on-surface-variant);
-        font-size: 14px;
-        line-height: 1.45;
-      }
-      .pill {
-        display: inline-block;
-        margin-bottom: 10px;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        color: var(--g100-primary-container);
-      }
-      .mentor .pill {
-        color: var(--g100-secondary);
-      }
-      .foot {
-        margin-top: 28px;
-        font-size: 12px;
-        color: var(--g100-on-surface-variant);
-      }
-    </style>
+    <meta http-equiv="refresh" content="0; url=/mobile/" />
+    <title>GRIND100</title>
+    <script>location.replace("/mobile/");</script>
   </head>
-  <body>
-    <div class="shell">
-      <h1 class="brand"><span class="bolt" aria-hidden="true">◆</span> GRIND100</h1>
-      <p class="tag">
-        Daily habit coach for government exam prep — missions, streaks, syllabus mastery, and mentor oversight.
-      </p>
-      <div class="grid">
-        <a class="card" href="/mobile/">
-          <span class="pill">STUDENT APP</span>
-          <h2>Today's Mission</h2>
-          <p>Phone-first grind: commit tasks, track syllabus, run mocks, and keep the streak alive.</p>
-        </a>
-        <a class="card mentor" href="/admin/">
-          <span class="pill">MENTOR ADMIN</span>
-          <h2>Coach Dashboard</h2>
-          <p>Desktop overview for study plans, reschedules, roast guardrails, and student errors.</p>
-        </a>
-      </div>
-      <p class="foot">Open on your phone via the same URL · Progress saves in this browser</p>
-    </div>
+  <body style="background:#121319;color:#e3e1ea;font-family:Inter,sans-serif;padding:24px;">
+    Opening GRIND100…
+    <p><a href="/mobile/" style="color:#00ff87">Student App</a> · <a href="/hub.html" style="color:#d2bbff">Hub</a> · <a href="/admin/" style="color:#d2bbff">Mentor Admin</a></p>
   </body>
 </html>

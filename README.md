@@ -60,3 +60,23 @@ Edit defaults in `shared/app.js`:
 
 - Screens are Stitch HTML + Tailwind CDN (faithful to the design). Logic is layered on top without rewriting every screen to React yet.
 - No backend yet — mentor admin is UI-ready for later Supabase/Firebase wiring.
+
+## Android APK
+
+A sideloadable debug APK is in [`releases/GRIND100-debug.apk`](releases/GRIND100-debug.apk).
+
+### Install on your phone
+1. Download `GRIND100-debug.apk` from this repo (Releases folder on GitHub).
+2. On Android: allow **Install from unknown sources** for your browser/Files app.
+3. Open the APK and install.
+4. Launch **GRIND100**.
+
+### Rebuild the APK yourself
+```bash
+npm install
+npm run apk:debug
+# output: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Requires JDK 21+ and Android SDK (`ANDROID_HOME`).
+

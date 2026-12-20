@@ -1,0 +1,15 @@
+:root {
+  --g100-surface: #121319;
+  --g100-surface-low: #1a1b21;
+  --g100-surface-container: #1e1f26;
+  --g100-on-surface: #e3e1ea;
+  --g100-on-surface-variant: #b9cbb9;
+  --g100-primary-container: #00ff87;
+  --g100-on-primary-fixed: #003919;
+  --g100-secondary-container: #6001d1;
+  --g100-secondary: #d2bbff;
+  --g100-tertiary-container: #ffdb79;
+  --g100-outline-variant: #3b4b3d;
+  --g100-font-display: "Space Grotesk", sans-serif;
+  --g100-font-body: Inter, sans-serif;
+}

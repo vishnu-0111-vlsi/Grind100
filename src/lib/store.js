@@ -15,6 +15,7 @@ const DEFAULTS = () => ({
   lastCommitDate: null,
   syllabus: [],
   errors: [],
+  externalMarks: [], // scores from other apps/tests
   history: [], // { date, completed, total, practiced, correct }
   today: null,
 });
@@ -264,7 +265,7 @@ export function setTopicProgress(topicId, { status, confidence }) {
   }));
 }
 
-/** Pass tough topic mock (≥80%) → topic can be marked done */
+/** Pass very tough topic mock (≥80% of 12 hard Qs) → topic can be marked done */
 export function recordTopicMastery(topicId, { correct, total }) {
   const pct = total ? Math.round((correct / total) * 100) : 0;
   const passed = pct >= 80;
@@ -353,6 +354,27 @@ export function topicCompletion(topic) {
     pct: Math.round((doneSteps / 3) * 100),
     complete: mastered, // topic fully complete only when mock cleared
   };
+}
+
+export function addExternalMark(entry) {
+  return updateState((s) => ({
+    ...s,
+    externalMarks: [
+      {
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+        ...entry,
+      },
+      ...(s.externalMarks || []),
+    ].slice(0, 100),
+  }));
+}
+
+export function deleteExternalMark(id) {
+  return updateState((s) => ({
+    ...s,
+    externalMarks: (s.externalMarks || []).filter((m) => m.id !== id),
+  }));
 }
 
 export function recordPractice({ attempted, correct, wrongItems }) {

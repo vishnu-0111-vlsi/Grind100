@@ -20,7 +20,7 @@ function buildPrompt({ examName, topicLabels, subject, count, hard }) {
   return `You are an exam coach for Indian government job tests (${examName}).
 Generate exactly ${count} multiple-choice questions for aspirants.
 ${topicLine}
-Difficulty: ${hard ? "HARD (tricky, multi-step, exam-trap options)" : "standard practice"}
+Difficulty: ${hard ? "VERY HARD (multi-step, traps, SSC CGL mains / banking PO level — not class notes easy)" : "standard practice from basics upward"}
 
 Rules:
 - Return ONLY valid JSON (no markdown fences, no commentary)

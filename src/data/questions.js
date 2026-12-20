@@ -36,21 +36,103 @@ function mcq(topicId, subject, q, correct, wrongs, explain, difficulty = "normal
 
 /** Generators create fresh values every call */
 const GENERATORS = {
+  numbers(hard = false) {
+    const n = hard ? rand(100000, 9999999) : rand(1000, 99999);
+    const s = String(n);
+    const posFromRight = hard ? rand(2, Math.min(5, s.length - 1)) : 1; // tens or higher
+    const idx = s.length - 1 - posFromRight;
+    const digit = Number(s[idx]);
+    const place = 10 ** posFromRight;
+    const placeName =
+      { 1: "tens", 2: "hundreds", 3: "thousands", 4: "ten-thousands", 5: "lakhs" }[
+        posFromRight
+      ] || `10^${posFromRight}`;
+    const correct = digit * place;
+    return mcq(
+      "numbers",
+      "Quant",
+      `In the number ${n}, what is the place value of the digit in the ${placeName} place?`,
+      correct,
+      [digit, place, digit + place],
+      `${placeName} digit is ${digit} → ${digit}×${place}=${correct}.`,
+      hard ? "hard" : "normal"
+    );
+  },
+  fractions(hard = false) {
+    const a = rand(1, 5);
+    const b = rand(a + 1, 9);
+    const c = rand(1, 5);
+    const d = b;
+    if (hard) {
+      // a/b + c/d with different denominators
+      const b2 = rand(2, 7);
+      const d2 = rand(2, 7);
+      const a2 = rand(1, b2 - 1);
+      const c2 = rand(1, d2 - 1);
+      const num = a2 * d2 + c2 * b2;
+      const den = b2 * d2;
+      const g = (x, y) => (y ? g(y, x % y) : x);
+      const gg = g(num, den);
+      const correct = `${num / gg}/${den / gg}`;
+      return mcq(
+        "fractions",
+        "Quant",
+        `${a2}/${b2} + ${c2}/${d2} = ? (lowest terms)`,
+        correct,
+        [`${num}/${den}`, `${a2 + c2}/${b2 + d2}`, `${a2 + c2}/${b2}`],
+        `Common denominator ${den}: ${(a2 * d2)}/${den}+${(c2 * b2)}/${den}=${correct}.`,
+        "hard"
+      );
+    }
+    const correct = `${a + c}/${b}`;
+    return mcq(
+      "fractions",
+      "Quant",
+      `${a}/${b} + ${c}/${d} = ?`,
+      correct,
+      [`${a + c}/${b + d}`, `${a + c}/${b * 2}`, `${Math.abs(a - c)}/${b}`],
+      `Same denominator → add numerators: ${correct}.`
+    );
+  },
+  lcm_hcf(hard = false) {
+    const a = hard ? rand(12, 36) : rand(4, 18);
+    const b = hard ? rand(12, 40) : rand(4, 18);
+    const g = (x, y) => (y ? g(y, x % y) : Math.abs(x));
+    const hcf = g(a, b);
+    const lcm = (a * b) / hcf;
+    if (pick([true, false])) {
+      return mcq("lcm_hcf", "Quant", `HCF of ${a} and ${b} is:`, hcf, [lcm, a - b, Math.min(a, b)], `HCF(${a},${b})=${hcf}.`, hard ? "hard" : "normal");
+    }
+    return mcq("lcm_hcf", "Quant", `LCM of ${a} and ${b} is:`, lcm, [hcf, a * b, a + b], `LCM=a×b/HCF=${lcm}.`, hard ? "hard" : "normal");
+  },
+  integers(hard = false) {
+    const a = hard ? rand(-30, 30) : rand(-12, 12);
+    const b = hard ? rand(-20, 20) : rand(-9, 9);
+    const correct = a - b;
+    return mcq(
+      "integers",
+      "Quant",
+      `${a} − (${b}) = ?`,
+      correct,
+      [a + b, b - a, -correct],
+      `${a}−(${b})=${correct}.`,
+      hard ? "hard" : "normal"
+    );
+  },
   pct(hard = false) {
     if (hard) {
-      const x = rand(120, 480);
+      // Very tough: two successive changes then find original from final
+      const orig = rand(200, 800);
       const p1 = pick([10, 12, 15, 20, 25]);
       const p2 = pick([8, 10, 12, 16, 20]);
-      // successive % change
-      const after = x * (1 + p1 / 100) * (1 - p2 / 100);
-      const correct = Math.round(after);
+      const final = Math.round(orig * (1 + p1 / 100) * (1 - p2 / 100));
       return mcq(
         "pct",
         "Quant",
-        `A number ${x} is increased by ${p1}% and then decreased by ${p2}%. Final value (nearest integer)?`,
-        correct,
-        [correct + p1, correct - p2, Math.round(x * (1 + (p1 - p2) / 100))],
-        `Successive: ${x}×(1+${p1}/100)×(1-${p2}/100) ≈ ${correct}.`,
+        `A number is increased by ${p1}% and then decreased by ${p2}% to become ${final}. Original number (approx)?`,
+        orig,
+        [final, Math.round(final / (1 + p1 / 100)), Math.round(final * (1 + (p1 - p2) / 100))],
+        `Work backwards: ${final}/[(1+${p1}/100)(1-${p2}/100)] ≈ ${orig}.`,
         "hard"
       );
     }
@@ -345,6 +427,10 @@ const GENERATORS = {
 };
 
 const TOPIC_SUBJECT = {
+  numbers: "Quant",
+  fractions: "Quant",
+  lcm_hcf: "Quant",
+  integers: "Quant",
   pct: "Quant",
   ratio: "Quant",
   pl: "Quant",
@@ -416,7 +502,8 @@ export function generateDrill({ topicIds, subject, limit = 10, hard = false }) {
   return shuffle(items);
 }
 
-export function generateTopicMock(topicId, limit = 10) {
+/** Very tough topic mock — longer + always hard variants */
+export function generateTopicMock(topicId, limit = 12) {
   return Array.from({ length: limit }, () => generateOne(topicId, true));
 }
 

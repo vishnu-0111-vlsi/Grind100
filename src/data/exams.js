@@ -33,14 +33,23 @@ export const EXAMS = [
   },
 ];
 
+/** Class 6–8 style foundation — rebuild maths confidence from zero */
+const FOUNDATION_MATH = [
+  { id: "numbers", name: "Numbers & Place value (Class 6)" },
+  { id: "fractions", name: "Fractions & Decimals (Class 6–7)" },
+  { id: "lcm_hcf", name: "LCM & HCF (Class 6–7)" },
+  { id: "integers", name: "Integers & Simplification (Class 7)" },
+  { id: "pct", name: "Percentages (Class 7–8)" },
+  { id: "ratio", name: "Ratio & Proportion (Class 7–8)" },
+  { id: "avg", name: "Averages (Class 7–8)" },
+];
+
 const COMMON_QUANT = [
-  { id: "pct", name: "Percentages" },
-  { id: "ratio", name: "Ratio & Proportion" },
+  ...FOUNDATION_MATH,
   { id: "pl", name: "Profit & Loss" },
   { id: "si_ci", name: "SI & CI" },
   { id: "time_work", name: "Time & Work" },
   { id: "speed", name: "Speed Distance Time" },
-  { id: "avg", name: "Averages & Mixtures" },
   { id: "algebra", name: "Algebra basics" },
   { id: "geo", name: "Geometry & Mensuration" },
   { id: "di", name: "Data Interpretation" },
@@ -88,25 +97,32 @@ function pack(subject, topics) {
 
 export function buildSyllabus(examId) {
   switch (examId) {
-    case "banking":
-      return [
-        ...pack("Quant", COMMON_QUANT),
-        ...pack("Reasoning", COMMON_REASONING),
-        ...pack("English", COMMON_ENGLISH),
-        ...pack("GA", [
-          ...COMMON_GA.filter((t) => t.id !== "hist"),
-          { id: "bank_aware", name: "Banking Awareness" },
-        ]),
-      ];
     case "rrb":
       return [
-        ...pack("Maths", COMMON_QUANT.filter((t) => t.id !== "di")),
+        ...pack("Maths Foundation", FOUNDATION_MATH),
+        ...pack(
+          "Maths",
+          COMMON_QUANT.filter(
+            (t) => !FOUNDATION_MATH.some((f) => f.id === t.id) && t.id !== "di"
+          )
+        ),
         ...pack("Reasoning", COMMON_REASONING),
         ...pack("General Awareness", COMMON_GA),
       ];
     case "ap_si":
       return [
-        ...pack("Arithmetic", COMMON_QUANT.slice(0, 8)),
+        ...pack("Arithmetic Foundation", FOUNDATION_MATH),
+        ...pack(
+          "Arithmetic",
+          [
+            { id: "pl", name: "Profit & Loss" },
+            { id: "si_ci", name: "SI & CI" },
+            { id: "time_work", name: "Time & Work" },
+            { id: "speed", name: "Speed Distance Time" },
+            { id: "algebra", name: "Algebra basics" },
+            { id: "geo", name: "Geometry & Mensuration" },
+          ]
+        ),
         ...pack("Reasoning", COMMON_REASONING),
         ...pack("English", COMMON_ENGLISH.slice(0, 4)),
         ...pack("Telugu/GK", [
@@ -118,7 +134,17 @@ export function buildSyllabus(examId) {
       ];
     case "ap_constable":
       return [
-        ...pack("Arithmetic", COMMON_QUANT.slice(0, 7)),
+        ...pack("Arithmetic Foundation", FOUNDATION_MATH),
+        ...pack(
+          "Arithmetic",
+          [
+            { id: "pl", name: "Profit & Loss" },
+            { id: "si_ci", name: "SI & CI" },
+            { id: "time_work", name: "Time & Work" },
+            { id: "speed", name: "Speed Distance Time" },
+            { id: "geo", name: "Geometry & Mensuration" },
+          ]
+        ),
         ...pack("Reasoning", COMMON_REASONING.slice(0, 6)),
         ...pack("General Studies", [
           { id: "ap_gk", name: "AP State GK" },
@@ -128,10 +154,28 @@ export function buildSyllabus(examId) {
           { id: "sci", name: "Science basics" },
         ]),
       ];
+    case "banking":
+      return [
+        ...pack("Quant Foundation", FOUNDATION_MATH),
+        ...pack(
+          "Quant",
+          COMMON_QUANT.filter((t) => !FOUNDATION_MATH.some((f) => f.id === t.id))
+        ),
+        ...pack("Reasoning", COMMON_REASONING),
+        ...pack("English", COMMON_ENGLISH),
+        ...pack("GA", [
+          ...COMMON_GA.filter((t) => t.id !== "hist"),
+          { id: "bank_aware", name: "Banking Awareness" },
+        ]),
+      ];
     case "ssc_cgl":
     default:
       return [
-        ...pack("Quant", COMMON_QUANT),
+        ...pack("Quant Foundation", FOUNDATION_MATH),
+        ...pack(
+          "Quant",
+          COMMON_QUANT.filter((t) => !FOUNDATION_MATH.some((f) => f.id === t.id))
+        ),
         ...pack("Reasoning", COMMON_REASONING),
         ...pack("English", COMMON_ENGLISH),
         ...pack("GA", COMMON_GA),

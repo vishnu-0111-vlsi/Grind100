@@ -1,5 +1,6 @@
 import { EXAMS, examById } from "./data/exams.js";
 import { tipsFor } from "./data/topicTips.js";
+import { lessonFor } from "./data/mathLessons.js";
 import { loadDrillQuestions } from "./lib/aiQuestions.js";
 import * as store from "./lib/store.js";
 
@@ -101,10 +102,11 @@ function bindOnboarding() {
 function renderNav() {
   const items = [
     ["today", "◎", "Today"],
-    ["syllabus", "☰", "Syllabus"],
-    ["practice", "▶", "Practice"],
+    ["syllabus", "☰", "Learn"],
+    ["practice", "▶", "Drill"],
+    ["marks", "#", "Marks"],
     ["errors", "!", "Errors"],
-    ["progress", "★", "Progress"],
+    ["progress", "★", "More"],
   ];
   return `<nav class="nav">${items
     .map(
@@ -127,6 +129,8 @@ function renderScreen(state) {
       return renderSyllabus(state);
     case "practice":
       return renderPractice(state);
+    case "marks":
+      return renderMarks(state);
     case "errors":
       return renderErrors(state);
     case "progress":
@@ -142,6 +146,8 @@ function bindScreen(state) {
       return bindSyllabus();
     case "practice":
       return bindPractice(state);
+    case "marks":
+      return bindMarks();
     case "errors":
       return bindErrors();
     case "progress":
@@ -265,7 +271,8 @@ function renderSyllabus(state) {
       <span class="muted">${mastered}/${state.syllabus.length} done</span>
     </div>
     <p class="muted" style="margin-top:0">
-      Open any topic and finish it <b>here only</b>: notes → practice → tough mock (≥80%).
+      Weak in maths? Start <b>Quant/Arithmetic Foundation</b> (Class 6+).
+      Each topic: real-life examples + formula derivation → practice → <b>very tough mock</b>.
     </p>
     ${subjects
       .map((sub) => {
@@ -307,60 +314,87 @@ function renderTopicWorkspace(state, topicId) {
     return renderSyllabus(state);
   }
   const tips = tipsFor(t.id, t.name);
+  const lesson = lessonFor(t.id);
   const c = store.topicCompletion(t);
   return `
   <section class="screen">
     <div class="topbar">
-      <button class="btn btn-ghost btn-sm" id="topic-back">← Syllabus</button>
+      <button class="btn btn-ghost btn-sm" id="topic-back">← Learn</button>
       <span class="badge">${escapeHtml(t.subject)}</span>
     </div>
     <h1 style="font-size:22px;margin-bottom:6px">${escapeHtml(t.name)}</h1>
-    <p class="muted" style="margin-top:0">Complete this topic inside GRIND100 — no other app needed.</p>
+    <p class="muted" style="margin-top:0">
+      ${lesson ? `<b style="color:var(--green)">${escapeHtml(lesson.classLevel)}</b> · ` : ""}
+      Finish this topic here: basics → practice → very tough mock.
+    </p>
 
     <div class="card">
       <h2>Progress ${c.doneSteps}/3</h2>
       <div class="stack" style="margin-top:8px">
-        <div class="row"><span>1. Study notes</span><span class="badge">${c.notes ? "done" : "todo"}</span></div>
+        <div class="row"><span>1. Study (examples + formulas)</span><span class="badge">${c.notes ? "done" : "todo"}</span></div>
         <div class="row"><span>2. Practice drill</span><span class="badge">${c.practiced ? "done" : "todo"}</span></div>
-        <div class="row"><span>3. Tough mock ≥80%</span><span class="badge">${c.mastered ? "done" : "locked"}</span></div>
+        <div class="row"><span>3. Very tough mock ≥80%</span><span class="badge">${c.mastered ? "done" : "locked"}</span></div>
       </div>
       <div class="bar" style="margin-top:12px"><i style="width:${c.pct}%"></i></div>
       ${
         c.complete
           ? `<p style="color:var(--green);font-weight:700;margin:12px 0 0">Topic complete. Mastered.</p>`
-          : `<p class="muted" style="margin:12px 0 0">Topic is fully complete only after step 3.</p>`
+          : `<p class="muted" style="margin:12px 0 0">Done unlocks only after the very tough mock.</p>`
       }
     </div>
 
     <div class="card">
-      <h2>Step 1 · Study notes</h2>
-      <p class="muted" style="margin:0 0 8px">Focus: ${escapeHtml(tips.pyqFocus)}</p>
-      <ul class="muted" style="margin:0;padding-left:18px;line-height:1.55">
-        ${tips.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
-      </ul>
+      <h2>Step 1 · Learn from basics</h2>
+      ${
+        lesson
+          ? `
+        <p class="muted" style="margin:0 0 8px;font-weight:700;color:var(--amber)">Where we use this in real life</p>
+        <ul class="muted" style="margin:0 0 12px;padding-left:18px;line-height:1.5">
+          ${lesson.realLife.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+        </ul>
+        ${lesson.formulas
+          .map(
+            (f) => `
+          <div style="background:#0d0e14;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid rgba(0,255,135,.2)">
+            <div style="font-weight:700">${escapeHtml(f.name)}</div>
+            <div style="color:var(--green);font-family:var(--display);margin:6px 0">${escapeHtml(f.formula)}</div>
+            <div class="muted" style="font-size:13px"><b>How derived:</b> ${escapeHtml(f.derive)}</div>
+          </div>`
+          )
+          .join("")}
+        <p class="muted" style="margin:0 0 8px;font-weight:700">Key points</p>
+        <ul class="muted" style="margin:0;padding-left:18px;line-height:1.55">
+          ${lesson.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+        </ul>`
+          : `
+        <p class="muted" style="margin:0 0 8px">Focus: ${escapeHtml(tips.pyqFocus)}</p>
+        <ul class="muted" style="margin:0;padding-left:18px;line-height:1.55">
+          ${tips.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+        </ul>`
+      }
       <button class="btn ${t.notesRead ? "btn-ghost" : "btn-primary"}" id="topic-studied" style="margin-top:12px;width:100%">
-        ${t.notesRead ? "Notes marked as studied" : "Mark notes studied"}
+        ${t.notesRead ? "Study marked done" : "Mark study done"}
       </button>
     </div>
 
     <div class="card">
       <h2>Step 2 · Practice this topic</h2>
       <p class="muted">
-        10 fresh questions on <b>${escapeHtml(t.name)}</b> only.
+        10 questions on <b>${escapeHtml(t.name)}</b> only (builds from basics).
         ${t.lastPracticePct != null ? `Last score: ${t.lastPracticePct}%` : "Not practiced yet."}
-        ${t.practiceCount ? ` · drills run: ${t.practiceCount}` : ""}
+        ${t.practiceCount ? ` · runs: ${t.practiceCount}` : ""}
       </p>
       <button class="btn btn-primary" id="topic-practice" style="width:100%">Start topic practice</button>
     </div>
 
     <div class="card">
-      <h2>Step 3 · Tough mock (mastery)</h2>
+      <h2>Step 3 · Very tough mock</h2>
       <p class="muted">
-        Hard set. Score ≥80% to mark this topic <b>Done</b>.
+        12 hard questions. Trap options. Need <b>≥80%</b> to mark Done.
         ${t.lastMockPct != null ? `Last mock: ${t.lastMockPct}%` : "No mock yet."}
       </p>
       <button class="btn ${t.masteryPassed ? "btn-ghost" : "btn-primary"}" id="topic-mock" style="width:100%">
-        ${t.masteryPassed ? "Retake tough mock" : "Start tough mock"}
+        ${t.masteryPassed ? "Retake very tough mock" : "Start very tough mock"}
       </button>
     </div>
   </section>`;
@@ -425,13 +459,97 @@ function bindSyllabus() {
       startDrillAsync({
         topicIds: [topicId],
         hard: true,
-        count: 10,
+        count: 12,
         mode: "mastery",
         topicId,
-        loadingMsg: "Building tough mock…",
+        loadingMsg: "Building VERY tough mock…",
       });
     };
   }
+}
+
+/* Marks — log scores from other apps / offline tests */
+function renderMarks(state) {
+  const marks = state.externalMarks || [];
+  return `
+  <section class="screen">
+    <div class="topbar"><h1 style="font-size:22px">Marks</h1></div>
+    <p class="muted">Add scores from Testbook, Oliveboard, official mocks, school tests — anything outside this app.</p>
+
+    <div class="card">
+      <h2>Add external score</h2>
+      <div class="field"><label>Test / app name</label>
+        <input id="mark-name" placeholder="e.g. Testbook SSC CGL mock 12" />
+      </div>
+      <div class="field"><label>Subject (optional)</label>
+        <input id="mark-subject" placeholder="e.g. Quant / Full mock" />
+      </div>
+      <div class="row" style="gap:10px">
+        <div class="field" style="flex:1;margin:0"><label>Marks scored</label>
+          <input id="mark-scored" type="number" inputmode="decimal" placeholder="132" />
+        </div>
+        <div class="field" style="flex:1;margin:0"><label>Out of</label>
+          <input id="mark-total" type="number" inputmode="decimal" placeholder="200" />
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px"><label>Date</label>
+        <input id="mark-date" type="date" value="${store.todayISO()}" />
+      </div>
+      <div class="field"><label>Note (optional)</label>
+        <textarea id="mark-note" placeholder="Weak in DI / silly mistakes in %"></textarea>
+      </div>
+      <button class="btn btn-primary" id="mark-save">Save marks</button>
+    </div>
+
+    <div class="card">
+      <h2>History (${marks.length})</h2>
+      ${
+        marks.length
+          ? marks
+              .map((m) => {
+                const pct =
+                  m.total > 0 ? Math.round((Number(m.scored) / Number(m.total)) * 100) : 0;
+                return `
+            <div class="list-item">
+              <div>
+                <div style="font-weight:600">${escapeHtml(m.name)}</div>
+                <div class="muted" style="font-size:12px;margin-top:4px">
+                  ${escapeHtml(m.date || "")}${m.subject ? " · " + escapeHtml(m.subject) : ""}
+                  · <b style="color:var(--green)">${m.scored}/${m.total}</b> (${pct}%)
+                  ${m.note ? " · " + escapeHtml(m.note) : ""}
+                </div>
+              </div>
+              <button class="btn btn-danger btn-sm" data-del-mark="${m.id}">Del</button>
+            </div>`;
+              })
+              .join("")
+          : `<div class="empty">No external marks yet. After any outside mock, log it here in 20 seconds.</div>`
+      }
+    </div>
+  </section>`;
+}
+
+function bindMarks() {
+  document.getElementById("mark-save").onclick = () => {
+    const name = document.getElementById("mark-name").value.trim();
+    const subject = document.getElementById("mark-subject").value.trim();
+    const scored = Number(document.getElementById("mark-scored").value);
+    const total = Number(document.getElementById("mark-total").value);
+    const date = document.getElementById("mark-date").value;
+    const note = document.getElementById("mark-note").value.trim();
+    if (!name || !(scored >= 0) || !(total > 0)) {
+      toast("Enter test name, scored marks, and out of");
+      return;
+    }
+    store.addExternalMark({ name, subject, scored, total, date, note });
+    toast("Marks saved");
+  };
+  document.querySelectorAll("[data-del-mark]").forEach((b) => {
+    b.onclick = () => {
+      store.deleteExternalMark(b.dataset.delMark);
+      toast("Deleted");
+    };
+  });
 }
 
 /* Practice */

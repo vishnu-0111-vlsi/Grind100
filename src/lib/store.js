@@ -50,6 +50,10 @@ export function getState() {
     s.syllabus = s.syllabus.map((t) => ({
       masteryPassed: false,
       lastMockPct: null,
+      notesRead: false,
+      practiceCount: 0,
+      bestPracticePct: null,
+      lastPracticePct: null,
       ...t,
       // if somehow already "done" without mastery, demote
       status: t.status === "done" && !t.masteryPassed ? "learning" : t.status,
@@ -289,6 +293,66 @@ export function recordTopicMastery(topicId, { correct, total }) {
 
 export function canMarkDone(topic) {
   return !!topic?.masteryPassed;
+}
+
+/** Mark study notes read inside topic workspace */
+export function markTopicStudied(topicId) {
+  return updateState((s) => ({
+    ...s,
+    syllabus: s.syllabus.map((t) => {
+      if (t.id !== topicId) return t;
+      return {
+        ...t,
+        notesRead: true,
+        status: t.status === "todo" ? "learning" : t.status,
+        confidence: Math.max(t.confidence || 0, 1),
+      };
+    }),
+  }));
+}
+
+/** After finishing a topic practice drill (not necessarily mastery) */
+export function recordTopicPracticeDrill(topicId, { correct, total }) {
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  return updateState((s) => ({
+    ...s,
+    syllabus: s.syllabus.map((t) => {
+      if (t.id !== topicId) return t;
+      const practiceCount = (t.practiceCount || 0) + 1;
+      const bestPracticePct = Math.max(t.bestPracticePct || 0, pct);
+      let confidence = t.confidence || 0;
+      let status = t.status;
+      if (pct >= 70) confidence = Math.max(confidence, 2);
+      else confidence = Math.max(confidence, 1);
+      if (status === "todo") status = "learning";
+      if (pct < 50) status = "weak";
+      return {
+        ...t,
+        practiceCount,
+        bestPracticePct,
+        lastPracticePct: pct,
+        confidence: t.masteryPassed ? 3 : Math.min(confidence, 2),
+        status: t.masteryPassed ? "done" : status,
+      };
+    }),
+  }));
+}
+
+export function topicCompletion(topic) {
+  const notes = !!topic.notesRead;
+  const practiced = (topic.practiceCount || 0) > 0;
+  const mastered = !!topic.masteryPassed;
+  const steps = [notes, practiced, mastered];
+  const doneSteps = steps.filter(Boolean).length;
+  return {
+    notes,
+    practiced,
+    mastered,
+    doneSteps,
+    totalSteps: 3,
+    pct: Math.round((doneSteps / 3) * 100),
+    complete: mastered, // topic fully complete only when mock cleared
+  };
 }
 
 export function recordPractice({ attempted, correct, wrongItems }) {

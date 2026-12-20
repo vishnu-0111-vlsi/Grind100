@@ -1,10 +1,12 @@
 import { EXAMS, examById } from "./data/exams.js";
+import { tipsFor } from "./data/topicTips.js";
 import { loadDrillQuestions } from "./lib/aiQuestions.js";
 import * as store from "./lib/store.js";
 
 const app = document.getElementById("app");
 let route = "today";
 let mentorUnlocked = false;
+let activeTopicId = null; // syllabus topic workspace
 let practiceSession = null; // { items, index, answers, mode, topicId, source }
 let practiceLoading = null; // string message while Claude generates
 let toastTimer;
@@ -25,7 +27,11 @@ function toast(msg) {
 
 function go(r) {
   route = r;
-  practiceSession = r === "practice" ? practiceSession : null;
+  if (r !== "syllabus") activeTopicId = null;
+  if (r !== "practice") {
+    practiceSession = null;
+    practiceLoading = null;
+  }
   render();
 }
 
@@ -181,13 +187,18 @@ function renderToday(state) {
         ${state.today.tasks
           .map(
             (t) => `
-          <label class="task ${t.done ? "done" : ""}">
+          <div class="task ${t.done ? "done" : ""}">
             <input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""} />
-            <div>
+            <div style="flex:1">
               <div class="task-title">${escapeHtml(t.title)}</div>
               <div class="task-meta">${escapeHtml(t.meta)}</div>
+              ${
+                t.topicId
+                  ? `<button class="btn btn-ghost btn-sm" style="margin-top:8px" data-open-today-topic="${t.topicId}">Open topic to complete</button>`
+                  : ""
+              }
             </div>
-          </label>`
+          </div>`
           )
           .join("")}
       </div>
@@ -231,20 +242,30 @@ function bindToday() {
   document.querySelectorAll("[data-go]").forEach((b) => {
     b.onclick = () => go(b.dataset.go);
   });
+  document.querySelectorAll("[data-open-today-topic]").forEach((b) => {
+    b.onclick = () => {
+      activeTopicId = b.dataset.openTodayTopic;
+      go("syllabus");
+      activeTopicId = b.dataset.openTodayTopic;
+      render();
+    };
+  });
 }
 
-/* Syllabus */
+/* Syllabus + Topic workspace (complete a topic fully inside the app) */
 function renderSyllabus(state) {
+  if (activeTopicId) return renderTopicWorkspace(state, activeTopicId);
+
   const subjects = [...new Set(state.syllabus.map((t) => t.subject))];
+  const mastered = state.syllabus.filter((t) => t.masteryPassed).length;
   return `
   <section class="screen">
     <div class="topbar">
       <h1 style="font-size:22px">Syllabus</h1>
-      <span class="muted">${examById(state.examId).short}</span>
+      <span class="muted">${mastered}/${state.syllabus.length} done</span>
     </div>
     <p class="muted" style="margin-top:0">
-      Track learning here. <b style="color:var(--green)">Done / Mastered</b> unlocks only after you pass a
-      <b>Tough topic mock (≥80%)</b> — you cannot mark it done by hand.
+      Open any topic and finish it <b>here only</b>: notes → practice → tough mock (≥80%).
     </p>
     ${subjects
       .map((sub) => {
@@ -255,42 +276,93 @@ function renderSyllabus(state) {
           <div class="stack">
             ${topics
               .map((t) => {
-                const pct = Math.round((t.confidence / 3) * 100);
-                const statusOpts = t.masteryPassed
-                  ? ["todo", "learning", "weak", "done"]
-                  : ["todo", "learning", "weak"];
+                const c = store.topicCompletion(t);
                 return `
-                <div class="topic" data-topic="${t.id}">
+                <button class="topic" data-open-topic="${t.id}" style="width:100%;text-align:left;cursor:pointer">
                   <div class="row">
                     <div>
                       <div style="font-weight:600">${escapeHtml(t.name)}</div>
                       <div class="muted" style="font-size:12px;margin-top:2px">
-                        ${labelStatus(t.status)} · conf ${t.confidence}/3
-                        ${t.masteryPassed ? " · mock cleared" : " · mock locked"}
-                        ${t.lastMockPct != null ? ` · last ${t.lastMockPct}%` : ""}
+                        ${c.doneSteps}/3 steps · ${labelStatus(t.status)}
+                        ${t.lastMockPct != null ? ` · mock ${t.lastMockPct}%` : ""}
                       </div>
                     </div>
-                    <span class="badge">${t.masteryPassed ? "mastered" : t.status}</span>
+                    <span class="badge">${t.masteryPassed ? "done" : "open"}</span>
                   </div>
-                  <div class="bar"><i style="width:${pct}%"></i></div>
-                  <div class="row">
-                    <select data-status="${t.id}">
-                      ${statusOpts
-                        .map(
-                          (s) =>
-                            `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`
-                        )
-                        .join("")}
-                    </select>
-                    <button class="btn btn-ghost btn-sm" data-tough="${t.id}">Tough mock</button>
-                  </div>
-                </div>`;
+                  <div class="bar" style="margin-top:8px"><i style="width:${c.pct}%"></i></div>
+                </button>`;
               })
               .join("")}
           </div>
         </div>`;
       })
       .join("")}
+  </section>`;
+}
+
+function renderTopicWorkspace(state, topicId) {
+  const t = state.syllabus.find((x) => x.id === topicId);
+  if (!t) {
+    activeTopicId = null;
+    return renderSyllabus(state);
+  }
+  const tips = tipsFor(t.id, t.name);
+  const c = store.topicCompletion(t);
+  return `
+  <section class="screen">
+    <div class="topbar">
+      <button class="btn btn-ghost btn-sm" id="topic-back">← Syllabus</button>
+      <span class="badge">${escapeHtml(t.subject)}</span>
+    </div>
+    <h1 style="font-size:22px;margin-bottom:6px">${escapeHtml(t.name)}</h1>
+    <p class="muted" style="margin-top:0">Complete this topic inside GRIND100 — no other app needed.</p>
+
+    <div class="card">
+      <h2>Progress ${c.doneSteps}/3</h2>
+      <div class="stack" style="margin-top:8px">
+        <div class="row"><span>1. Study notes</span><span class="badge">${c.notes ? "done" : "todo"}</span></div>
+        <div class="row"><span>2. Practice drill</span><span class="badge">${c.practiced ? "done" : "todo"}</span></div>
+        <div class="row"><span>3. Tough mock ≥80%</span><span class="badge">${c.mastered ? "done" : "locked"}</span></div>
+      </div>
+      <div class="bar" style="margin-top:12px"><i style="width:${c.pct}%"></i></div>
+      ${
+        c.complete
+          ? `<p style="color:var(--green);font-weight:700;margin:12px 0 0">Topic complete. Mastered.</p>`
+          : `<p class="muted" style="margin:12px 0 0">Topic is fully complete only after step 3.</p>`
+      }
+    </div>
+
+    <div class="card">
+      <h2>Step 1 · Study notes</h2>
+      <p class="muted" style="margin:0 0 8px">Focus: ${escapeHtml(tips.pyqFocus)}</p>
+      <ul class="muted" style="margin:0;padding-left:18px;line-height:1.55">
+        ${tips.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+      </ul>
+      <button class="btn ${t.notesRead ? "btn-ghost" : "btn-primary"}" id="topic-studied" style="margin-top:12px;width:100%">
+        ${t.notesRead ? "Notes marked as studied" : "Mark notes studied"}
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Step 2 · Practice this topic</h2>
+      <p class="muted">
+        10 fresh questions on <b>${escapeHtml(t.name)}</b> only.
+        ${t.lastPracticePct != null ? `Last score: ${t.lastPracticePct}%` : "Not practiced yet."}
+        ${t.practiceCount ? ` · drills run: ${t.practiceCount}` : ""}
+      </p>
+      <button class="btn btn-primary" id="topic-practice" style="width:100%">Start topic practice</button>
+    </div>
+
+    <div class="card">
+      <h2>Step 3 · Tough mock (mastery)</h2>
+      <p class="muted">
+        Hard set. Score ≥80% to mark this topic <b>Done</b>.
+        ${t.lastMockPct != null ? `Last mock: ${t.lastMockPct}%` : "No mock yet."}
+      </p>
+      <button class="btn ${t.masteryPassed ? "btn-ghost" : "btn-primary"}" id="topic-mock" style="width:100%">
+        ${t.masteryPassed ? "Retake tough mock" : "Start tough mock"}
+      </button>
+    </div>
   </section>`;
 }
 
@@ -306,21 +378,49 @@ function labelStatus(s) {
 }
 
 function bindSyllabus() {
-  document.querySelectorAll("[data-status]").forEach((el) => {
-    el.onchange = () => {
-      const topic = store.getState().syllabus.find((t) => t.id === el.dataset.status);
-      if (el.value === "done" && !topic?.masteryPassed) {
-        toast("Pass Tough mock (≥80%) to mark done");
-        el.value = topic?.status || "learning";
-        return;
-      }
-      store.setTopicProgress(el.dataset.status, { status: el.value });
-      toast("Syllabus updated");
+  document.querySelectorAll("[data-open-topic]").forEach((btn) => {
+    btn.onclick = () => {
+      activeTopicId = btn.dataset.openTopic;
+      render();
     };
   });
-  document.querySelectorAll("[data-tough]").forEach((btn) => {
-    btn.onclick = () => {
-      const topicId = btn.dataset.tough;
+
+  const back = document.getElementById("topic-back");
+  if (back) {
+    back.onclick = () => {
+      activeTopicId = null;
+      render();
+    };
+  }
+
+  const studied = document.getElementById("topic-studied");
+  if (studied) {
+    studied.onclick = () => {
+      store.markTopicStudied(activeTopicId);
+      toast("Notes done · next: practice");
+    };
+  }
+
+  const practice = document.getElementById("topic-practice");
+  if (practice) {
+    practice.onclick = () => {
+      const topicId = activeTopicId;
+      route = "practice";
+      startDrillAsync({
+        topicIds: [topicId],
+        hard: false,
+        count: 10,
+        mode: "topic-practice",
+        topicId,
+        loadingMsg: "Building topic practice…",
+      });
+    };
+  }
+
+  const mock = document.getElementById("topic-mock");
+  if (mock) {
+    mock.onclick = () => {
+      const topicId = activeTopicId;
       route = "practice";
       startDrillAsync({
         topicIds: [topicId],
@@ -328,10 +428,10 @@ function bindSyllabus() {
         count: 10,
         mode: "mastery",
         topicId,
-        loadingMsg: "Claude is writing a tough mock…",
+        loadingMsg: "Building tough mock…",
       });
     };
-  });
+  }
 }
 
 /* Practice */
@@ -391,22 +491,27 @@ function renderPracticeActive(session) {
     const total = session.items.length;
     const pct = Math.round((correct / total) * 100);
     const isMastery = session.mode === "mastery";
+    const isTopicPractice = session.mode === "topic-practice";
+    const topic = store.getState().syllabus.find((t) => t.id === session.topicId);
     let masteryMsg = "";
     if (isMastery) {
-      const topic = store.getState().syllabus.find((t) => t.id === session.topicId);
       masteryMsg =
         pct >= 80
-          ? `<p style="color:var(--green);font-weight:700">Mastery unlocked for ${escapeHtml(topic?.name || "topic")}. It is now Done.</p>`
-          : `<p style="color:var(--danger);font-weight:700">Need 80%+. You scored ${pct}%. Topic stays locked (marked weak).</p>`;
+          ? `<p style="color:var(--green);font-weight:700">Mastery unlocked for ${escapeHtml(topic?.name || "topic")}. Topic marked Done.</p>`
+          : `<p style="color:var(--danger);font-weight:700">Need 80%+. You scored ${pct}%. Keep practicing this topic.</p>`;
+    } else if (isTopicPractice) {
+      masteryMsg = `<p class="muted">Topic practice saved${pct >= 70 ? " · looking good — try Tough mock next" : " · revise notes and retry"}.</p>`;
     }
+    const backLabel =
+      isMastery || isTopicPractice ? "Back to topic" : "Back to Practice";
     return `
     <section class="screen">
       <div class="card">
-        <h2>${isMastery ? "Tough mock complete" : "Drill complete"}</h2>
+        <h2>${isMastery ? "Tough mock complete" : isTopicPractice ? "Topic practice complete" : "Drill complete"}</h2>
         <p class="muted">Score: <b style="color:var(--green)">${correct}/${total}</b> (${pct}%)
           · source: ${session.source === "claude" ? "Claude" : "Local"}</p>
         ${masteryMsg}
-        <button class="btn btn-primary" id="practice-back">${isMastery ? "Back to Syllabus" : "Back to Practice"}</button>
+        <button class="btn btn-primary" id="practice-back">${backLabel}</button>
       </div>
     </section>`;
   }
@@ -525,28 +630,35 @@ function bindPractice(state) {
   const back = document.getElementById("practice-back");
   if (back) {
     back.onclick = () => {
-      const wasMastery = practiceSession?.mode === "mastery";
+      const mode = practiceSession?.mode;
+      const topicId = practiceSession?.topicId;
       practiceSession = null;
-      route = wasMastery ? "syllabus" : "practice";
+      if (mode === "mastery" || mode === "topic-practice") {
+        route = "syllabus";
+        activeTopicId = topicId || activeTopicId;
+      } else {
+        route = "practice";
+      }
       render();
     };
   }
 
-  // Auto-apply mastery when completion screen first shows
+  // Auto-apply results when completion screen first shows
   if (
     practiceSession &&
-    practiceSession.mode === "mastery" &&
     practiceSession.index >= practiceSession.items.length &&
-    !practiceSession._masteryApplied
+    !practiceSession._resultApplied
   ) {
-    practiceSession._masteryApplied = true;
+    practiceSession._resultApplied = true;
     const correct = practiceSession.answers.filter(
       (a, idx) => a === practiceSession.items[idx].answer
     ).length;
-    store.recordTopicMastery(practiceSession.topicId, {
-      correct,
-      total: practiceSession.items.length,
-    });
+    const total = practiceSession.items.length;
+    if (practiceSession.mode === "mastery" && practiceSession.topicId) {
+      store.recordTopicMastery(practiceSession.topicId, { correct, total });
+    } else if (practiceSession.mode === "topic-practice" && practiceSession.topicId) {
+      store.recordTopicPracticeDrill(practiceSession.topicId, { correct, total });
+    }
   }
 
   document.querySelectorAll("[data-ans]").forEach((btn) => {

@@ -969,6 +969,7 @@ function renderProgress(state) {
         </div>
       </label>
       <button class="btn btn-ghost" id="save-settings">Save settings</button>
+      <button class="btn btn-ghost" id="refresh-syllabus" style="margin-top:8px;width:100%">Refresh syllabus (add Class-6 maths foundation)</button>
       <p class="muted" style="margin:10px 0 0">Get a key at console.anthropic.com · personal/family use only (don’t share the APK publicly with your key inside).</p>
     </div>
 
@@ -1030,6 +1031,13 @@ function bindProgress(state) {
           ? "Saved · Claude ready for drills"
           : "Saved · local generators only"
       );
+    };
+  }
+  const refreshSyl = document.getElementById("refresh-syllabus");
+  if (refreshSyl) {
+    refreshSyl.onclick = () => {
+      store.switchExam(store.getState().examId);
+      toast("Syllabus refreshed · foundation maths added");
     };
   }
   const unlock = document.getElementById("mentor-unlock");

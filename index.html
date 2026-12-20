@@ -2,16 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#121319" />
     <title>GRIND100</title>
-    <script>
-      // Capacitor / static hosts do not auto-serve directory indexes for "/mobile/"
-      location.replace("./mobile/index.html");
-    </script>
-    <meta http-equiv="refresh" content="0; url=./mobile/index.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body style="background:#121319;color:#e3e1ea;font-family:system-ui,sans-serif;padding:24px;">
-    Opening GRIND100…
-    <p><a href="./mobile/index.html" style="color:#00ff87">Open Student App</a></p>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

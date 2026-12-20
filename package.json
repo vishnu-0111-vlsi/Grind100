@@ -1,8 +1,8 @@
 {
   "name": "grind100",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "GRIND100 \u2014 gamified government exam prep coach (mobile + mentor admin)",
+  "description": "GRIND100 \u2014 simple multi-exam government job daily coach",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

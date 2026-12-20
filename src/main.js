@@ -1,0 +1,705 @@
+import { EXAMS, examById } from "./data/exams.js";
+import { questionsForTopics, questionsBySubject } from "./data/questions.js";
+import * as store from "./lib/store.js";
+
+const app = document.getElementById("app");
+let route = "today";
+let mentorUnlocked = false;
+let practiceSession = null; // { items, index, answers }
+let toastTimer;
+
+function toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast";
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function go(r) {
+  route = r;
+  practiceSession = r === "practice" ? practiceSession : null;
+  render();
+}
+
+window.addEventListener("g100:update", () => render());
+
+function render() {
+  const state = store.getState();
+  if (!state.onboarded) {
+    app.innerHTML = renderOnboarding();
+    bindOnboarding();
+    return;
+  }
+  app.innerHTML = `
+    ${renderScreen(state)}
+    ${renderNav()}
+  `;
+  bindScreen(state);
+  bindNav();
+}
+
+/* ---------- Onboarding ---------- */
+function renderOnboarding() {
+  return `
+  <div class="onboard">
+    <div class="pill">GOVERNMENT JOB COACH</div>
+    <h1>GRIND100</h1>
+    <p class="muted" style="margin-bottom:22px">
+      Simple daily system for SSC CGL, Banking, RRB, AP SI & Constable —
+      what to study today, practice, fix mistakes, and keep a streak.
+    </p>
+    <div class="field">
+      <label>Your name</label>
+      <input id="name" placeholder="e.g. Ravi" maxlength="40" />
+    </div>
+    <div class="field">
+      <label>Target exam</label>
+      <select id="exam">
+        ${EXAMS.map((e) => `<option value="${e.id}">${e.name}</option>`).join("")}
+      </select>
+    </div>
+    <div class="field">
+      <label>Exam date (optional)</label>
+      <input id="examDate" type="date" />
+    </div>
+    <div class="field">
+      <label>Mentor PIN (for your brother to share progress with you)</label>
+      <input id="pin" type="password" inputmode="numeric" value="1007" maxlength="8" />
+    </div>
+    <button class="btn btn-primary" id="start">Start grinding</button>
+  </div>`;
+}
+
+function bindOnboarding() {
+  document.getElementById("start").onclick = () => {
+    const studentName = document.getElementById("name").value;
+    const examId = document.getElementById("exam").value;
+    const examDate = document.getElementById("examDate").value;
+    const mentorPin = document.getElementById("pin").value || "1007";
+    store.onboard({ studentName, examId, examDate, mentorPin });
+    route = "today";
+    toast("Let's go. One day at a time.");
+    render();
+  };
+}
+
+/* ---------- Nav ---------- */
+function renderNav() {
+  const items = [
+    ["today", "◎", "Today"],
+    ["syllabus", "☰", "Syllabus"],
+    ["practice", "▶", "Practice"],
+    ["errors", "!", "Errors"],
+    ["progress", "★", "Progress"],
+  ];
+  return `<nav class="nav">${items
+    .map(
+      ([id, ico, label]) =>
+        `<button data-route="${id}" class="${route === id ? "active" : ""}"><span class="ico">${ico}</span>${label}</button>`
+    )
+    .join("")}</nav>`;
+}
+
+function bindNav() {
+  document.querySelectorAll(".nav button").forEach((b) => {
+    b.onclick = () => go(b.dataset.route);
+  });
+}
+
+/* ---------- Screens ---------- */
+function renderScreen(state) {
+  switch (route) {
+    case "syllabus":
+      return renderSyllabus(state);
+    case "practice":
+      return renderPractice(state);
+    case "errors":
+      return renderErrors(state);
+    case "progress":
+      return renderProgress(state);
+    default:
+      return renderToday(state);
+  }
+}
+
+function bindScreen(state) {
+  switch (route) {
+    case "syllabus":
+      return bindSyllabus();
+    case "practice":
+      return bindPractice(state);
+    case "errors":
+      return bindErrors();
+    case "progress":
+      return bindProgress(state);
+    default:
+      return bindToday();
+  }
+}
+
+/* Today */
+function renderToday(state) {
+  const left = store.daysLeft(state);
+  const ready = store.readiness(state);
+  const done = state.today.tasks.filter((t) => t.done).length;
+  const exam = examById(state.examId);
+  return `
+  <section class="screen">
+    <div class="topbar">
+      <div class="brand"><i>◆</i> GRIND100</div>
+      <div class="pill">${state.streak || 0} DAY STREAK</div>
+    </div>
+
+    <div class="card">
+      <div class="hero">
+        <div class="ring" style="--p:${ready}"><span>${ready}%<small>ready</small></span></div>
+        <div>
+          <div class="muted" style="font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--green)">AIR 100 PATH · ${exam.short}</div>
+          <h2 style="font-size:20px;margin:4px 0 8px">Hi ${escapeHtml(state.studentName)}</h2>
+          <p class="muted" style="margin:0">
+            ${left == null ? "Set exam date in Progress" : `<b style="color:var(--green)">${left}</b> days to exam`}
+            · ${done}/3 tasks today
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:10px">
+        <h2>Today's 3 must-dos</h2>
+        <span class="muted">${done}/3</span>
+      </div>
+      <div class="stack">
+        ${state.today.tasks
+          .map(
+            (t) => `
+          <label class="task ${t.done ? "done" : ""}">
+            <input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""} />
+            <div>
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              <div class="task-meta">${escapeHtml(t.meta)}</div>
+            </div>
+          </label>`
+          )
+          .join("")}
+      </div>
+      <div style="height:12px"></div>
+      <button class="btn btn-primary" id="commit" ${state.today.committed ? "disabled" : ""}>
+        ${state.today.committed ? "Committed for today" : "I commit"}
+      </button>
+      <p class="muted" style="margin:10px 0 0;text-align:center">Commit locks today's accountability into your streak.</p>
+    </div>
+
+    <div class="card">
+      <h2>Quick actions</h2>
+      <div class="stack">
+        <button class="btn btn-ghost" data-go="practice">Start 10-question drill</button>
+        <button class="btn btn-ghost" data-go="errors">Review error vault</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+function bindToday() {
+  document.querySelectorAll("[data-task]").forEach((el) => {
+    el.onchange = () => {
+      store.toggleTask(el.dataset.task);
+      toast(el.checked ? "Nice. Keep going." : "Unchecked");
+    };
+  });
+  const commit = document.getElementById("commit");
+  if (commit) {
+    commit.onclick = () => {
+      const s = store.getState();
+      const done = s.today.tasks.filter((t) => t.done).length;
+      if (done === 0) {
+        toast("Tick at least one task before committing");
+        return;
+      }
+      store.commitToday();
+      toast(`Committed · streak ${store.getState().streak}`);
+    };
+  }
+  document.querySelectorAll("[data-go]").forEach((b) => {
+    b.onclick = () => go(b.dataset.go);
+  });
+}
+
+/* Syllabus */
+function renderSyllabus(state) {
+  const subjects = [...new Set(state.syllabus.map((t) => t.subject))];
+  return `
+  <section class="screen">
+    <div class="topbar">
+      <h1 style="font-size:22px">Syllabus</h1>
+      <span class="muted">${examById(state.examId).short}</span>
+    </div>
+    <p class="muted" style="margin-top:0">Mark topics as you go. Weak topics feed tomorrow's plan.</p>
+    ${subjects
+      .map((sub) => {
+        const topics = state.syllabus.filter((t) => t.subject === sub);
+        return `
+        <div class="card">
+          <h2>${escapeHtml(sub)}</h2>
+          <div class="stack">
+            ${topics
+              .map((t) => {
+                const pct = Math.round((t.confidence / 3) * 100);
+                return `
+                <div class="topic" data-topic="${t.id}">
+                  <div class="row">
+                    <div>
+                      <div style="font-weight:600">${escapeHtml(t.name)}</div>
+                      <div class="muted" style="font-size:12px;margin-top:2px">${labelStatus(t.status)} · confidence ${t.confidence}/3</div>
+                    </div>
+                    <span class="badge">${t.status}</span>
+                  </div>
+                  <div class="bar"><i style="width:${pct}%"></i></div>
+                  <div class="row">
+                    <select data-status="${t.id}">
+                      ${["todo", "learning", "weak", "done"]
+                        .map(
+                          (s) =>
+                            `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`
+                        )
+                        .join("")}
+                    </select>
+                    <select data-conf="${t.id}">
+                      ${[0, 1, 2, 3]
+                        .map(
+                          (c) =>
+                            `<option value="${c}" ${t.confidence === c ? "selected" : ""}>${c}/3</option>`
+                        )
+                        .join("")}
+                    </select>
+                  </div>
+                </div>`;
+              })
+              .join("")}
+          </div>
+        </div>`;
+      })
+      .join("")}
+  </section>`;
+}
+
+function labelStatus(s) {
+  return (
+    {
+      todo: "Not started",
+      learning: "In progress",
+      weak: "Needs revision",
+      done: "Mastered",
+    }[s] || s
+  );
+}
+
+function bindSyllabus() {
+  document.querySelectorAll("[data-status]").forEach((el) => {
+    el.onchange = () => {
+      store.setTopicProgress(el.dataset.status, { status: el.value });
+      toast("Syllabus updated");
+    };
+  });
+  document.querySelectorAll("[data-conf]").forEach((el) => {
+    el.onchange = () => {
+      const confidence = Number(el.value);
+      const status = confidence >= 3 ? "done" : confidence === 0 ? undefined : "learning";
+      store.setTopicProgress(el.dataset.conf, { confidence, status });
+    };
+  });
+}
+
+/* Practice */
+function renderPractice(state) {
+  if (practiceSession) return renderPracticeActive(practiceSession);
+
+  const weak = state.syllabus.filter((t) => t.status === "weak" || t.confidence <= 1);
+  return `
+  <section class="screen">
+    <div class="topbar"><h1 style="font-size:22px">Practice</h1></div>
+    <p class="muted">Short timed-feel drills. Wrong answers go to Error Vault automatically.</p>
+    <div class="card">
+      <h2>Quick drill</h2>
+      <div class="stack">
+        <button class="btn btn-primary" id="drill-weak">10 Q · weak topics</button>
+        <button class="btn btn-ghost" id="drill-quant">10 Q · Quant / Maths</button>
+        <button class="btn btn-ghost" id="drill-reason">10 Q · Reasoning</button>
+        <button class="btn btn-ghost" id="drill-eng">10 Q · English</button>
+        <button class="btn btn-ghost" id="drill-ga">10 Q · GA / GK</button>
+      </div>
+      <p class="muted" style="margin:12px 0 0">
+        Today: ${state.today.practiceToday?.attempted || 0} attempted ·
+        ${state.today.practiceToday?.correct || 0} correct
+        ${weak.length ? `· ${weak.length} weak topics in focus` : ""}
+      </p>
+    </div>
+  </section>`;
+}
+
+function renderPracticeActive(session) {
+  const i = session.index;
+  const q = session.items[i];
+  const answered = session.answers[i];
+  const done = i >= session.items.length;
+  if (done) {
+    const correct = session.answers.filter((a, idx) => a === session.items[idx].answer).length;
+    return `
+    <section class="screen">
+      <div class="card">
+        <h2>Drill complete</h2>
+        <p class="muted">Score: <b style="color:var(--green)">${correct}/${session.items.length}</b></p>
+        <button class="btn btn-primary" id="practice-back">Back to Practice</button>
+      </div>
+    </section>`;
+  }
+  return `
+  <section class="screen">
+    <div class="topbar">
+      <h1 style="font-size:18px">Q ${i + 1}/${session.items.length}</h1>
+      <button class="btn btn-ghost btn-sm" id="practice-quit">Quit</button>
+    </div>
+    <div class="card">
+      <div class="badge" style="margin-bottom:10px">${escapeHtml(q.subject)} · ${escapeHtml(q.topicId)}</div>
+      <h2 style="font-size:17px;line-height:1.35;margin-bottom:14px">${escapeHtml(q.q)}</h2>
+      <div class="opts">
+        ${q.options
+          .map((opt, idx) => {
+            let cls = "opt";
+            if (answered != null) {
+              if (idx === q.answer) cls += " correct";
+              else if (idx === answered) cls += " wrong";
+            }
+            return `<button class="${cls}" data-ans="${idx}" ${answered != null ? "disabled" : ""}>${escapeHtml(opt)}</button>`;
+          })
+          .join("")}
+      </div>
+      ${
+        answered != null
+          ? `<p class="muted" style="margin-top:12px">${escapeHtml(q.explain)}</p>
+             <button class="btn btn-primary" id="practice-next" style="margin-top:12px">Next</button>`
+          : ""
+      }
+    </div>
+  </section>`;
+}
+
+function startDrill(items) {
+  if (!items.length) {
+    toast("No questions available");
+    return;
+  }
+  practiceSession = { items, index: 0, answers: [] };
+  render();
+}
+
+function bindPractice(state) {
+  const startWeak = () => {
+    const ids = state.syllabus
+      .filter((t) => t.status === "weak" || t.confidence <= 1)
+      .map((t) => t.id);
+    startDrill(questionsForTopics(ids.length ? ids : state.syllabus.map((t) => t.id), 10));
+  };
+  const map = {
+    "drill-weak": startWeak,
+    "drill-quant": () => startDrill(questionsBySubject("Quant", 10)),
+    "drill-reason": () => startDrill(questionsBySubject("Reasoning", 10)),
+    "drill-eng": () => startDrill(questionsBySubject("English", 10)),
+    "drill-ga": () => startDrill(questionsBySubject("GA", 10)),
+  };
+  Object.entries(map).forEach(([id, fn]) => {
+    const el = document.getElementById(id);
+    if (el) el.onclick = fn;
+  });
+
+  const quit = document.getElementById("practice-quit");
+  if (quit) quit.onclick = () => {
+    practiceSession = null;
+    render();
+  };
+  const back = document.getElementById("practice-back");
+  if (back) back.onclick = () => {
+    practiceSession = null;
+    render();
+  };
+
+  document.querySelectorAll("[data-ans]").forEach((btn) => {
+    btn.onclick = () => {
+      if (!practiceSession) return;
+      const idx = Number(btn.dataset.ans);
+      const q = practiceSession.items[practiceSession.index];
+      practiceSession.answers[practiceSession.index] = idx;
+      const wrongItems = [];
+      if (idx !== q.answer) {
+        wrongItems.push({
+          question: q.q,
+          topicId: q.topicId,
+          subject: q.subject,
+          yourAnswer: q.options[idx],
+          correctAnswer: q.options[q.answer],
+          explain: q.explain,
+          resolved: false,
+        });
+      }
+      store.recordPractice({
+        attempted: 1,
+        correct: idx === q.answer ? 1 : 0,
+        wrongItems,
+      });
+      render();
+    };
+  });
+
+  const next = document.getElementById("practice-next");
+  if (next) {
+    next.onclick = () => {
+      practiceSession.index += 1;
+      render();
+    };
+  }
+}
+
+/* Errors */
+function renderErrors(state) {
+  const open = state.errors.filter((e) => !e.resolved);
+  const closed = state.errors.filter((e) => e.resolved);
+  return `
+  <section class="screen">
+    <div class="topbar"><h1 style="font-size:22px">Error Vault</h1></div>
+    <p class="muted">Every wrong practice question lands here. Clear them before mocks.</p>
+
+    <div class="card">
+      <h2>Add mistake manually</h2>
+      <div class="field"><label>Question / topic</label><input id="err-q" placeholder="e.g. SI vs CI confusion" /></div>
+      <div class="field"><label>Note / correct idea</label><textarea id="err-note" placeholder="Why you missed it + formula"></textarea></div>
+      <button class="btn btn-primary" id="err-add">Save to vault</button>
+    </div>
+
+    <div class="card">
+      <h2>Open (${open.length})</h2>
+      ${
+        open.length
+          ? open
+              .map(
+                (e) => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:600">${escapeHtml(e.question)}</div>
+            <div class="muted" style="font-size:12px;margin-top:4px">
+              ${e.subject ? escapeHtml(e.subject) + " · " : ""}${e.correctAnswer ? "Ans: " + escapeHtml(e.correctAnswer) : ""}
+              ${e.explain ? " · " + escapeHtml(e.explain) : ""}
+              ${e.note ? " · " + escapeHtml(e.note) : ""}
+            </div>
+          </div>
+          <div class="stack" style="gap:6px">
+            <button class="btn btn-ghost btn-sm" data-resolve="${e.id}">Fixed</button>
+            <button class="btn btn-danger btn-sm" data-del="${e.id}">Del</button>
+          </div>
+        </div>`
+              )
+              .join("")
+          : `<div class="empty">No open errors. Practice to fill this — empty vault after drills means you're sharp.</div>`
+      }
+    </div>
+
+    ${
+      closed.length
+        ? `<div class="card"><h2>Cleared (${closed.length})</h2>
+      ${closed
+        .slice(0, 8)
+        .map(
+          (e) =>
+            `<div class="list-item"><div class="muted">${escapeHtml(e.question)}</div>
+             <button class="btn btn-ghost btn-sm" data-resolve="${e.id}">Reopen</button></div>`
+        )
+        .join("")}</div>`
+        : ""
+    }
+  </section>`;
+}
+
+function bindErrors() {
+  document.getElementById("err-add").onclick = () => {
+    const question = document.getElementById("err-q").value.trim();
+    const note = document.getElementById("err-note").value.trim();
+    if (!question) {
+      toast("Write the mistake first");
+      return;
+    }
+    store.addErrorManual({ question, note, subject: "Manual" });
+    toast("Saved to vault");
+  };
+  document.querySelectorAll("[data-resolve]").forEach((b) => {
+    b.onclick = () => store.toggleErrorResolved(b.dataset.resolve);
+  });
+  document.querySelectorAll("[data-del]").forEach((b) => {
+    b.onclick = () => {
+      store.deleteError(b.dataset.del);
+      toast("Deleted");
+    };
+  });
+}
+
+/* Progress + Mentor */
+function renderProgress(state) {
+  const week = store.weekAdherence(state);
+  const ready = store.readiness(state);
+  const weak = state.syllabus.filter((t) => t.status === "weak").slice(0, 5);
+  const exam = examById(state.examId);
+
+  return `
+  <section class="screen">
+    <div class="topbar"><h1 style="font-size:22px">Progress</h1></div>
+
+    <div class="stat-grid" style="margin-bottom:12px">
+      <div class="stat"><span>Streak</span><b>${state.streak}</b></div>
+      <div class="stat"><span>Readiness</span><b>${ready}%</b></div>
+      <div class="stat"><span>Week done</span><b>${week.doneDays}/7</b></div>
+      <div class="stat"><span>Errors open</span><b>${state.errors.filter((e) => !e.resolved).length}</b></div>
+    </div>
+
+    <div class="card">
+      <h2>This week</h2>
+      <div class="chips" style="margin-top:8px">
+        ${week.days
+          .map(
+            (d) =>
+              `<span class="chip ${d.committed ? "on" : ""}">${d.label}${d.committed ? " ✓" : ""}</span>`
+          )
+          .join("")}
+      </div>
+      <p class="muted" style="margin:10px 0 0">${week.pct}% adherence · target ≥5/7 days</p>
+    </div>
+
+    <div class="card">
+      <h2>Weak topics</h2>
+      ${
+        weak.length
+          ? `<div class="stack">${weak
+              .map(
+                (t) =>
+                  `<div class="row"><span>${escapeHtml(t.name)}</span><span class="badge">${escapeHtml(t.subject)}</span></div>`
+              )
+              .join("")}</div>`
+          : `<p class="muted">No weak tags yet. Missed practice Qs will appear here.</p>`
+      }
+    </div>
+
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="field"><label>Exam</label>
+        <select id="set-exam">
+          ${EXAMS.map(
+            (e) =>
+              `<option value="${e.id}" ${state.examId === e.id ? "selected" : ""}>${e.name}</option>`
+          ).join("")}
+        </select>
+      </div>
+      <div class="field"><label>Exam date</label>
+        <input type="date" id="set-date" value="${state.examDate || ""}" />
+      </div>
+      <div class="field"><label>Your name</label>
+        <input id="set-name" value="${escapeHtml(state.studentName)}" />
+      </div>
+      <button class="btn btn-ghost" id="save-settings">Save settings</button>
+    </div>
+
+    <div class="card">
+      <h2>Mentor check <span class="badge">for elder brother / coach</span></h2>
+      <p class="muted">You enter the PIN to see accountability. Student keeps studying in other tabs.</p>
+      ${
+        mentorUnlocked
+          ? renderMentorPanel(state, week, ready, exam)
+          : `<div class="field"><label>Mentor PIN</label>
+             <input id="mentor-pin" type="password" inputmode="numeric" placeholder="PIN" />
+             </div>
+             <button class="btn btn-primary" id="mentor-unlock">Unlock mentor view</button>`
+      }
+    </div>
+
+    <button class="btn btn-danger" id="reset" style="width:100%;margin-top:8px">Reset all data</button>
+  </section>`;
+}
+
+function renderMentorPanel(state, week, ready, exam) {
+  const todayDone = state.today.tasks.filter((t) => t.done).length;
+  return `
+    <div class="stack" style="margin-top:8px">
+      <div class="stat-grid">
+        <div class="stat"><span>Student</span><b style="font-size:16px">${escapeHtml(state.studentName)}</b></div>
+        <div class="stat"><span>Exam</span><b style="font-size:16px">${escapeHtml(exam.short)}</b></div>
+      </div>
+      <p class="muted" style="margin:0">
+        Today: ${todayDone}/3 tasks · committed: <b>${state.today.committed ? "YES" : "NO"}</b><br/>
+        Streak ${state.streak} · Week ${week.doneDays}/7 · Readiness ${ready}% ·
+        Open errors ${state.errors.filter((e) => !e.resolved).length}
+      </p>
+      <p class="muted" style="margin:0">
+        Coach tip: if committed is NO after 9pm, send one short message — not a lecture.
+      </p>
+      <button class="btn btn-ghost btn-sm" id="mentor-lock">Lock mentor view</button>
+    </div>`;
+}
+
+function bindProgress(state) {
+  const save = document.getElementById("save-settings");
+  if (save) {
+    save.onclick = () => {
+      const examId = document.getElementById("set-exam").value;
+      const examDate = document.getElementById("set-date").value;
+      const studentName = document.getElementById("set-name").value.trim();
+      if (examId !== state.examId) store.switchExam(examId);
+      store.setState({
+        examDate,
+        studentName: studentName || state.studentName,
+      });
+      toast("Settings saved");
+    };
+  }
+  const unlock = document.getElementById("mentor-unlock");
+  if (unlock) {
+    unlock.onclick = () => {
+      const pin = document.getElementById("mentor-pin").value;
+      if (pin === state.mentorPin) {
+        mentorUnlocked = true;
+        toast("Mentor view open");
+        render();
+      } else toast("Wrong PIN");
+    };
+  }
+  const lock = document.getElementById("mentor-lock");
+  if (lock) {
+    lock.onclick = () => {
+      mentorUnlocked = false;
+      render();
+    };
+  }
+  const reset = document.getElementById("reset");
+  if (reset) {
+    reset.onclick = () => {
+      if (confirm("Reset all progress on this phone?")) {
+        store.resetAll();
+        mentorUnlocked = false;
+        route = "today";
+        render();
+      }
+    };
+  }
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+render();

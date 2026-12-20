@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 - Adherence &amp; Rewards</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#3b4b3d",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-secondary-container": "#c9aeff",
+            "tertiary": "#fffaf7",
+            "on-background": "#e3e1ea",
+            "on-surface": "#e3e1ea",
+            "on-surface-variant": "#b9cbb9",
+            "error-container": "#93000a",
+            "error": "#ffb4ab",
+            "on-primary-container": "#007138",
+            "inverse-on-surface": "#2f3037",
+            "on-primary-fixed-variant": "#005227",
+            "secondary": "#d2bbff",
+            "surface-dim": "#121319",
+            "primary-fixed-dim": "#00e478",
+            "on-tertiary-fixed": "#241a00",
+            "on-secondary": "#3f008e",
+            "background": "#121319",
+            "inverse-surface": "#e3e1ea",
+            "primary-fixed": "#60ff98",
+            "secondary-fixed": "#eaddff",
+            "surface-container-low": "#1a1b21",
+            "primary": "#f1ffef",
+            "surface-container-high": "#292a30",
+            "surface-tint": "#00e478",
+            "tertiary-fixed-dim": "#e5c364",
+            "surface": "#121319",
+            "on-primary": "#003919",
+            "surface-variant": "#34343b",
+            "secondary-container": "#6001d1",
+            "tertiary-container": "#ffdb79",
+            "secondary-fixed-dim": "#d2bbff",
+            "surface-container-highest": "#34343b",
+            "surface-bright": "#383940",
+            "surface-container": "#1e1f26",
+            "tertiary-fixed": "#ffe08d",
+            "on-tertiary": "#3d2f00",
+            "on-error": "#690005",
+            "inverse-primary": "#006d36",
+            "on-tertiary-container": "#795f01",
+            "primary-container": "#00ff87",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-error-container": "#ffdad6",
+            "outline": "#849585",
+            "surface-container-lowest": "#0d0e14"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<button aria-label="GRIND100" class="p-1.5 rounded-xl text-primary-container dark:text-primary-container hover:bg-surface-container dark:hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg font-extrabold tracking-tight text-on-surface dark:text-on-surface">GRIND100</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-md mx-auto px-margin pt-space-md space-y-space-md">
+<!-- Page Header: Adherence & Rewards + Level/XP Badge -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Adherence &amp; Rewards</h1>
+</div>
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label-md text-label-md tabular-nums">Level 12 • 4,280 XP</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stage 5 Telemetry</span>
+</div>
+</section>
+<!-- Bento Card 1: Streak & Freeze Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-primary-container/30 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Momentum</span>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary-container tabular-nums">14-Day Streak</div>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[14px]">ac_unit</span>
+<span class="font-label-sm text-label-sm">1 Weekly Streak Freeze Earned</span>
+</div>
+</div>
+<!-- Perfect Week Progress -->
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/40">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface">Perfect Week: 5/7 Days</span>
+<span class="font-label-sm text-label-sm text-primary-container tabular-nums">71%</span>
+</div>
+<div class="grid grid-cols-7 gap-1.5">
+<div class="h-2 rounded-full bg-primary-container"></div>
+<div class="h-2 rounded-full bg-primary-container"></div>
+<div class="h-2 rounded-full bg-primary-container"></div>
+<div class="h-2 rounded-full bg-primary-container"></div>
+<div class="h-2 rounded-full bg-primary-container"></div>
+<div class="h-2 rounded-full bg-surface-container-high border border-outline-variant/40"></div>
+<div class="h-2 rounded-full bg-surface-container-high border border-outline-variant/40"></div>
+</div>
+</div>
+</section>
+<!-- Bento Card 2: Rank vs. Your Own Last Week -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant/40">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-title-md text-title-md text-on-surface">Rank vs. Your Own Last Week</h2>
+<span class="material-symbols-outlined text-primary-container text-[20px]">trending_up</span>
+</div>
+<div class="grid grid-cols-2 gap-gutter mb-space-sm">
+<div class="bg-surface-container rounded-xl p-3 border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Accuracy Delta</span>
+<span class="font-headline-md text-headline-md text-primary-container tabular-nums">+14% Accuracy</span>
+</div>
+<div class="bg-surface-container rounded-xl p-3 border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Focus Volume</span>
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">+2.5h Deep Work</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-primary-container/10 border border-primary-container/30 rounded-xl px-3 py-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">coffee</span>
+<span class="font-label-md text-label-md text-on-surface">Guilt-Free Break Earned: <span class="text-primary-container tabular-nums">45m</span></span>
+</div>
+<button class="font-label-sm text-label-sm text-on-primary-container bg-primary-container px-2.5 py-1 rounded-lg active:scale-95 transition-transform" type="button">
+          Claim
+        </button>
+</div>
+</section>
+<!-- Bento Card 3: Latest Roast Notification Preview -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-error/40">
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/40 border border-secondary/50 text-error">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">whatshot</span>
+<span class="font-label-sm text-label-sm">SAVAGE MODE (Mentor-Set)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:14 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+        "Missed 10 AM Reasoning? Toppers don't negotiate with their alarm. Get back to work."
+      </p>
+</section>
+<!-- Bento Card 4: Accountability Guardrail -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant/40 flex items-start gap-3">
+<div class="p-2 rounded-xl bg-secondary-container/25 border border-secondary/30 text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">shield_person</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-title-md text-title-md text-on-surface">Accountability Guardrail</h3>
+<span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Auto-Alert Mentor: Active (Triggers on 2 skipped blocks or no activity by 9 PM)
+        </p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container md:hidden">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<span class="font-label-sm text-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">supervisor_account</span>
+<span class="font-label-sm text-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Mock Engine</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#003919",
+            "secondary": "#d2bbff",
+            "inverse-on-surface": "#2f3037",
+            "secondary-fixed": "#eaddff",
+            "surface-container-low": "#1a1b21",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#3f008e",
+            "on-primary-container": "#007138",
+            "surface-tint": "#00e478",
+            "tertiary": "#fffaf7",
+            "surface-container-highest": "#34343b",
+            "primary-container": "#00ff87",
+            "surface-variant": "#34343b",
+            "on-tertiary-fixed": "#241a00",
+            "error-container": "#93000a",
+            "on-tertiary": "#3d2f00",
+            "tertiary-fixed-dim": "#e5c364",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-surface": "#e3e1ea",
+            "on-primary-fixed-variant": "#005227",
+            "inverse-primary": "#006d36",
+            "on-secondary-container": "#c9aeff",
+            "tertiary-container": "#ffdb79",
+            "on-primary-fixed": "#00210c",
+            "outline-variant": "#3b4b3d",
+            "surface-container-high": "#292a30",
+            "on-secondary-fixed": "#25005a",
+            "secondary-fixed-dim": "#d2bbff",
+            "surface-bright": "#383940",
+            "surface-container-lowest": "#0d0e14",
+            "surface-dim": "#121319",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#795f01",
+            "tertiary-fixed": "#ffe08d",
+            "outline": "#849585",
+            "primary-fixed": "#60ff98",
+            "on-error": "#690005",
+            "secondary-container": "#6001d1",
+            "primary": "#f1ffef",
+            "on-surface-variant": "#b9cbb9",
+            "surface-container": "#1e1f26",
+            "inverse-surface": "#e3e1ea",
+            "surface": "#121319",
+            "background": "#121319",
+            "primary-fixed-dim": "#00e478",
+            "on-background": "#e3e1ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Hide scrollbar for horizontal palette strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col pb-36">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<button aria-label="GRIND100" class="text-primary-container dark:text-primary-container flex items-center justify-center rounded-lg p-1 hover:bg-surface-container dark:hover:bg-surface-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">GRIND100</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="relative text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-lg p-1.5 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-3 space-y-3">
+<!-- Top Status Bar -->
+<section class="bg-surface-container-low rounded-xl p-3 border border-outline-variant/40 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          SSC CGL Tier 2 • Extreme (1.2x)
+        </span>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest px-2.5 py-1 rounded-lg border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="timer">timer</span>
+<span class="font-headline-sm text-headline-sm text-primary-container tabular-nums tracking-tight" id="countdown-timer">00:42:18</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/50 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim" data-icon="lock">lock</span>
+          Section: Quant (Locked)
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">Accuracy: 84%</span>
+</div>
+</section>
+<!-- Question Header -->
+<section class="flex items-center justify-between gap-2 pt-1">
+<div class="flex items-baseline gap-2">
+<h1 class="font-headline-md text-headline-md text-on-surface tabular-nums">Q 14 <span class="font-body-md text-body-md text-on-surface-variant">/ 30</span></h1>
+</div>
+<div class="flex items-center gap-2">
+<!-- Language Toggle -->
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all active:scale-95" id="lang-toggle" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary-container" data-icon="translate">translate</span>
+<span id="lang-label">EN / తెలుగు</span>
+</button>
+<!-- Mark for Review -->
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container transition-all active:scale-95" id="bookmark-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="bookmark" id="bookmark-icon">bookmark</span>
+<span>Mark for Review</span>
+</button>
+</div>
+</section>
+<!-- Question Card -->
+<section class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/40 space-y-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Quantitative Aptitude • Time &amp; Distance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+3.0 / -1.0</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed" id="question-text">
+          A train crosses a 240m platform in 18s and a pole in 10s. What is the length of the train and its speed in km/h?
+        </p>
+</div>
+<!-- 4 Selectable Option Cards -->
+<div class="space-y-2.5" id="options-container">
+<!-- Option A -->
+<button class="option-card w-full text-left flex items-center gap-3 p-3.5 rounded-xl bg-surface-container border border-outline-variant/40 hover:bg-surface-container-high transition-all duration-150 active:scale-[0.99]" data-option="A" type="button">
+<span class="option-badge w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center shrink-0">A</span>
+<span class="font-body-md text-body-md text-on-surface tabular-nums">280 m, 96.4 km/h</span>
+</button>
+<!-- Option B -->
+<button class="option-card w-full text-left flex items-center gap-3 p-3.5 rounded-xl bg-surface-container border border-outline-variant/40 hover:bg-surface-container-high transition-all duration-150 active:scale-[0.99]" data-option="B" type="button">
+<span class="option-badge w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center shrink-0">B</span>
+<span class="font-body-md text-body-md text-on-surface tabular-nums">320 m, 115.2 km/h</span>
+</button>
+<!-- Option C (Selected by default) -->
+<button class="option-card w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-xl bg-primary-container/10 border border-primary-container transition-all duration-150 active:scale-[0.99]" data-option="C" type="button">
+<div class="flex items-center gap-3">
+<span class="option-badge w-7 h-7 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold flex items-center justify-center shrink-0">C</span>
+<span class="font-body-md text-body-md text-on-surface font-medium tabular-nums">300 m, 108.0 km/h</span>
+</div>
+<span class="option-check material-symbols-outlined text-primary-container text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<!-- Option D -->
+<button class="option-card w-full text-left flex items-center gap-3 p-3.5 rounded-xl bg-surface-container border border-outline-variant/40 hover:bg-surface-container-high transition-all duration-150 active:scale-[0.99]" data-option="D" type="button">
+<span class="option-badge w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface-variant font-label-md text-label-md flex items-center justify-center shrink-0">D</span>
+<span class="font-body-md text-body-md text-on-surface tabular-nums">260 m, 93.6 km/h</span>
+</button>
+</div>
+</section>
+<!-- Compact Collapsible Question Palette Grid Strip -->
+<section class="bg-surface-container-low rounded-xl border border-outline-variant/40 overflow-hidden">
+<button class="w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-surface-container transition-colors" id="palette-toggle" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-label-md text-on-surface">Question Palette</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary-container"></span>11</span>
+<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary-container"></span>2</span>
+<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>17</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-200" data-icon="expand_more" id="palette-chevron">expand_more</span>
+</div>
+</button>
+<!-- Collapsible Strip -->
+<div class="px-3.5 pb-3 pt-1 border-t border-outline-variant/20" id="palette-grid">
+<div class="grid grid-cols-10 gap-1.5">
+<!-- 1-10 -->
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">1</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">2</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">3</button>
+<button class="h-7 rounded-full bg-secondary-container text-secondary font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">4</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">5</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">6</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">7</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">8</button>
+<button class="h-7 rounded-full bg-secondary-container text-secondary font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">9</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">10</button>
+<!-- 11-20 -->
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">11</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">12</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center tabular-nums" type="button">13</button>
+<button class="h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold ring-2 ring-on-surface flex items-center justify-center tabular-nums" type="button">14</button>
+<button class="h-7 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center tabular-nums" type="button">15</button>
+<button class="h-7 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center tabular-nums" type="button">16</button>
+<button class="h-7 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center tabular-nums" type="button">17</button>
+<button class="h-7 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center tabular-nums" type="button">18</button>
+<button class="h-7 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center tabular-nums" type="button">19</button>
+<button class="h-7 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center tabular-nums" type="button">20</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Above BottomNavBar) -->
+<div class="fixed bottom-[62px] left-0 w-full z-40 bg-surface-container-lowest/95 backdrop-blur-md px-4 py-2.5">
+<div class="max-w-md mx-auto flex items-center justify-between gap-2">
+<button class="px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all active:scale-95" id="clear-btn" type="button">
+        Clear
+      </button>
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-surface-container-high border border-secondary/50 text-on-surface font-label-md text-label-md hover:bg-secondary-container/20 transition-all active:scale-95" type="button">
+        Review &amp; Next
+      </button>
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold shadow-[0_0_16px_rgba(0,255,135,0.2)] hover:brightness-105 transition-all active:scale-95" type="button">
+        Save &amp; Next →
+      </button>
+</div>
+</div>
+<!-- BottomNavBar (Syllabus active) -->
+<nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_tree" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="supervisor_account">supervisor_account</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    // Live Countdown Timer
+    let totalSeconds = 42 * 60 + 18;
+    const timerEl = document.getElementById('countdown-timer');
+    setInterval(() => {
+      if (totalSeconds > 0) totalSeconds--;
+      const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      timerEl.textContent = `${hrs}:${mins}:${secs}`;
+    }, 1000);
+
+    // Collapsible Question Palette
+    const paletteToggle = document.getElementById('palette-toggle');
+    const paletteGrid = document.getElementById('palette-grid');
+    const paletteChevron = document.getElementById('palette-chevron');
+    paletteToggle.addEventListener('click', () => {
+      paletteGrid.classList.toggle('hidden');
+      paletteChevron.classList.toggle('rotate-180');
+    });
+
+    // Option Selection
+    const optionCards = document.querySelectorAll('.option-card');
+    function selectOption(targetCard) {
+      optionCards.forEach(card => {
+        card.classList.remove('bg-primary-container/10', 'border-primary-container');
+        card.classList.add('bg-surface-container', 'border-outline-variant/40');
+        const badge = card.querySelector('.option-badge');
+        badge.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+        badge.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+        const existingCheck = card.querySelector('.option-check');
+        if (existingCheck) existingCheck.remove();
+      });
+
+      if (targetCard) {
+        targetCard.classList.remove('bg-surface-container', 'border-outline-variant/40');
+        targetCard.classList.add('bg-primary-container/10', 'border-primary-container');
+        const badge = targetCard.querySelector('.option-badge');
+        badge.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+        badge.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+        const check = document.createElement('span');
+        check.className = 'option-check material-symbols-outlined text-primary-container text-[20px] ml-auto';
+        check.setAttribute('data-icon', 'check_circle');
+        check.style.fontVariationSettings = "'FILL' 1";
+        check.textContent = 'check_circle';
+        targetCard.appendChild(check);
+      }
+    }
+
+    optionCards.forEach(card => {
+      card.addEventListener('click', () => selectOption(card));
+    });
+
+    // Clear Selection
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      selectOption(null);
+    });
+
+    // Mark for Review Toggle
+    const bookmarkBtn = document.getElementById('bookmark-btn');
+    const bookmarkIcon = document.getElementById('bookmark-icon');
+    let isBookmarked = false;
+    bookmarkBtn.addEventListener('click', () => {
+      isBookmarked = !isBookmarked;
+      if (isBookmarked) {
+        bookmarkBtn.classList.add('border-secondary/60', 'bg-secondary-container/25', 'text-secondary');
+        bookmarkBtn.classList.remove('border-outline-variant/50', 'bg-surface-container-low', 'text-on-surface-variant');
+        bookmarkIcon.style.fontVariationSettings = "'FILL' 1";
+      } else {
+        bookmarkBtn.classList.remove('border-secondary/60', 'bg-secondary-container/25', 'text-secondary');
+        bookmarkBtn.classList.add('border-outline-variant/50', 'bg-surface-container-low', 'text-on-surface-variant');
+        bookmarkIcon.style.fontVariationSettings = "'FILL' 0";
+      }
+    });
+
+    // Language Toggle
+    const langToggle = document.getElementById('lang-toggle');
+    const questionText = document.getElementById('question-text');
+    let isTelugu = false;
+    langToggle.addEventListener('click', () => {
+      isTelugu = !isTelugu;
+      questionText.textContent = isTelugu
+        ? 'ఒక రైలు 240 మీటర్ల ప్లాట్‌ఫారమ్‌ను 18 సెకన్లలో మరియు ఒక స్తంభాన్ని 10 సెకన్లలో దాటుతుంది. రైలు పొడవు మరియు దాని వేగం (కి.మీ/గం లో) ఎంత?'
+        : 'A train crosses a 240m platform in 18s and a pole in 10s. What is the length of the train and its speed in km/h?';
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Playground</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#003919",
+            "secondary": "#d2bbff",
+            "inverse-on-surface": "#2f3037",
+            "secondary-fixed": "#eaddff",
+            "surface-container-low": "#1a1b21",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#3f008e",
+            "on-primary-container": "#007138",
+            "surface-tint": "#00e478",
+            "tertiary": "#fffaf7",
+            "surface-container-highest": "#34343b",
+            "primary-container": "#00ff87",
+            "surface-variant": "#34343b",
+            "on-tertiary-fixed": "#241a00",
+            "error-container": "#93000a",
+            "on-tertiary": "#3d2f00",
+            "tertiary-fixed-dim": "#e5c364",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-surface": "#e3e1ea",
+            "on-primary-fixed-variant": "#005227",
+            "inverse-primary": "#006d36",
+            "on-secondary-container": "#c9aeff",
+            "tertiary-container": "#ffdb79",
+            "on-primary-fixed": "#00210c",
+            "outline-variant": "#3b4b3d",
+            "surface-container-high": "#292a30",
+            "on-secondary-fixed": "#25005a",
+            "secondary-fixed-dim": "#d2bbff",
+            "surface-bright": "#383940",
+            "surface-container-lowest": "#0d0e14",
+            "surface-dim": "#121319",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#795f01",
+            "tertiary-fixed": "#ffe08d",
+            "outline": "#849585",
+            "primary-fixed": "#60ff98",
+            "on-error": "#690005",
+            "secondary-container": "#6001d1",
+            "primary": "#f1ffef",
+            "on-surface-variant": "#b9cbb9",
+            "surface-container": "#1e1f26",
+            "inverse-surface": "#e3e1ea",
+            "surface": "#121319",
+            "background": "#121319",
+            "primary-fixed-dim": "#00e478",
+            "on-background": "#e3e1ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2.5">
+<button aria-label="Streak Bolt" class="flex items-center justify-center w-9 h-9 rounded-xl bg-surface-container-low text-primary-container dark:text-primary-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg font-extrabold tracking-tight text-on-surface dark:text-on-surface">GRIND100</span>
+</div>
+<button aria-label="Notifications" class="relative flex items-center justify-center w-9 h-9 rounded-xl bg-surface-container-low text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-3 pb-28 space-y-5">
+<section class="space-y-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">Playground</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Targeted Speed &amp; Accuracy Drills</p>
+</section>
+<section aria-label="Drill Modes" class="-mx-4 px-4">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="mode-chips">
+<button class="mode-chip shrink-0 px-3.5 py-2 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container transition-all duration-200 active:scale-95" data-mode="Speed Drill" type="button">
+          Speed Drill
+        </button>
+<button class="mode-chip shrink-0 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-mode="Topic Sprint" type="button">
+          Topic Sprint
+        </button>
+<button class="mode-chip shrink-0 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-mode="Mixed Bag" type="button">
+          Mixed Bag
+        </button>
+<button class="mode-chip shrink-0 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-mode="Weak Topics Only" type="button">
+          Weak Topics Only
+        </button>
+<button class="mode-chip shrink-0 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-mode="Error-Vault Replay" type="button">
+          Error-Vault Replay
+        </button>
+<button class="mode-chip shrink-0 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-mode="PYQs" type="button">
+          PYQs
+        </button>
+</div>
+</section>
+<section aria-label="Drill Configuration" class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 space-y-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Exam Pattern</span>
+<span class="font-label-sm text-label-sm text-primary-container">Tier-I / Prelims</span>
+</div>
+<div class="grid grid-cols-4 gap-2" id="exam-pills">
+<button class="exam-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-primary-container/15 text-primary-container border border-primary-container/50 transition-all duration-200 active:scale-95" type="button">SSC CGL</button>
+<button class="exam-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">RRB NTPC</button>
+<button class="exam-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">AP SI</button>
+<button class="exam-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">Constable</button>
+</div>
+</div>
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Difficulty</span>
+<div class="grid grid-cols-4 gap-2" id="difficulty-pills">
+<button class="diff-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">Easy</button>
+<button class="diff-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-primary-container/15 text-primary-container border border-primary-container/50 transition-all duration-200 active:scale-95" type="button">Standard</button>
+<button class="diff-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">Exam</button>
+<button class="diff-pill py-2 px-1.5 rounded-xl font-label-sm text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant/30 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">Extreme</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="bg-surface-container rounded-xl p-3 border border-outline-variant/25 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Question Count</span>
+<div class="flex items-center justify-between">
+<button aria-label="Decrease Questions" class="w-7 h-7 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all" id="q-minus" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums" id="q-value">15 Qs</span>
+<button aria-label="Increase Questions" class="w-7 h-7 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all" id="q-plus" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-3 border border-outline-variant/25 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Timer</span>
+<div class="flex items-center justify-between">
+<button aria-label="Decrease Timer" class="w-7 h-7 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all" id="t-minus" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums" id="t-value">10 min</span>
+<button aria-label="Increase Timer" class="w-7 h-7 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all" id="t-plus" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-error">warning</span>
+<span class="font-label-md text-label-md text-on-surface">Negative Marking</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container/40 text-error border border-error/30 tabular-nums" id="neg-badge">ON -0.50</span>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 focus:outline-none" id="neg-toggle" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary-container shadow-sm transition duration-200 mt-0.5 ml-0.5" id="neg-knob"></span>
+</button>
+</div>
+</section>
+<section aria-label="Pass-wise Strategy" class="bg-surface-container-lowest rounded-xl p-4 border border-secondary/30 flex items-center justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">layers</span>
+<span class="font-title-md text-title-md text-on-surface">Pass-wise Strategy</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pass 1: Direct • Pass 2: Moderate • Pass 3: Hard</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-secondary-container transition-colors duration-200 focus:outline-none" id="pass-toggle" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-secondary shadow-sm transition duration-200 mt-0.5 ml-0.5" id="pass-knob"></span>
+</button>
+</section>
+<button class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,255,135,0.2)] hover:brightness-105 active:scale-[0.98] transition-all duration-200" id="start-cta" type="button">
+<span id="cta-text">Start Speed Drill →</span>
+</button>
+<section aria-label="Live Benchmark Preview" class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 space-y-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Live Benchmark Preview</span>
+</div>
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-container/12 text-primary-container border border-primary-container/30 tabular-nums">
+          Top Ranker Benchmark: 18s
+        </span>
+</div>
+<div class="bg-surface-container rounded-xl p-3.5 border border-outline-variant/20">
+<p class="font-title-md text-title-md text-on-surface tabular-nums tracking-tight">
+          14.28% of 847 + 12.5% of 512 = ?
+        </p>
+</div>
+<div class="flex items-center justify-between pt-0.5">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-tertiary-container border border-tertiary-container/30 font-label-sm text-label-sm hover:bg-surface-bright active:scale-95 transition-all" id="shortcut-btn" type="button">
+<span class="material-symbols-outlined text-[15px]">tips_and_updates</span>
+<span>15-Sec Shortcut</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">Mental Math • Quant</span>
+</div>
+<div class="hidden bg-surface-container-low rounded-xl p-3 border border-tertiary-container/25 space-y-1" id="shortcut-drawer">
+<p class="font-label-sm text-label-sm text-tertiary-container">Fraction Conversion Trick:</p>
+<p class="font-body-md text-body-md text-on-surface-variant tabular-nums">
+          14.28% = 1/7 (847 ÷ 7 = 121)  |  12.5% = 1/8 (512 ÷ 8 = 64) → <span class="text-primary-container font-semibold">185</span>
+</p>
+</div>
+</section>
+</main>
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="font-label-sm text-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">supervisor_account</span>
+<span class="font-label-sm text-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    const modeChips = document.querySelectorAll('.mode-chip');
+    const ctaText = document.getElementById('cta-text');
+    modeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        modeChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+        });
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container');
+        ctaText.textContent = `Start ${chip.dataset.mode} →`;
+      });
+    });
+
+    function setupPillGroup(selector) {
+      const pills = document.querySelectorAll(selector);
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => {
+            p.classList.remove('bg-primary-container/15', 'text-primary-container', 'border-primary-container/50');
+            p.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant/30');
+          });
+          pill.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant/30');
+          pill.classList.add('bg-primary-container/15', 'text-primary-container', 'border-primary-container/50');
+        });
+      });
+    }
+    setupPillGroup('.exam-pill');
+    setupPillGroup('.diff-pill');
+
+    let qCount = 15;
+    let tCount = 10;
+    const qVal = document.getElementById('q-value');
+    const tVal = document.getElementById('t-value');
+    document.getElementById('q-minus').addEventListener('click', () => {
+      if (qCount > 5) { qCount -= 5; qVal.textContent = `${qCount} Qs`; }
+    });
+    document.getElementById('q-plus').addEventListener('click', () => {
+      if (qCount < 100) { qCount += 5; qVal.textContent = `${qCount} Qs`; }
+    });
+    document.getElementById('t-minus').addEventListener('click', () => {
+      if (tCount > 5) { tCount -= 5; tVal.textContent = `${tCount} min`; }
+    });
+    document.getElementById('t-plus').addEventListener('click', () => {
+      if (tCount < 60) { tCount += 5; tVal.textContent = `${tCount} min`; }
+    });
+
+    const negToggle = document.getElementById('neg-toggle');
+    const negKnob = document.getElementById('neg-knob');
+    const negBadge = document.getElementById('neg-badge');
+    let negOn = true;
+    negToggle.addEventListener('click', () => {
+      negOn = !negOn;
+      negToggle.setAttribute('aria-checked', String(negOn));
+      if (negOn) {
+        negToggle.classList.replace('bg-surface-container-high', 'bg-primary-container');
+        negKnob.classList.replace('translate-x-0.5', 'translate-x-5');
+        negBadge.textContent = 'ON -0.50';
+        negBadge.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'border-outline-variant/30');
+        negBadge.classList.add('bg-error-container/40', 'text-error', 'border-error/30');
+      } else {
+        negToggle.classList.replace('bg-primary-container', 'bg-surface-container-high');
+        negKnob.classList.replace('translate-x-5', 'translate-x-0.5');
+        negBadge.textContent = 'OFF';
+        negBadge.classList.remove('bg-error-container/40', 'text-error', 'border-error/30');
+        negBadge.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'border-outline-variant/30');
+      }
+    });
+
+    const passToggle = document.getElementById('pass-toggle');
+    const passKnob = document.getElementById('pass-knob');
+    let passOn = true;
+    passToggle.addEventListener('click', () => {
+      passOn = !passOn;
+      passToggle.setAttribute('aria-checked', String(passOn));
+      if (passOn) {
+        passToggle.classList.replace('bg-surface-container-high', 'bg-secondary-container');
+        passKnob.classList.replace('translate-x-0.5', 'translate-x-5');
+      } else {
+        passToggle.classList.replace('bg-secondary-container', 'bg-surface-container-high');
+        passKnob.classList.replace('translate-x-5', 'translate-x-0.5');
+      }
+    });
+
+    const shortcutBtn = document.getElementById('shortcut-btn');
+    const shortcutDrawer = document.getElementById('shortcut-drawer');
+    shortcutBtn.addEventListener('click', () => {
+      shortcutDrawer.classList.toggle('hidden');
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

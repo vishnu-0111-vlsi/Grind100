@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Daily GS Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#d2bbff",
+            "tertiary": "#fffaf7",
+            "on-background": "#e3e1ea",
+            "primary": "#f1ffef",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#e5c364",
+            "on-primary-fixed": "#00210c",
+            "surface-bright": "#383940",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1e1f26",
+            "on-surface": "#e3e1ea",
+            "on-primary": "#003919",
+            "error": "#ffb4ab",
+            "surface-tint": "#00e478",
+            "on-secondary-container": "#c9aeff",
+            "secondary-container": "#6001d1",
+            "primary-fixed": "#60ff98",
+            "background": "#121319",
+            "on-tertiary-fixed": "#241a00",
+            "on-secondary-fixed": "#25005a",
+            "inverse-on-surface": "#2f3037",
+            "on-tertiary-container": "#795f01",
+            "surface-dim": "#121319",
+            "surface-container-low": "#1a1b21",
+            "on-tertiary": "#3d2f00",
+            "surface": "#121319",
+            "on-secondary": "#3f008e",
+            "secondary-fixed-dim": "#d2bbff",
+            "primary-fixed-dim": "#00e478",
+            "tertiary-container": "#ffdb79",
+            "surface-container-lowest": "#0d0e14",
+            "on-tertiary-fixed-variant": "#584400",
+            "primary-container": "#00ff87",
+            "on-primary-fixed-variant": "#005227",
+            "on-error": "#690005",
+            "inverse-primary": "#006d36",
+            "surface-variant": "#34343b",
+            "inverse-surface": "#e3e1ea",
+            "on-surface-variant": "#b9cbb9",
+            "surface-container-high": "#292a30",
+            "secondary-fixed": "#eaddff",
+            "surface-container-highest": "#34343b",
+            "tertiary-fixed": "#ffe08d",
+            "outline-variant": "#3b4b3d",
+            "outline": "#849585",
+            "on-primary-container": "#007138",
+            "on-secondary-fixed-variant": "#5a00c6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container dark:text-primary-container" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">GRIND100</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</header>
+<main class="px-margin pt-space-md space-y-space-md max-w-md mx-auto">
+<!-- Header Section -->
+<section class="space-y-space-xs">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Daily GS Hub</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Top 10 High-Yield • 14 May</p>
+</div>
+<span class="inline-flex items-center gap-1 bg-secondary-container/25 text-secondary border border-secondary/40 rounded-full px-space-sm py-space-xs font-label-sm text-label-sm shrink-0 mt-1 tabular-nums">
+          Static GK: 68%
+        </span>
+</div>
+</section>
+<!-- Primary Electric Green CTA -->
+<section>
+<button class="w-full min-h-[48px] bg-primary-container text-on-primary-fixed font-label-lg text-label-lg rounded-xl px-4 py-3 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,255,135,0.2)] active:scale-[0.98] transition-all duration-200" id="flash-quiz-btn">
+<span class="material-symbols-outlined text-[20px]" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span>Start 10-Q Flash Quiz (5 Today + 5 Old)</span>
+</button>
+</section>
+<!-- Horizontal Scrollable Category Filter Chips -->
+<section aria-label="Category filters">
+<div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pb-1" id="category-chips">
+<button class="chip-btn shrink-0 rounded-full px-3 py-1.5 font-label-md text-label-md bg-primary-container text-on-primary-fixed transition-all duration-200 active:scale-95" data-cat="all">
+          All (10)
+        </button>
+<button class="chip-btn shrink-0 rounded-full px-3 py-1.5 font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-cat="ap">
+          AP-Specific
+        </button>
+<button class="chip-btn shrink-0 rounded-full px-3 py-1.5 font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-cat="polity">
+          Polity
+        </button>
+<button class="chip-btn shrink-0 rounded-full px-3 py-1.5 font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-cat="economy">
+          Economy
+        </button>
+<button class="chip-btn shrink-0 rounded-full px-3 py-1.5 font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-cat="scitech">
+          Sci &amp; Tech
+        </button>
+<button class="chip-btn shrink-0 rounded-full px-3 py-1.5 font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-cat="static">
+          Static GK
+        </button>
+</div>
+</section>
+<!-- Compact Monthly & 6-Month Revision Pack Card -->
+<section>
+<div class="bg-surface-container rounded-xl p-space-md border border-outline-variant/30 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="inventory_2">inventory_2</span>
+<h2 class="font-title-md text-title-md text-on-surface truncate">Monthly &amp; 6-Month Revision Pack</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">High-yield Prelims &amp; Mains digest</p>
+</div>
+<button class="shrink-0 bg-surface-container-high hover:bg-surface-bright text-on-surface border border-secondary/40 rounded-lg px-3 py-2 font-label-sm text-label-sm flex items-center gap-1.5 active:scale-95 transition-all duration-200" id="export-md-btn">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="download">download</span>
+<span>Auto-Compiled • Export .md</span>
+</button>
+</div>
+</section>
+<!-- Vertical Feed of High-Yield News Cards -->
+<section class="space-y-space-md" id="news-feed">
+<!-- Card 1: 16th Finance Commission -->
+<article class="news-card bg-surface-container rounded-xl p-space-md border border-outline-variant/30 space-y-3" data-category="polity">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center bg-primary-container/10 text-primary-container border border-primary-container/30 rounded-full px-space-sm py-space-xs font-label-sm text-label-sm">
+            POLITY • EXAM RELEVANCE: HIGH
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">#01</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+          16th Finance Commission Terms of Reference &amp; Devolution Roadmap
+        </h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Constituted under <span class="text-primary-container font-semibold tabular-nums">Article 280</span> of the Constitution, chaired by Dr. Arvind Panagariya.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Recommendations will cover a <span class="text-primary-container font-semibold tabular-nums">5-year</span> award period starting <span class="text-primary-container font-semibold tabular-nums">1 April 2026</span>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Mandated to review disaster management financing under the <span class="text-primary-container font-semibold">Disaster Management Act, 2005</span>.</span>
+</li>
+</ul>
+<div class="bg-secondary-container/20 border border-secondary/30 rounded-lg p-3">
+<p class="font-label-sm text-label-sm text-secondary mb-1">Why this matters for exam:</p>
+<p class="font-body-md text-body-md text-on-surface">
+            Direct Prelims staple on <span class="text-secondary font-semibold">Article 280</span> composition, vertical vs. horizontal devolution criteria, and 15th FC's <span class="tabular-nums">41%</span> share benchmark.
+          </p>
+</div>
+</article>
+<!-- Card 2: AP-Specific Polavaram / Amaravati Update -->
+<article class="news-card bg-surface-container rounded-xl p-space-md border border-outline-variant/30 space-y-3" data-category="ap">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center bg-primary-container/10 text-primary-container border border-primary-container/30 rounded-full px-space-sm py-space-xs font-label-sm text-label-sm">
+            AP-SPECIFIC • EXAM RELEVANCE: HIGH
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">#02</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+          Polavaram Irrigation Project &amp; Amaravati Capital Phase-II Acceleration
+        </h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Union Cabinet cleared <span class="text-primary-container font-semibold tabular-nums">₹12,157 Cr</span> tranche for Polavaram diaphragm wall &amp; cofferdam completion by <span class="text-primary-container font-semibold tabular-nums">2026</span>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Declared a National Project under <span class="text-primary-container font-semibold tabular-nums">Section 90</span> of the AP Reorganisation Act, <span class="text-primary-container font-semibold tabular-nums">2014</span>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Amaravati trunk infrastructure receives <span class="text-primary-container font-semibold tabular-nums">₹15,000 Cr</span> multilateral support via World Bank &amp; ADB.</span>
+</li>
+</ul>
+<div class="bg-secondary-container/20 border border-secondary/30 rounded-lg p-3">
+<p class="font-label-sm text-label-sm text-secondary mb-1">Why this matters for exam:</p>
+<p class="font-body-md text-body-md text-on-surface">
+            High-probability APPSC Group-1 &amp; Group-2 question on Godavari-Krishna interlinking, <span class="text-secondary font-semibold">AP Reorganisation Act</span> provisions, and capital region funding.
+          </p>
+</div>
+</article>
+<!-- Card 3: RBI Repo Rate & Inflation -->
+<article class="news-card bg-surface-container rounded-xl p-space-md border border-outline-variant/30 space-y-3" data-category="economy">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center bg-primary-container/10 text-primary-container border border-primary-container/30 rounded-full px-space-sm py-space-xs font-label-sm text-label-sm">
+            ECONOMY • EXAM RELEVANCE: HIGH
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">#03</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+          RBI MPC Holds Repo Rate Steady Amid Food Inflation Watch
+        </h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Monetary Policy Committee voted <span class="text-primary-container font-semibold tabular-nums">4:2</span> to keep the policy Repo Rate unchanged at <span class="text-primary-container font-semibold tabular-nums">6.50%</span>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>FY25 real GDP growth projected at <span class="text-primary-container font-semibold tabular-nums">7.2%</span>, while CPI headline inflation target remains <span class="text-primary-container font-semibold tabular-nums">4% (±2%)</span>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-2 shrink-0"></span>
+<span>Standing Deposit Facility (SDF) rate stands at <span class="text-primary-container font-semibold tabular-nums">6.25%</span>; MSF rate at <span class="text-primary-container font-semibold tabular-nums">6.75%</span>.</span>
+</li>
+</ul>
+<div class="bg-secondary-container/20 border border-secondary/30 rounded-lg p-3">
+<p class="font-label-sm text-label-sm text-secondary mb-1">Why this matters for exam:</p>
+<p class="font-body-md text-body-md text-on-surface">
+            Core Economy concept: understand the <span class="text-secondary font-semibold">LAF corridor</span> (SDF–Repo–MSF), MPC statutory mandate under RBI Act 1934, and core vs. headline CPI.
+          </p>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Primary navigation" class="bg-surface-container dark:bg-surface-container fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_tree" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="font-label-sm text-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="supervisor_account">supervisor_account</span>
+<span class="font-label-sm text-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const chips = document.querySelectorAll('.chip-btn');
+      const cards = document.querySelectorAll('.news-card');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            c.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+            c.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+          });
+          chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+          chip.classList.add('bg-primary-container', 'text-on-primary-fixed');
+
+          const selected = chip.getAttribute('data-cat');
+          cards.forEach((card) => {
+            if (selected === 'all' || card.getAttribute('data-category') === selected) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const exportBtn = document.getElementById('export-md-btn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const original = exportBtn.innerHTML;
+          exportBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="check_circle">check_circle</span><span>Exported .md</span>';
+          setTimeout(() => { exportBtn.innerHTML = original; }, 1800);
+        });
+      }
+    })();
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

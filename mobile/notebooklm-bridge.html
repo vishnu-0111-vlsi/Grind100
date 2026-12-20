@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Notebook Bridge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#d2bbff",
+            "tertiary": "#fffaf7",
+            "on-background": "#e3e1ea",
+            "primary": "#f1ffef",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#e5c364",
+            "on-primary-fixed": "#00210c",
+            "surface-bright": "#383940",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1e1f26",
+            "on-surface": "#e3e1ea",
+            "on-primary": "#003919",
+            "error": "#ffb4ab",
+            "surface-tint": "#00e478",
+            "on-secondary-container": "#c9aeff",
+            "secondary-container": "#6001d1",
+            "primary-fixed": "#60ff98",
+            "background": "#121319",
+            "on-tertiary-fixed": "#241a00",
+            "on-secondary-fixed": "#25005a",
+            "inverse-on-surface": "#2f3037",
+            "on-tertiary-container": "#795f01",
+            "surface-dim": "#121319",
+            "surface-container-low": "#1a1b21",
+            "on-tertiary": "#3d2f00",
+            "surface": "#121319",
+            "on-secondary": "#3f008e",
+            "secondary-fixed-dim": "#d2bbff",
+            "primary-fixed-dim": "#00e478",
+            "tertiary-container": "#ffdb79",
+            "surface-container-lowest": "#0d0e14",
+            "on-tertiary-fixed-variant": "#584400",
+            "primary-container": "#00ff87",
+            "on-primary-fixed-variant": "#005227",
+            "on-error": "#690005",
+            "inverse-primary": "#006d36",
+            "surface-variant": "#34343b",
+            "inverse-surface": "#e3e1ea",
+            "on-surface-variant": "#b9cbb9",
+            "surface-container-high": "#292a30",
+            "secondary-fixed": "#eaddff",
+            "surface-container-highest": "#34343b",
+            "tertiary-fixed": "#ffe08d",
+            "outline-variant": "#3b4b3d",
+            "outline": "#849585",
+            "on-primary-container": "#007138",
+            "on-secondary-fixed-variant": "#5a00c6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24 antialiased">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<button aria-label="GRIND100" class="text-primary-container dark:text-primary-container flex items-center justify-center p-1 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg font-bold tracking-tight text-on-surface dark:text-on-surface">GRIND100</span>
+</div>
+<button aria-label="Notifications" class="relative text-on-surface-variant dark:text-on-surface-variant flex items-center justify-center p-2 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-margin py-space-md flex flex-col gap-space-md">
+<!-- Page Header -->
+<section class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Notebook Bridge</h1>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="sync">sync</span>
+          Gemini Sync
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Topic: Percentages &amp; Profit/Loss</p>
+</section>
+<!-- Top Action Card: Study in Notebook -->
+<section class="bg-surface-container rounded-xl p-space-md border border-on-surface/10 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Verified Notebook URL
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate max-w-[150px]">notebooklm.google.com/9f8a</span>
+</div>
+<button class="w-full min-h-[48px] bg-primary-container text-on-primary-container rounded-xl px-4 py-3 flex items-center justify-center gap-2 font-label-lg text-label-lg font-bold shadow-[0_0_16px_rgba(0,255,135,0.2)] hover:brightness-110 active:scale-[0.98] transition-all duration-200" type="button">
+<span>Study in Notebook</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</section>
+<!-- Second Card: Log My Session -->
+<section class="bg-surface-container rounded-xl p-space-md border border-on-surface/10 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Log My Session</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step 1 of 2</span>
+</div>
+<textarea class="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md rounded-xl border border-on-surface/15 p-3 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors resize-none" placeholder="Paste NotebookLM chat or upload .md export..." rows="4"></textarea>
+<div class="flex items-center justify-between gap-2">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high border border-on-surface/15 text-on-surface font-label-md text-label-md hover:bg-surface-bright active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload_file">upload_file</span>
+<span>Upload .md</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">0 / 12,000 chars</span>
+</div>
+<div class="flex items-start gap-2 pt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0 mt-0.5" data-icon="info">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-[12px] leading-[16px]">
+          Pasting never marks a topic done — triggers 5-Q typed check.
+        </p>
+</div>
+</section>
+<!-- Alert Banner: Time Mismatch Flagged -->
+<div class="rounded-xl bg-error-container/30 border border-tertiary-fixed-dim/50 px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-[22px] shrink-0" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="font-label-md text-label-md text-tertiary-fixed tabular-nums">
+        Time Mismatch Flagged: 90m claimed vs 15m content logged
+      </p>
+</div>
+<!-- Third Card: LLM Extracted Summary -->
+<section class="bg-surface-container rounded-xl p-space-md border border-on-surface/10 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">LLM Extracted Summary</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]" data-icon="auto_awesome">auto_awesome</span>
+          Parsed
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="bg-surface-container-low rounded-xl p-3 border border-on-surface/10 flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Formulas</span>
+<span class="material-symbols-outlined text-[18px] text-primary-container" data-icon="function">function</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Markup, Discount, Net %</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3 border border-on-surface/10 flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Doubts</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed" data-icon="help">help</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">2</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dishonest dealer cases</span>
+</div>
+</div>
+<button class="w-full min-h-[48px] bg-surface-container-high border border-secondary/50 text-on-surface rounded-xl px-4 py-3 flex items-center justify-center gap-2 font-label-lg text-label-lg hover:bg-surface-bright active:scale-[0.98] transition-all duration-200" type="button">
+<span>Start 5-Q Typed Check →</span>
+</button>
+</section>
+<!-- Fourth Card: Reverse Export to Notebook -->
+<section class="bg-surface-container rounded-xl p-space-md border border-on-surface/10 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Reverse Export to Notebook</h2>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" data-icon="ios_share">ios_share</span>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full min-h-[48px] bg-surface-container-low hover:bg-surface-container-high border border-on-surface/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-on-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="flex items-center gap-2.5 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[20px] text-error" data-icon="folder_special">folder_special</span>
+            Error Vault (.md)
+          </span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="download">download</span>
+</button>
+<button class="w-full min-h-[48px] bg-surface-container-low hover:bg-surface-container-high border border-on-surface/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-on-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="flex items-center gap-2.5 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed" data-icon="data_object">data_object</span>
+            Weak Topics (.json)
+          </span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="download">download</span>
+</button>
+<button class="w-full min-h-[48px] bg-surface-container-low hover:bg-surface-container-high border border-on-surface/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-on-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="flex items-center gap-2.5 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[20px] text-primary-container" data-icon="event_repeat">event_repeat</span>
+            Revise Today (.md)
+          </span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="download">download</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="syllabus-tree.html">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="adaptive-planner.html">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="mentor-mode.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

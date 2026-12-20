@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Wellness &amp; Exports</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#3b4b3d",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-secondary-container": "#c9aeff",
+            "tertiary": "#fffaf7",
+            "on-background": "#e3e1ea",
+            "on-surface": "#e3e1ea",
+            "on-surface-variant": "#b9cbb9",
+            "error-container": "#93000a",
+            "error": "#ffb4ab",
+            "on-primary-container": "#007138",
+            "inverse-on-surface": "#2f3037",
+            "on-primary-fixed-variant": "#005227",
+            "secondary": "#d2bbff",
+            "surface-dim": "#121319",
+            "primary-fixed-dim": "#00e478",
+            "on-tertiary-fixed": "#241a00",
+            "on-secondary": "#3f008e",
+            "background": "#121319",
+            "inverse-surface": "#e3e1ea",
+            "primary-fixed": "#60ff98",
+            "secondary-fixed": "#eaddff",
+            "surface-container-low": "#1a1b21",
+            "primary": "#f1ffef",
+            "surface-container-high": "#292a30",
+            "surface-tint": "#00e478",
+            "tertiary-fixed-dim": "#e5c364",
+            "surface": "#121319",
+            "on-primary": "#003919",
+            "surface-variant": "#34343b",
+            "secondary-container": "#6001d1",
+            "tertiary-container": "#ffdb79",
+            "secondary-fixed-dim": "#d2bbff",
+            "surface-container-highest": "#34343b",
+            "surface-bright": "#383940",
+            "surface-container": "#1e1f26",
+            "tertiary-fixed": "#ffe08d",
+            "on-tertiary": "#3d2f00",
+            "on-error": "#690005",
+            "inverse-primary": "#006d36",
+            "on-tertiary-container": "#795f01",
+            "primary-container": "#00ff87",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-error-container": "#ffdad6",
+            "outline": "#849585",
+            "surface-container-lowest": "#0d0e14"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    @keyframes breathePulse {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    .breathe-ring { animation: breathePulse 8s ease-in-out infinite; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container dark:text-primary-container" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-title-lg font-title-lg font-extrabold tracking-tight text-on-surface dark:text-on-surface">GRIND100</span>
+</div>
+<button aria-label="Notifications" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-2 space-y-4">
+<!-- Page Header -->
+<section class="flex items-center justify-between gap-3 pt-1">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Wellness &amp; Exports</h1>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+        10-Sec Check-In
+      </span>
+</section>
+<!-- Daily Check-In Card -->
+<section class="bg-surface-container rounded-xl p-4 border border-outline-variant/40 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="monitoring">monitoring</span>
+<h2 class="font-title-md text-title-md text-on-surface">Daily Check-In</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">DAY 42</span>
+</div>
+<!-- Compact Selectors Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Sleep -->
+<div class="bg-surface-container-low rounded-xl p-3 border border-outline-variant/30 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sleep</span>
+<span class="font-label-lg text-label-lg text-primary-container tabular-nums" id="sleep-val">7.5h</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="sleep-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('sleep', '6.0h', this)" type="button">6h</button>
+<button class="sleep-btn flex-1 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm transition-all" onclick="selectMetric('sleep', '7.5h', this)" type="button">7.5h</button>
+<button class="sleep-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('sleep', '8.5h', this)" type="button">8.5h</button>
+</div>
+</div>
+<!-- Mood -->
+<div class="bg-surface-container-low rounded-xl p-3 border border-outline-variant/30 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mood</span>
+<span class="font-label-lg text-label-lg text-primary-container" id="mood-val">Locked In</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="mood-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('mood', 'Low', this)" type="button">Low</button>
+<button class="mood-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('mood', 'Steady', this)" type="button">Steady</button>
+<button class="mood-btn flex-1 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm transition-all" onclick="selectMetric('mood', 'Locked In', this)" type="button">Peak</button>
+</div>
+</div>
+<!-- Energy -->
+<div class="bg-surface-container-low rounded-xl p-3 border border-outline-variant/30 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Energy</span>
+<span class="font-label-lg text-label-lg text-primary-container tabular-nums" id="energy-val">8/10</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="energy-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('energy', '5/10', this)" type="button">5</button>
+<button class="energy-btn flex-1 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm transition-all" onclick="selectMetric('energy', '8/10', this)" type="button">8</button>
+<button class="energy-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('energy', '10/10', this)" type="button">10</button>
+</div>
+</div>
+<!-- Focus -->
+<div class="bg-surface-container-low rounded-xl p-3 border border-outline-variant/30 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Focus</span>
+<span class="font-label-lg text-label-lg text-primary-container tabular-nums" id="focus-val">9/10</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="focus-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('focus', '6/10', this)" type="button">6</button>
+<button class="focus-btn flex-1 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm transition-all" onclick="selectMetric('focus', '9/10', this)" type="button">9</button>
+<button class="focus-btn flex-1 py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-all" onclick="selectMetric('focus', '10/10', this)" type="button">10</button>
+</div>
+</div>
+</div>
+<!-- Burnout Detector Banner -->
+<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-primary-container/10 border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="verified_user" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md text-primary-container">Burnout Detector: Low Risk — Stay on Plan</span>
+</div>
+</section>
+<!-- Daily 2-Line Reflection Card -->
+<section class="bg-surface-container rounded-xl p-4 border border-outline-variant/40 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="edit_note">edit_note</span>
+<h2 class="font-title-md text-title-md text-on-surface">Daily 2-Line Reflection</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">AUTO-SAVED</span>
+</div>
+<div class="space-y-2.5">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1" for="went-well">What went well today?</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl px-3 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="went-well" placeholder="Cleared 45 Organic Chem PYQs under 38 mins..." type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1" for="fix-tomorrow">What I will fix tomorrow?</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl px-3 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="fix-tomorrow" placeholder="Start Rotational Motion drill before 7:00 AM..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Mindset & Stamina + Distraction Log (Bento Pair) -->
+<section class="grid grid-cols-1 gap-4">
+<!-- Mindset & Stamina Card -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/40 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="psychology">psychology</span>
+<h2 class="font-title-md text-title-md text-on-surface">Mindset &amp; Stamina</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">RESILIENCE</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface tracking-tight">
+          “Bad Mock = Data, Not Identity”
+        </p>
+<button class="w-full min-h-[48px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-surface-container-high border border-secondary/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-bright active:scale-[0.98] transition-all duration-200" onclick="openBreathingModal()" type="button">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="air">air</span>
+<span>2-Min Test Anxiety Breathing</span>
+</button>
+</div>
+<!-- Distraction Log Card -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/40 flex items-center justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="timer">timer</span>
+<h2 class="font-title-md text-title-md text-on-surface">Distraction Log</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Weekly Hours Recovered: <span class="font-headline-sm text-headline-sm text-primary-container tabular-nums">+6.5h</span></p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-container/10 border border-primary-container/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</section>
+<!-- AI Tutor & Mentor Export Card -->
+<section class="bg-surface-container rounded-xl p-4 border border-outline-variant/40 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="ios_share">ios_share</span>
+<h2 class="font-title-md text-title-md text-on-surface">AI Tutor &amp; Mentor Export</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">READY</span>
+</div>
+<div class="space-y-2.5">
+<button class="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg active:scale-[0.98] transition-all duration-200" onclick="triggerExport('Progress (.json)')" type="button">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="data_object">data_object</span>
+<span>Export Progress (.json)</span>
+</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-surface-container-high border border-secondary/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-bright active:scale-[0.98] transition-all duration-200" onclick="triggerExport('Error &amp; Weak Topics (.md)')" type="button">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="description">description</span>
+<span>Error &amp; Weak Topics (.md)</span>
+</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]" data-icon="download">download</span>
+</button>
+<button class="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-surface-container-high border border-outline-variant/50 text-on-surface font-label-lg text-label-lg hover:bg-surface-bright active:scale-[0.98] transition-all duration-200" onclick="triggerExport('Weekly Mentor Report (.pdf)')" type="button">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span>Weekly Mentor Report (.pdf)</span>
+</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]" data-icon="download">download</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Breathing Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/90 backdrop-blur-sm p-4" id="breathing-modal">
+<div class="w-full max-w-sm bg-surface-container rounded-xl border border-secondary/40 p-6 text-center space-y-5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">BOX BREATHING • 2:00</span>
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface" onclick="closeBreathingModal()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+<div class="absolute inset-0 rounded-full bg-secondary-container/30 border border-secondary/50 breathe-ring"></div>
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface tabular-nums relative z-10" id="breath-timer">02:00</span>
+</div>
+<p class="font-title-md text-title-md text-secondary" id="breath-cue">Inhale 4s • Hold 4s • Exhale 4s</p>
+<button class="w-full py-2.5 rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg border border-outline-variant/40" onclick="closeBreathingModal()" type="button">Done</button>
+</div>
+</div>
+<!-- Export Toast -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-primary-container/40 text-primary-container font-label-md text-label-md shadow-lg" id="export-toast">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span id="export-toast-text">Exported!</span>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="syllabus-tree.html">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="adaptive-planner.html">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="mentor-mode.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    function selectMetric(group, value, btn) {
+      document.getElementById(group + '-val').textContent = value;
+      document.querySelectorAll('.' + group + '-btn').forEach(el => {
+        el.classList.remove('bg-primary-container', 'text-on-primary-container');
+        el.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+    }
+
+    let breathInterval = null;
+    function openBreathingModal() {
+      const modal = document.getElementById('breathing-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      let seconds = 120;
+      const timerEl = document.getElementById('breath-timer');
+      clearInterval(breathInterval);
+      breathInterval = setInterval(() => {
+        seconds--;
+        if (seconds <= 0) {
+          closeBreathingModal();
+          return;
+        }
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        timerEl.textContent = m + ':' + s;
+      }, 1000);
+    }
+
+    function closeBreathingModal() {
+      clearInterval(breathInterval);
+      const modal = document.getElementById('breathing-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('breath-timer').textContent = '02:00';
+    }
+
+    function triggerExport(label) {
+      const toast = document.getElementById('export-toast');
+      document.getElementById('export-toast-text').textContent = 'Generated ' + label;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

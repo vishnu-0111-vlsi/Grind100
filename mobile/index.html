@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 - Today's Mission</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#3f008e",
+            "on-secondary-fixed": "#25005a",
+            "primary-fixed-dim": "#00e478",
+            "on-tertiary-fixed": "#241a00",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-container-high": "#292a30",
+            "inverse-on-surface": "#2f3037",
+            "tertiary-fixed-dim": "#e5c364",
+            "on-tertiary": "#3d2f00",
+            "secondary-fixed-dim": "#d2bbff",
+            "on-surface": "#e3e1ea",
+            "tertiary-fixed": "#ffe08d",
+            "surface-variant": "#34343b",
+            "on-surface-variant": "#b9cbb9",
+            "tertiary": "#fffaf7",
+            "primary-fixed": "#60ff98",
+            "outline": "#849585",
+            "error-container": "#93000a",
+            "inverse-primary": "#006d36",
+            "surface-container-highest": "#34343b",
+            "on-tertiary-fixed-variant": "#584400",
+            "tertiary-container": "#ffdb79",
+            "surface-container-low": "#1a1b21",
+            "on-secondary-container": "#c9aeff",
+            "on-tertiary-container": "#795f01",
+            "secondary-fixed": "#eaddff",
+            "inverse-surface": "#e3e1ea",
+            "surface-tint": "#00e478",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "surface-bright": "#383940",
+            "outline-variant": "#3b4b3d",
+            "surface-container": "#1e1f26",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#00210c",
+            "secondary-container": "#6001d1",
+            "background": "#121319",
+            "on-primary": "#003919",
+            "secondary": "#d2bbff",
+            "surface-container-lowest": "#0d0e14",
+            "surface-dim": "#121319",
+            "primary": "#f1ffef",
+            "surface": "#121319",
+            "on-primary-container": "#007138",
+            "on-background": "#e3e1ea",
+            "primary-container": "#00ff87",
+            "on-primary-fixed-variant": "#005227"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container dark:text-primary-container text-2xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">GRIND100</span>
+</div>
+<div class="flex items-center gap-2.5">
+<!-- 14-Day Streak Pill -->
+<div class="flex items-center gap-1.5 bg-primary-container/15 border border-primary-container/40 rounded-full px-3 py-1">
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-sm text-label-sm text-primary-container tabular-nums">14 DAY STREAK</span>
+</div>
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="px-4 pt-2 space-y-space-md max-w-md mx-auto">
+<!-- Hero Section: AIR 100 Target Gauge & Countdown -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10">
+<div class="flex items-center justify-between gap-4">
+<!-- Circular AIR 100 Target Gauge -->
+<div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-high" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary-container drop-shadow-[0_0_8px_rgba(0,255,135,0.45)]" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="84.44" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface tabular-nums leading-none">68%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Readiness</span>
+</div>
+</div>
+<!-- Countdown & Language Toggle -->
+<div class="flex-1 flex flex-col justify-between gap-3">
+<div>
+<span class="inline-block font-label-sm text-label-sm text-primary-container tracking-wider mb-1">AIR 100 TARGET</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface tabular-nums leading-snug">SSC CGL Tier 1: <span class="text-primary-container">84 Days Left</span></h1>
+</div>
+<!-- Telugu / English Toggle Pill -->
+<div aria-label="Language toggle" class="inline-flex items-center self-start bg-surface-container-lowest p-1 rounded-full border border-on-surface/10" role="group">
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-fixed transition-all duration-200" id="lang-en" onclick="setLang('en')" type="button">
+              English
+            </button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" id="lang-te" onclick="setLang('te')" type="button">
+              తెలుగు
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Mentor's Note Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-secondary-container/70 relative overflow-hidden">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/30 border border-secondary/30 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-xl" style="font-variation-settings: 'FILL' 1;">supervisor_account</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary">MENTOR'S NOTE</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Today, 06:00 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed" id="mentor-quote">
+            "Focus on Percentage-to-Fraction speed today. No excuses."
+          </p>
+</div>
+</div>
+</section>
+<!-- Daily Commitment Contract Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-title-md text-title-md text-on-surface">Today's 3 Must-Do Tasks</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums" id="commit-status">0/3 Locked</span>
+</div>
+<div class="space-y-2.5 mb-4">
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest border border-on-surface/5 cursor-pointer hover:border-primary-container/30 transition-colors">
+<input class="commit-check w-5 h-5 rounded bg-surface-container-high border-on-surface/20 text-primary-container focus:ring-0 focus:ring-offset-0" onchange="updateCommitCount()" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">50 Percentage-to-Fraction speed drills</span>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest border border-on-surface/5 cursor-pointer hover:border-primary-container/30 transition-colors">
+<input class="commit-check w-5 h-5 rounded bg-surface-container-high border-on-surface/20 text-primary-container focus:ring-0 focus:ring-offset-0" onchange="updateCommitCount()" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Clear Ratio &amp; Proportion backlog</span>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest border border-on-surface/5 cursor-pointer hover:border-primary-container/30 transition-colors">
+<input class="commit-check w-5 h-5 rounded bg-surface-container-high border-on-surface/20 text-primary-container focus:ring-0 focus:ring-offset-0" onchange="updateCommitCount()" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Complete Profit &amp; Loss 3h deep block</span>
+</label>
+</div>
+<button class="w-full min-h-[48px] rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,255,135,0.2)] active:scale-[0.98] transition-all duration-200" id="commit-btn" onclick="handleCommit()" type="button">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span id="commit-btn-text">I Commit</span>
+</button>
+</section>
+<!-- Today's Mission List -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-title-md text-title-md text-on-surface">Today's Mission</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">3 BLOCKS • 4h 05m</span>
+</div>
+<div class="space-y-2.5">
+<!-- Item 1: REVISION DUE -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10 flex items-center justify-between gap-3">
+<div class="space-y-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container/25 border border-secondary/40 font-label-sm text-label-sm text-secondary">
+              REVISION DUE
+            </span>
+<h3 class="font-title-md text-title-md text-on-surface">Algebra Identities</h3>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">20m</span>
+<button aria-label="Start Algebra Identities" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary-container hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Item 2: BACKLOG x2 (Amber Warning) -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-tertiary-fixed-dim/40 flex items-center justify-between gap-3">
+<div class="space-y-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-container/15 border border-tertiary-fixed-dim/50 font-label-sm text-label-sm text-tertiary-container">
+<span class="material-symbols-outlined text-xs">warning</span>
+              BACKLOG x2
+            </span>
+<h3 class="font-title-md text-title-md text-on-surface">Ratio &amp; Proportion</h3>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<span class="font-label-md text-label-md text-tertiary-container tabular-nums">45m</span>
+<button aria-label="Start Ratio and Proportion" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary-container hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Item 3: NEW -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10 flex items-center justify-between gap-3">
+<div class="space-y-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/40 font-label-sm text-label-sm text-primary-container">
+              NEW
+            </span>
+<h3 class="font-title-md text-title-md text-on-surface">Maths Phase 1: Profit &amp; Loss</h3>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">3h block</span>
+<button aria-label="Start Profit and Loss" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary-container hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="syllabus-tree.html">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="adaptive-planner.html">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="mentor-mode.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    function setLang(lang) {
+      const enBtn = document.getElementById('lang-en');
+      const teBtn = document.getElementById('lang-te');
+      const quote = document.getElementById('mentor-quote');
+
+      if (lang === 'en') {
+        enBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-fixed transition-all duration-200';
+        teBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        quote.textContent = '"Focus on Percentage-to-Fraction speed today. No excuses."';
+      } else {
+        teBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-fixed transition-all duration-200';
+        enBtn.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        quote.textContent = '"ఈరోజు శాతం-భిన్నం వేగంపై దృష్టి పెట్టండి. సాకులు వద్దు."';
+      }
+    }
+
+    function updateCommitCount() {
+      const checks = document.querySelectorAll('.commit-check');
+      const checked = Array.from(checks).filter(c => c.checked).length;
+      document.getElementById('commit-status').textContent = `${checked}/3 Locked`;
+    }
+
+    function handleCommit() {
+      const btnText = document.getElementById('commit-btn-text');
+      btnText.textContent = 'Committed for Today';
+    }
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

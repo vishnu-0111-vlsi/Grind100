@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Alarms &amp; Focus Mode</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#3b4b3d",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-secondary-container": "#c9aeff",
+            "tertiary": "#fffaf7",
+            "on-background": "#e3e1ea",
+            "on-surface": "#e3e1ea",
+            "on-surface-variant": "#b9cbb9",
+            "error-container": "#93000a",
+            "error": "#ffb4ab",
+            "on-primary-container": "#007138",
+            "inverse-on-surface": "#2f3037",
+            "on-primary-fixed-variant": "#005227",
+            "secondary": "#d2bbff",
+            "surface-dim": "#121319",
+            "primary-fixed-dim": "#00e478",
+            "on-tertiary-fixed": "#241a00",
+            "on-secondary": "#3f008e",
+            "background": "#121319",
+            "inverse-surface": "#e3e1ea",
+            "primary-fixed": "#60ff98",
+            "secondary-fixed": "#eaddff",
+            "surface-container-low": "#1a1b21",
+            "primary": "#f1ffef",
+            "surface-container-high": "#292a30",
+            "surface-tint": "#00e478",
+            "tertiary-fixed-dim": "#e5c364",
+            "surface": "#121319",
+            "on-primary": "#003919",
+            "surface-variant": "#34343b",
+            "secondary-container": "#6001d1",
+            "tertiary-container": "#ffdb79",
+            "secondary-fixed-dim": "#d2bbff",
+            "surface-container-highest": "#34343b",
+            "surface-bright": "#383940",
+            "surface-container": "#1e1f26",
+            "tertiary-fixed": "#ffe08d",
+            "on-tertiary": "#3d2f00",
+            "on-error": "#690005",
+            "inverse-primary": "#006d36",
+            "on-tertiary-container": "#795f01",
+            "primary-container": "#00ff87",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-error-container": "#ffdad6",
+            "outline": "#849585",
+            "surface-container-lowest": "#0d0e14"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .neon-cta-glow {
+      box-shadow: 0 0 18px rgba(0, 255, 135, 0.25);
+    }
+    .active-alarm-border {
+      border: 1px solid rgba(0, 255, 135, 0.35);
+    }
+    .ghost-border {
+      border: 1px solid rgba(227, 225, 234, 0.08);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 z-40 bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2.5">
+<button aria-label="Brand" class="flex items-center justify-center text-primary-container dark:text-primary-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg font-extrabold tracking-tight text-on-surface dark:text-on-surface">GRIND100</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-28 space-y-4">
+<!-- Screen Header + Permissions Badge -->
+<section class="flex items-center justify-between gap-3">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">Alarms &amp; Focus</h1>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm whitespace-nowrap">Permissions: All Active</span>
+</div>
+</section>
+<!-- Active Study Block Alarm Card -->
+<section class="bg-surface-container rounded-xl p-4 active-alarm-border space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div class="space-y-1">
+<div class="inline-flex items-center gap-1.5 text-primary-container">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">alarm_on</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Active Study Block</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface">06:00 AM • Maths Speed Warm-up</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container/30 border border-error/30 text-error font-label-sm text-label-sm whitespace-nowrap">
+          Snooze = Lose 14-Day Streak
+        </span>
+</div>
+<!-- 5-Minute "Just Start" Countdown -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ghost-border flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">5-Min "Just Start" Window</p>
+<p class="font-body-md text-body-md text-on-surface-variant/80 mt-0.5">Lock in before streak penalty</p>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary-container tabular-nums" id="just-start-timer">
+          04:58
+        </div>
+</div>
+<!-- Electric Green CTA -->
+<button class="w-full min-h-[48px] rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 neon-cta-glow active:scale-[0.98] transition-all duration-200" id="start-task-btn" type="button">
+<span>Start Task Now →</span>
+</button>
+</section>
+<!-- Pomodoro Focus Mode Card -->
+<section class="bg-surface-container rounded-xl p-4 ghost-border space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<h2 class="font-title-md text-title-md text-on-surface">Pomodoro Focus Mode</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">
+          Deep Work
+        </span>
+</div>
+<!-- Timer + Controls -->
+<div class="bg-surface-container-low rounded-xl p-4 ghost-border flex items-center justify-between">
+<div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface tabular-nums" id="pomodoro-timer">
+            25:00
+          </div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Distractions Blocked: <span class="text-primary-container tabular-nums" id="distractions-count">4</span></p>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Start or pause Pomodoro" class="w-12 h-12 rounded-xl bg-surface-container-high text-primary-container border border-primary-container/30 flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all duration-200" id="pomodoro-toggle-btn" type="button">
+<span class="material-symbols-outlined" id="pomodoro-icon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button aria-label="Reset Pomodoro" class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant ghost-border flex items-center justify-center hover:text-on-surface active:scale-95 transition-all duration-200" id="pomodoro-reset-btn" type="button">
+<span class="material-symbols-outlined">replay</span>
+</button>
+</div>
+</div>
+<!-- App-Lock & Pickup Detection Toggle -->
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl px-3.5 py-3 ghost-border">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-xl">phonelink_lock</span>
+<span class="font-label-md text-label-md text-on-surface" id="applock-label">App-Lock &amp; Pickup Detection: ON</span>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none" id="applock-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 translate-y-0.5 rounded-full bg-on-primary-fixed transition duration-200 ease-in-out" id="applock-knob"></span>
+</button>
+</div>
+</section>
+<!-- Android Permissions & Battery Flow Card -->
+<section class="bg-surface-container rounded-xl p-4 ghost-border space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">Android Permissions &amp; Battery Flow</h2>
+<span class="font-label-sm text-label-sm text-primary-container">3/3 Ready</span>
+</div>
+<ul class="divide-y divide-on-surface/5">
+<li class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Exact Alarms</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container">Granted</span>
+</li>
+<li class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Full-Screen Alerts</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container">Granted</span>
+</li>
+<li class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Battery Optimization Excluded (Xiaomi/Samsung Guide)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">chevron_right</span>
+</li>
+</ul>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#dashboard">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#syllabus">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#planner">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#mentor">
+<span class="material-symbols-outlined">supervisor_account</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    // 5-Minute "Just Start" Countdown
+    let justStartSeconds = 4 * 60 + 58;
+    const justStartEl = document.getElementById("just-start-timer");
+    setInterval(() => {
+      if (justStartSeconds > 0) {
+        justStartSeconds--;
+        const mins = String(Math.floor(justStartSeconds / 60)).padStart(2, "0");
+        const secs = String(justStartSeconds % 60).padStart(2, "0");
+        justStartEl.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+
+    // Pomodoro Focus Timer
+    let pomodoroSeconds = 25 * 60;
+    let pomodoroRunning = false;
+    let pomodoroInterval = null;
+    const pomodoroEl = document.getElementById("pomodoro-timer");
+    const pomodoroToggleBtn = document.getElementById("pomodoro-toggle-btn");
+    const pomodoroResetBtn = document.getElementById("pomodoro-reset-btn");
+    const pomodoroIcon = document.getElementById("pomodoro-icon");
+
+    function updatePomodoroDisplay() {
+      const mins = String(Math.floor(pomodoroSeconds / 60)).padStart(2, "0");
+      const secs = String(pomodoroSeconds % 60).padStart(2, "0");
+      pomodoroEl.textContent = `${mins}:${secs}`;
+    }
+
+    pomodoroToggleBtn.addEventListener("click", () => {
+      pomodoroRunning = !pomodoroRunning;
+      pomodoroIcon.textContent = pomodoroRunning ? "pause" : "play_arrow";
+      if (pomodoroRunning) {
+        pomodoroInterval = setInterval(() => {
+          if (pomodoroSeconds > 0) {
+            pomodoroSeconds--;
+            updatePomodoroDisplay();
+          } else {
+            clearInterval(pomodoroInterval);
+            pomodoroRunning = false;
+            pomodoroIcon.textContent = "play_arrow";
+          }
+        }, 1000);
+      } else {
+        clearInterval(pomodoroInterval);
+      }
+    });
+
+    pomodoroResetBtn.addEventListener("click", () => {
+      clearInterval(pomodoroInterval);
+      pomodoroRunning = false;
+      pomodoroSeconds = 25 * 60;
+      pomodoroIcon.textContent = "play_arrow";
+      updatePomodoroDisplay();
+    });
+
+    // App-Lock & Pickup Detection Toggle
+    const appLockToggle = document.getElementById("applock-toggle");
+    const appLockKnob = document.getElementById("applock-knob");
+    const appLockLabel = document.getElementById("applock-label");
+    let appLockOn = true;
+
+    appLockToggle.addEventListener("click", () => {
+      appLockOn = !appLockOn;
+      appLockToggle.setAttribute("aria-checked", String(appLockOn));
+      appLockLabel.textContent = `App-Lock & Pickup Detection: ${appLockOn ? "ON" : "OFF"}`;
+      if (appLockOn) {
+        appLockToggle.classList.remove("bg-surface-container-highest");
+        appLockToggle.classList.add("bg-primary-container");
+        appLockKnob.classList.remove("translate-x-0.5", "bg-on-surface-variant");
+        appLockKnob.classList.add("translate-x-5", "bg-on-primary-fixed");
+      } else {
+        appLockToggle.classList.remove("bg-primary-container");
+        appLockToggle.classList.add("bg-surface-container-highest");
+        appLockKnob.classList.remove("translate-x-5", "bg-on-primary-fixed");
+        appLockKnob.classList.add("translate-x-0.5", "bg-on-surface-variant");
+      }
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

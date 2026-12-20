@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 - Mock #12 Analytics</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#003919",
+            "secondary": "#d2bbff",
+            "inverse-on-surface": "#2f3037",
+            "secondary-fixed": "#eaddff",
+            "surface-container-low": "#1a1b21",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#3f008e",
+            "on-primary-container": "#007138",
+            "surface-tint": "#00e478",
+            "tertiary": "#fffaf7",
+            "surface-container-highest": "#34343b",
+            "primary-container": "#00ff87",
+            "surface-variant": "#34343b",
+            "on-tertiary-fixed": "#241a00",
+            "error-container": "#93000a",
+            "on-tertiary": "#3d2f00",
+            "tertiary-fixed-dim": "#e5c364",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-surface": "#e3e1ea",
+            "on-primary-fixed-variant": "#005227",
+            "inverse-primary": "#006d36",
+            "on-secondary-container": "#c9aeff",
+            "tertiary-container": "#ffdb79",
+            "on-primary-fixed": "#00210c",
+            "outline-variant": "#3b4b3d",
+            "surface-container-high": "#292a30",
+            "on-secondary-fixed": "#25005a",
+            "secondary-fixed-dim": "#d2bbff",
+            "surface-bright": "#383940",
+            "surface-container-lowest": "#0d0e14",
+            "surface-dim": "#121319",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#795f01",
+            "tertiary-fixed": "#ffe08d",
+            "outline": "#849585",
+            "primary-fixed": "#60ff98",
+            "on-error": "#690005",
+            "secondary-container": "#6001d1",
+            "primary": "#f1ffef",
+            "on-surface-variant": "#b9cbb9",
+            "surface-container": "#1e1f26",
+            "inverse-surface": "#e3e1ea",
+            "surface": "#121319",
+            "background": "#121319",
+            "primary-fixed-dim": "#00e478",
+            "on-background": "#e3e1ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .cta-glow {
+      box-shadow: 0 0 18px rgba(0, 255, 135, 0.22);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Bolt" class="text-primary-container dark:text-primary-container flex items-center justify-center rounded-xl p-1 hover:bg-surface-container dark:hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">GRIND100</span>
+</div>
+<button aria-label="Notifications" class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl p-1.5 flex items-center justify-center active:scale-95 transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin pt-space-sm space-y-space-md max-w-md mx-auto">
+<!-- Screen Header -->
+<section class="space-y-space-xs">
+<div class="flex items-center justify-between gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">Mock #12 Analytics</h1>
+</div>
+<div class="inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full bg-secondary-container/30 border border-secondary/30">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary">SSC CGL Tier 1 • Extreme</span>
+</div>
+</section>
+<!-- Hero Score Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10">
+<div class="flex items-center justify-between gap-space-md">
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">NET SCORE</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary-container tabular-nums">142.5</span>
+<span class="font-title-md text-title-md text-on-surface-variant tabular-nums">/ 200</span>
+</div>
+</div>
+<!-- Circular Progress Ring -->
+<div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+<svg class="w-16 h-16 -rotate-90" viewbox="0 0 64 64">
+<circle class="text-surface-container-high" cx="32" cy="32" fill="none" r="26" stroke="currentColor" stroke-width="5"></circle>
+<circle class="text-primary-container" cx="32" cy="32" fill="none" r="26" stroke="currentColor" stroke-dasharray="163.36" stroke-dashoffset="47" stroke-linecap="round" stroke-width="5"></circle>
+</svg>
+<span class="absolute font-label-md text-label-md text-on-surface tabular-nums">71%</span>
+</div>
+</div>
+<!-- Telemetry Row -->
+<div class="grid grid-cols-3 gap-gutter mt-space-md pt-space-md border-t border-on-surface/10">
+<div class="bg-surface-container rounded-lg p-space-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Accuracy</div>
+<div class="font-title-md text-title-md text-primary-container tabular-nums mt-0.5">78.4%</div>
+</div>
+<div class="bg-surface-container rounded-lg p-space-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Attempted</div>
+<div class="font-title-md text-title-md text-on-surface tabular-nums mt-0.5">84/100</div>
+</div>
+<div class="bg-surface-container rounded-lg p-space-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Pace</div>
+<div class="font-title-md text-title-md text-on-surface tabular-nums mt-0.5">Avg 38s/Q</div>
+</div>
+</div>
+</section>
+<!-- Marks Lost Warning Card -->
+<section class="bg-error-container/20 rounded-xl p-space-md border border-error/30 flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-error-container/50 flex items-center justify-center shrink-0 text-error mt-0.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
+</div>
+<div class="space-y-0.5">
+<h2 class="font-title-md text-title-md text-error tabular-nums">-11.5 Marks Lost to Guessing</h2>
+<p class="font-body-md text-body-md text-on-error-container">6 Questions You Should Have Skipped</p>
+</div>
+</div>
+<a class="font-label-md text-label-md text-error underline underline-offset-4 shrink-0 self-center hover:text-on-error-container transition-colors" href="#skips">
+        View Skips
+      </a>
+</section>
+<!-- Type A–E Error Split -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10 space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Type A–E Error Split</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">18 Incorrect</span>
+</div>
+<!-- Horizontal Bars Breakdown -->
+<div class="space-y-3">
+<!-- Type A -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Type A Concept Gap</span>
+<span class="font-label-md text-label-md text-error tabular-nums">33% (6)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 33%"></div>
+</div>
+</div>
+<!-- Type B -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Type B Slow Strategy</span>
+<span class="font-label-md text-label-md text-tertiary-container tabular-nums">22% (4)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 22%"></div>
+</div>
+</div>
+<!-- Type C -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Type C Calc Slip</span>
+<span class="font-label-md text-label-md text-secondary tabular-nums">17% (3)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 17%"></div>
+</div>
+</div>
+<!-- Type D -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Type D Misread</span>
+<span class="font-label-md text-label-md text-primary-container tabular-nums">17% (3)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 17%"></div>
+</div>
+</div>
+<!-- Type E -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Type E Time Guess</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">11% (2)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 11%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Optimal Attempt Order Card -->
+<section class="bg-surface-container rounded-xl p-space-md border border-secondary/30 space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="route">route</span>
+<h2 class="font-title-md text-title-md text-on-surface">Optimal Attempt Order</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-2 py-0.5 rounded-full">Recommended</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg px-space-md py-3 border border-on-surface/5 flex items-center justify-center">
+<p class="font-title-md text-title-md text-on-secondary-container tracking-wide text-center">
+          Reasoning → English → GS → Quant
+        </p>
+</div>
+</section>
+<!-- Mandatory Primary CTA -->
+<section class="pt-space-xs pb-space-md space-y-space-sm">
+<button class="w-full min-h-[48px] bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl px-space-md py-3 flex items-center justify-center gap-2 cta-glow active:scale-[0.98] transition-all duration-200" type="button">
+<span>Start 30-Min Analysis Task →</span>
+</button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant">
+        Tomorrow's plan auto-updated for weak topics
+      </p>
+</section>
+</main>
+<!-- BottomNavBar (Dashboard active) -->
+<nav aria-label="Primary Navigation" class="bg-surface-container dark:bg-surface-container fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#dashboard">
+<span class="material-symbols-outlined text-[22px]" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#syllabus">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_tree">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#planner">
+<span class="material-symbols-outlined text-[22px]" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#mentor">
+<span class="material-symbols-outlined text-[22px]" data-icon="supervisor_account">supervisor_account</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

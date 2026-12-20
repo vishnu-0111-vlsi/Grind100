@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Mastery Gate</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#849585",
+            "surface": "#121319",
+            "on-tertiary": "#3d2f00",
+            "surface-container": "#1e1f26",
+            "on-tertiary-container": "#795f01",
+            "secondary-container": "#6001d1",
+            "primary-fixed": "#60ff98",
+            "tertiary-container": "#ffdb79",
+            "surface-tint": "#00e478",
+            "outline-variant": "#3b4b3d",
+            "inverse-primary": "#006d36",
+            "primary": "#f1ffef",
+            "primary-fixed-dim": "#00e478",
+            "on-secondary": "#3f008e",
+            "on-primary": "#003919",
+            "on-primary-container": "#007138",
+            "surface-variant": "#34343b",
+            "tertiary-fixed": "#ffe08d",
+            "on-error": "#690005",
+            "on-background": "#e3e1ea",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "background": "#121319",
+            "error-container": "#93000a",
+            "surface-container-highest": "#34343b",
+            "primary-container": "#00ff87",
+            "surface-container-low": "#1a1b21",
+            "surface-bright": "#383940",
+            "inverse-on-surface": "#2f3037",
+            "on-surface-variant": "#b9cbb9",
+            "secondary-fixed-dim": "#d2bbff",
+            "inverse-surface": "#e3e1ea",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#eaddff",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#0d0e14",
+            "tertiary": "#fffaf7",
+            "surface-dim": "#121319",
+            "tertiary-fixed-dim": "#e5c364",
+            "surface-container-high": "#292a30",
+            "on-secondary-container": "#c9aeff",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-tertiary-fixed": "#241a00",
+            "secondary": "#d2bbff",
+            "on-surface": "#e3e1ea",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-primary-fixed-variant": "#005227"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24 md:pb-8">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-low">
+<div class="max-w-[1200px] mx-auto flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-title-lg font-title-lg text-on-surface font-extrabold tracking-tight">GRIND100</span>
+</div>
+<!-- Desktop Navigation Cluster -->
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-primary-container font-bold bg-surface-container flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+<span>Syllabus</span>
+</a>
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Planner</span>
+</a>
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">supervisor_account</span>
+<span>Mentor</span>
+</a>
+</nav>
+<button aria-label="Notifications" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-6 space-y-6">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="space-y-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/40 border border-secondary/30 font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+            1.2x Exam Difficulty
+          </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-on-surface-variant">
+            SSC CGL • AP SI
+          </span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+          Mastery Gate
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Percentages — Successive % Change
+        </p>
+</div>
+<!-- Language Toggle Pill -->
+<div class="flex items-center self-start md:self-auto">
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 hover:border-primary-container/60 transition-all duration-200" id="langToggle" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-container">translate</span>
+<span class="font-label-md text-label-md text-on-surface" id="langLabel">EN / తెలుగు</span>
+</button>
+</div>
+</section>
+<!-- Progress & Timer Telemetry Bar -->
+<section class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/30 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface">Question 4 of 10</span>
+<span class="text-on-surface-variant">•</span>
+<span class="font-label-md text-label-md text-primary-container">Pass: 80% (First Attempt Only)</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container border border-primary-container/40">
+<span class="material-symbols-outlined text-[16px] text-primary-container">timer</span>
+<span class="font-headline-sm text-headline-sm text-primary-container tabular-nums" id="countdownTimer">01:42</span>
+</div>
+</div>
+<!-- Progress Track -->
+<div class="w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" style="width: 40%;"></div>
+</div>
+</section>
+<!-- Question Card -->
+<section class="bg-surface-container-low rounded-xl p-5 md:p-6 border border-outline-variant/30 space-y-6">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Numeric Entry • No MCQs</span>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-all duration-200 font-label-sm text-label-sm" id="flagBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+<span>Flag Bad Question</span>
+</button>
+</div>
+<!-- Problem Statement -->
+<div class="space-y-3">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed" id="questionText">
+          A merchant marks up the price of an article by <span class="text-primary-container font-semibold">40%</span> above its cost price. He then offers two successive discounts of <span class="text-primary-container font-semibold">15%</span> and <span class="text-primary-container font-semibold">10%</span> on the marked price. If the final selling price is <span class="text-on-surface font-semibold">₹1,071</span>, find the cost price (in ₹) of the article.
+        </p>
+</div>
+<!-- Numeric / Short-Answer Input -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="answerInput">
+          Your Exact Answer
+        </label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-4 py-4 font-headline-md text-headline-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all duration-200 tabular-nums" id="answerInput" inputmode="decimal" placeholder="Type exact answer..." type="text"/>
+</div>
+</div>
+<!-- Expandable Show Steps (Required) -->
+<div class="border border-outline-variant/30 rounded-xl bg-surface-container overflow-hidden">
+<button class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-surface-container-high transition-colors duration-200" id="stepsToggle" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">edit_note</span>
+<span class="font-label-lg text-label-lg text-on-surface">Show Steps (Required)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" id="stepsChevron">expand_more</span>
+</button>
+<div class="hidden px-4 pb-4 pt-1 space-y-2" id="stepsContent">
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary transition-all duration-200" id="stepsInput" placeholder="Write your working steps (e.g., MP = 1.4 CP, SP = 0.85 × 0.90 × MP)..." rows="3"></textarea>
+</div>
+</div>
+</section>
+<!-- Bottom Action Bar -->
+<section class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5 order-2 sm:order-1">
+<span class="material-symbols-outlined text-[16px] text-error">schedule</span>
+        24h cooldown applies on fail
+      </p>
+<button class="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold hover:brightness-110 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 order-1 sm:order-2" id="submitBtn" type="button">
+<span>Submit Answer</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</section>
+<!-- Feedback Toast -->
+<div class="hidden fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-96 z-50 bg-surface-container-high border border-primary-container/50 rounded-xl p-4 flex items-center gap-3" id="feedbackToast">
+<span class="material-symbols-outlined text-primary-container" id="toastIcon">check_circle</span>
+<p class="font-body-md text-body-md text-on-surface" id="toastMessage"></p>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="font-label-sm text-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">supervisor_account</span>
+<span class="font-label-sm text-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    // Countdown Timer
+    let totalSeconds = 102; // 01:42
+    const timerEl = document.getElementById('countdownTimer');
+    setInterval(() => {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+
+    // Language Toggle
+    let isTelugu = false;
+    const langToggle = document.getElementById('langToggle');
+    const questionText = document.getElementById('questionText');
+    const enText = `A merchant marks up the price of an article by <span class="text-primary-container font-semibold">40%</span> above its cost price. He then offers two successive discounts of <span class="text-primary-container font-semibold">15%</span> and <span class="text-primary-container font-semibold">10%</span> on the marked price. If the final selling price is <span class="text-on-surface font-semibold">₹1,071</span>, find the cost price (in ₹) of the article.`;
+    const teText = `ఒక వ్యాపారి ఒక వస్తువు ధరను దాని కొన్న ధర కంటే <span class="text-primary-container font-semibold">40%</span> ఎక్కువగా గుర్తిస్తాడు. తర్వాత గుర్తించిన ధరపై <span class="text-primary-container font-semibold">15%</span> మరియు <span class="text-primary-container font-semibold">10%</span> వరుస తగ్గింపులను ఇస్తాడు. తుది అమ్మకపు ధర <span class="text-on-surface font-semibold">₹1,071</span> అయితే, ఆ వస్తువు కొన్న ధర (₹ లలో) కనుగొనండి.`;
+
+    langToggle.addEventListener('click', () => {
+      isTelugu = !isTelugu;
+      questionText.innerHTML = isTelugu ? teText : enText;
+    });
+
+    // Expandable Steps
+    const stepsToggle = document.getElementById('stepsToggle');
+    const stepsContent = document.getElementById('stepsContent');
+    const stepsChevron = document.getElementById('stepsChevron');
+    stepsToggle.addEventListener('click', () => {
+      const isHidden = stepsContent.classList.contains('hidden');
+      stepsContent.classList.toggle('hidden');
+      stepsChevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    // Toast Helper
+    const toast = document.getElementById('feedbackToast');
+    const toastMessage = document.getElementById('toastMessage');
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    document.getElementById('flagBtn').addEventListener('click', () => {
+      showToast('Question flagged for mentor review.');
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const val = document.getElementById('answerInput').value.trim();
+      const steps = document.getElementById('stepsInput').value.trim();
+      if (!val) {
+        showToast('Please enter your exact numeric answer.');
+        return;
+      }
+      if (!steps) {
+        stepsContent.classList.remove('hidden');
+        stepsChevron.style.transform = 'rotate(180deg)';
+        showToast('Please show your working steps before submitting.');
+        return;
+      }
+      showToast('Answer submitted! Advancing to Question 5.');
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

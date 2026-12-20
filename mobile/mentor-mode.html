@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Mentor Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#3f008e",
+            "on-secondary-fixed": "#25005a",
+            "primary-fixed-dim": "#00e478",
+            "on-tertiary-fixed": "#241a00",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-container-high": "#292a30",
+            "inverse-on-surface": "#2f3037",
+            "tertiary-fixed-dim": "#e5c364",
+            "on-tertiary": "#3d2f00",
+            "secondary-fixed-dim": "#d2bbff",
+            "on-surface": "#e3e1ea",
+            "tertiary-fixed": "#ffe08d",
+            "surface-variant": "#34343b",
+            "on-surface-variant": "#b9cbb9",
+            "tertiary": "#fffaf7",
+            "primary-fixed": "#60ff98",
+            "outline": "#849585",
+            "error-container": "#93000a",
+            "inverse-primary": "#006d36",
+            "surface-container-highest": "#34343b",
+            "on-tertiary-fixed-variant": "#584400",
+            "tertiary-container": "#ffdb79",
+            "surface-container-low": "#1a1b21",
+            "on-secondary-container": "#c9aeff",
+            "on-tertiary-container": "#795f01",
+            "secondary-fixed": "#eaddff",
+            "inverse-surface": "#e3e1ea",
+            "surface-tint": "#00e478",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "surface-bright": "#383940",
+            "outline-variant": "#3b4b3d",
+            "surface-container": "#1e1f26",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#00210c",
+            "secondary-container": "#6001d1",
+            "background": "#121319",
+            "on-primary": "#003919",
+            "secondary": "#d2bbff",
+            "surface-container-lowest": "#0d0e14",
+            "surface-dim": "#121319",
+            "primary": "#f1ffef",
+            "surface": "#121319",
+            "on-primary-container": "#007138",
+            "on-background": "#e3e1ea",
+            "primary-container": "#00ff87",
+            "on-primary-fixed-variant": "#005227"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "title-md": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "headline-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "display-lg": [
+              "Space Grotesk"
+            ],
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "headline-lg": [
+              "Space Grotesk"
+            ]
+          },
+          "fontSize": {
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface dark:bg-surface text-on-surface dark:text-on-surface min-h-screen pb-24 antialiased">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<button aria-label="GRIND100" class="flex items-center justify-center text-primary-container dark:text-primary-container active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg font-extrabold tracking-tight text-on-surface dark:text-on-surface">GRIND100</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</header>
+<main class="px-margin space-y-space-md max-w-md mx-auto">
+<!-- Mentor Mode Header & PIN Verified Badge -->
+<section class="flex items-center justify-between pt-1">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Mentor Mode</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Student: Aarav K. • JEE Adv</p>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-sm text-label-sm">PIN Verified</span>
+</div>
+</section>
+<!-- Quick Controls Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10 space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">Quick Controls</h2>
+<span class="font-label-sm text-label-sm text-secondary">LIVE SYNC</span>
+</div>
+<!-- Roast Level Selector -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Roast Level</span>
+<span class="font-label-sm text-label-sm text-primary-container" id="roast-status">Savage Active</span>
+</div>
+<div aria-label="Roast Level" class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-surface-container-lowest border border-on-surface/10" role="radiogroup">
+<button class="roast-btn py-2 px-3 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-roast="Light" type="button">
+            Light
+          </button>
+<button class="roast-btn py-2 px-3 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-roast="Medium" type="button">
+            Medium
+          </button>
+<button class="roast-btn py-2 px-3 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container font-bold transition-all duration-200" data-roast="Savage" type="button">
+            Savage
+          </button>
+</div>
+</div>
+<div class="h-px bg-on-surface/10"></div>
+<!-- Auto-Adjust Weak Subjects Toggle -->
+<div class="flex items-center justify-between gap-3">
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface">Auto-Adjust Weak Subjects</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Dynamic +30m/-30m daily shift</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-primary-container/40 bg-primary-container transition-colors duration-200 focus:outline-none" id="toggle-autoadjust" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-on-primary-container shadow-sm transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<!-- Lock Today's Plan Switch -->
+<div class="flex items-center justify-between gap-3">
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface">Lock Today's Plan</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Prevent student edits until 23:59</p>
+</div>
+<button aria-checked="false" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-on-surface/20 bg-surface-container-highest transition-colors duration-200 focus:outline-none" id="toggle-lockplan" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-0 transform rounded-full bg-on-surface-variant shadow-sm transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+</section>
+<!-- Pending Reschedule Requests Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10 space-y-space-md" id="reschedule-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[20px]" data-icon="schedule">schedule</span>
+<h2 class="font-title-md text-title-md text-on-surface">Pending Reschedule Requests</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/15 border border-tertiary-container/30 font-label-sm text-label-sm text-tertiary-container tabular-nums" id="request-badge">1</span>
+</div>
+<div class="bg-surface-container rounded-xl p-3 border border-on-surface/10 space-y-2" id="request-body">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Organic Chemistry — Mechanisms</span>
+<span class="font-label-sm text-label-sm text-tertiary-container tabular-nums">18:00 → 20:30</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">"Mock test review ran 40m over; need dinner break before deep drill."</p>
+</div>
+<div class="grid grid-cols-2 gap-3" id="request-actions">
+<button class="h-11 rounded-xl bg-surface-container-high border border-error/30 text-error font-label-lg text-label-lg hover:bg-error-container/30 active:scale-[0.98] transition-all duration-200" id="btn-reject" type="button">
+          Reject
+        </button>
+<button class="h-11 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold active:scale-[0.98] transition-all duration-200" id="btn-approve" type="button">
+          Approve
+        </button>
+</div>
+</section>
+<!-- Push Note to Student Dashboard -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-on-surface/10 space-y-space-sm">
+<label class="block font-title-md text-title-md text-on-surface" for="mentor-note">Push Note to Student Dashboard</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 h-12 rounded-xl bg-surface-container-lowest border border-on-surface/15 px-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary-container focus:ring-0 focus:outline-none" id="mentor-note" placeholder="e.g. Finish 25 PYQs before 10 PM..." type="text"/>
+<button class="h-12 px-4 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold inline-flex items-center gap-1.5 active:scale-[0.98] transition-all duration-200" id="btn-send-note" type="button">
+<span>Send</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+</button>
+</div>
+<p class="hidden font-label-sm text-label-sm text-primary-container" id="note-feedback">Note pushed to student dashboard.</p>
+</section>
+<!-- Weekly Plan Preview Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md border border-secondary/30 space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Weekly Plan Preview</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">W42 • 48.5h Target • +2h Physics</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/40 border border-secondary/30 font-label-sm text-label-sm text-secondary">DRAFT</span>
+</div>
+<!-- Compact Weekly Bento Telemetry -->
+<div class="grid grid-cols-7 gap-1.5 text-center">
+<div class="bg-surface-container rounded-lg py-2 px-1 border border-on-surface/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">M</span>
+<span class="block font-label-md text-label-md text-primary-container tabular-nums mt-1">7h</span>
+</div>
+<div class="bg-surface-container rounded-lg py-2 px-1 border border-on-surface/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">T</span>
+<span class="block font-label-md text-label-md text-primary-container tabular-nums mt-1">6.5h</span>
+</div>
+<div class="bg-surface-container rounded-lg py-2 px-1 border border-on-surface/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">W</span>
+<span class="block font-label-md text-label-md text-on-surface tabular-nums mt-1">7h</span>
+</div>
+<div class="bg-surface-container rounded-lg py-2 px-1 border border-on-surface/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">T</span>
+<span class="block font-label-md text-label-md text-on-surface tabular-nums mt-1">7h</span>
+</div>
+<div class="bg-surface-container rounded-lg py-2 px-1 border border-on-surface/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">F</span>
+<span class="block font-label-md text-label-md text-secondary tabular-nums mt-1">6h</span>
+</div>
+<div class="bg-surface-container rounded-lg py-2 px-1 border border-on-surface/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">S</span>
+<span class="block font-label-md text-label-md text-primary-container tabular-nums mt-1">8h</span>
+</div>
+<div class="bg-surface-container rounded-lg py-2 px-1 border border-on-surface/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">S</span>
+<span class="block font-label-md text-label-md text-secondary tabular-nums mt-1">7h</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="h-11 rounded-xl bg-surface-container-high border border-on-surface/15 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest active:scale-[0.98] transition-all duration-200" type="button">
+          Revert
+        </button>
+<button class="h-11 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold active:scale-[0.98] transition-all duration-200" type="button">
+          Accept
+        </button>
+</div>
+<div class="pt-1 flex justify-center">
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-secondary hover:text-on-surface transition-colors" href="#audit-log">
+<span class="material-symbols-outlined text-[16px]" data-icon="history">history</span>
+<span>Plan History (Audit Log)</span>
+</a>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Primary Navigation" class="bg-surface-container dark:bg-surface-container fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-[0.98] transition-all duration-200" href="#dashboard">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-[0.98] transition-all duration-200" href="#syllabus">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-[0.98] transition-all duration-200" href="#planner">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-[0.98] transition-all duration-200" href="#mentor">
+<span class="material-symbols-outlined" data-icon="supervisor_account" data-weight="fill" style="font-variation-settings: 'FILL' 1;">supervisor_account</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    // Roast Level Selector
+    const roastButtons = document.querySelectorAll('.roast-btn');
+    const roastStatus = document.getElementById('roast-status');
+    roastButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        roastButtons.forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.remove('text-on-surface-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+        roastStatus.textContent = btn.dataset.roast + ' Active';
+      });
+    });
+
+    // Switch Toggles
+    function setupToggle(id) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        btn.setAttribute('aria-checked', String(nextState));
+        const knob = btn.querySelector('span');
+        if (nextState) {
+          btn.classList.remove('bg-surface-container-highest', 'border-on-surface/20');
+          btn.classList.add('bg-primary-container', 'border-primary-container/40');
+          knob.classList.remove('translate-x-0', 'bg-on-surface-variant');
+          knob.classList.add('translate-x-5', 'bg-on-primary-container');
+        } else {
+          btn.classList.remove('bg-primary-container', 'border-primary-container/40');
+          btn.classList.add('bg-surface-container-highest', 'border-on-surface/20');
+          knob.classList.remove('translate-x-5', 'bg-on-primary-container');
+          knob.classList.add('translate-x-0', 'bg-on-surface-variant');
+        }
+      });
+    }
+    setupToggle('toggle-autoadjust');
+    setupToggle('toggle-lockplan');
+
+    // Reschedule Approve / Reject
+    const requestBody = document.getElementById('request-body');
+    const requestActions = document.getElementById('request-actions');
+    const requestBadge = document.getElementById('request-badge');
+    document.getElementById('btn-approve')?.addEventListener('click', () => {
+      requestBody.innerHTML = '<p class="font-body-md text-body-md text-primary-container">Reschedule approved. Student timeline updated.</p>';
+      requestActions.classList.add('hidden');
+      requestBadge.textContent = '0';
+    });
+    document.getElementById('btn-reject')?.addEventListener('click', () => {
+      requestBody.innerHTML = '<p class="font-body-md text-body-md text-error">Reschedule rejected. Original 18:00 slot enforced.</p>';
+      requestActions.classList.add('hidden');
+      requestBadge.textContent = '0';
+    });
+
+    // Push Note
+    const noteInput = document.getElementById('mentor-note');
+    const noteFeedback = document.getElementById('note-feedback');
+    document.getElementById('btn-send-note')?.addEventListener('click', () => {
+      if (noteInput.value.trim().length > 0) {
+        noteInput.value = '';
+        noteFeedback.classList.remove('hidden');
+        setTimeout(() => noteFeedback.classList.add('hidden'), 3000);
+      }
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

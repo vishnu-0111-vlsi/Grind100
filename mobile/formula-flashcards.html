@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Formula &amp; Shortcut Deck</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#849585",
+            "surface": "#121319",
+            "on-tertiary": "#3d2f00",
+            "surface-container": "#1e1f26",
+            "on-tertiary-container": "#795f01",
+            "secondary-container": "#6001d1",
+            "primary-fixed": "#60ff98",
+            "tertiary-container": "#ffdb79",
+            "surface-tint": "#00e478",
+            "outline-variant": "#3b4b3d",
+            "inverse-primary": "#006d36",
+            "primary": "#f1ffef",
+            "primary-fixed-dim": "#00e478",
+            "on-secondary": "#3f008e",
+            "on-primary": "#003919",
+            "on-primary-container": "#007138",
+            "surface-variant": "#34343b",
+            "tertiary-fixed": "#ffe08d",
+            "on-error": "#690005",
+            "on-background": "#e3e1ea",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "background": "#121319",
+            "error-container": "#93000a",
+            "surface-container-highest": "#34343b",
+            "primary-container": "#00ff87",
+            "surface-container-low": "#1a1b21",
+            "surface-bright": "#383940",
+            "inverse-on-surface": "#2f3037",
+            "on-surface-variant": "#b9cbb9",
+            "secondary-fixed-dim": "#d2bbff",
+            "inverse-surface": "#e3e1ea",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#eaddff",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#0d0e14",
+            "tertiary": "#fffaf7",
+            "surface-dim": "#121319",
+            "tertiary-fixed-dim": "#e5c364",
+            "surface-container-high": "#292a30",
+            "on-secondary-container": "#c9aeff",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-tertiary-fixed": "#241a00",
+            "secondary": "#d2bbff",
+            "on-surface": "#e3e1ea",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-primary-fixed-variant": "#005227"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "display-lg": [
+              "Space Grotesk"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Space Grotesk"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<header class="sticky top-0 z-40 w-full bg-surface-container-low dark:bg-surface-container-low">
+<div class="max-w-[1200px] mx-auto flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-3">
+<button aria-label="GRIND100" class="flex items-center justify-center w-9 h-9 rounded-xl bg-surface-container text-primary-container active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<span class="text-title-lg font-title-lg font-extrabold tracking-tight text-on-surface dark:text-on-surface">GRIND100</span>
+</div>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Dashboard</a>
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-primary-container dark:text-primary-container font-bold bg-surface-container transition-all duration-200" href="#">Syllabus</a>
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Planner</a>
+<a class="px-3 py-1.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Mentor</a>
+</nav>
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="relative flex items-center justify-center w-9 h-9 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8 pt-4 pb-24 md:pb-10 flex flex-col gap-5">
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Stage 2 • Error Vault Auto-Build
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">Card 04 / 24</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Formula &amp; Shortcut Deck</h1>
+</div>
+<button class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high border border-secondary/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest active:scale-[0.98] transition-all duration-200" id="exportMdBtn" type="button">
+<span class="material-symbols-outlined text-secondary text-[18px]">download</span>
+<span>Export .md</span>
+<span class="px-1.5 py-0.5 rounded-lg bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm">NotebookLM</span>
+</button>
+</section>
+<section aria-label="Deck selector" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="deck-pill shrink-0 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md font-bold transition-all duration-200 active:scale-[0.98]" data-deck="Maths Shortcuts (24)" type="button">
+        Maths Shortcuts (24)
+      </button>
+<button class="deck-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant/40 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" data-deck="Error-Built (12)" type="button">
+        Error-Built (12)
+      </button>
+<button class="deck-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant/40 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" data-deck="Geometry" type="button">
+        Geometry
+      </button>
+<button class="deck-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant/40 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" data-deck="Vocab" type="button">
+        Vocab
+      </button>
+</section>
+<section class="w-full max-w-2xl mx-auto flex flex-col gap-4">
+<div class="relative rounded-xl bg-surface-container border border-secondary/35 p-5 md:p-7 flex flex-col gap-5 overflow-hidden" id="flashcard">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-container/25 via-transparent to-primary-container/5 pointer-events-none"></div>
+<div class="relative z-10 flex items-center justify-between gap-3">
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/35 border border-secondary/40 text-secondary font-label-sm text-label-sm hover:bg-secondary-container/50 transition-all duration-200" id="flipIndicatorBtn" type="button">
+<span class="material-symbols-outlined text-[15px]">flip</span>
+<span id="cardSideLabel">Front • Formula</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" id="langToggleBtn" type="button">
+<span class="text-primary-container font-bold" id="langEn">EN</span>
+<span>/</span>
+<span id="langTe">తెలుగు</span>
+</button>
+</div>
+<div class="relative z-10 flex flex-col gap-2">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Profit &amp; Loss — Dishonest Dealer</span>
+<div class="p-4 md:p-5 rounded-xl bg-surface-container-lowest/90 border border-outline-variant/40">
+<p class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-primary-container tabular-nums leading-snug" id="formulaMain">
+              Gain % = (True - False) / False × 100
+            </p>
+</div>
+</div>
+<div class="relative z-10 rounded-xl bg-surface-container-high/80 border border-secondary/30 p-4 flex items-start gap-3" id="trickBox">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/40 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary">15-sec Visual Trick</span>
+<p class="font-body-md text-body-md text-on-surface" id="trickText">
+              Always divide by what the dealer <strong class="text-primary-container font-semibold">actually gives out (False weight)</strong>, not what they claim (1000g). Example: 900g instead of 1000g → 100 / 900 = 11.11% gain.
+            </p>
+</div>
+</div>
+<div class="hidden relative z-10 rounded-xl bg-surface-container-low border border-outline-variant/40 p-4 flex flex-col gap-2" id="backDetails">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Error Vault Context</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Missed twice in Mock #14 (Q28). You divided by True weight (1000g) instead of False weight (800g).
+          </p>
+</div>
+<div class="relative z-10 flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tap card header to flip</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary-container">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+            High-Yield SSC / RRB
+          </span>
+</div>
+</div>
+<div aria-label="Spaced repetition actions" class="grid grid-cols-3 gap-2.5 md:gap-3">
+<button class="sr-btn min-h-[48px] px-3 py-2.5 rounded-xl bg-error-container/25 border border-error/40 text-error font-label-lg text-label-lg hover:bg-error-container/40 active:scale-[0.98] transition-all duration-200 flex items-center justify-center" data-sr="Again • 1d" type="button">
+          Again • 1d
+        </button>
+<button class="sr-btn min-h-[48px] px-3 py-2.5 rounded-xl bg-surface-container-high border border-tertiary-fixed-dim/40 text-tertiary-fixed font-label-lg text-label-lg hover:bg-surface-container-highest active:scale-[0.98] transition-all duration-200 flex items-center justify-center" data-sr="Hard • 3d" type="button">
+          Hard • 3d
+        </button>
+<button class="sr-btn min-h-[48px] px-3 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold hover:bg-primary-fixed active:scale-[0.98] transition-all duration-200 flex items-center justify-center" data-sr="Mastered • 21d" type="button">
+          Mastered • 21d
+        </button>
+</div>
+<div class="hidden items-center justify-center gap-2 py-2 px-4 rounded-xl bg-surface-container-high border border-primary-container/40 text-primary-container font-label-md text-label-md mx-auto" id="feedbackToast">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span id="feedbackText">Scheduled</span>
+</div>
+</section>
+</main>
+<nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="font-label-sm text-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">supervisor_account</span>
+<span class="font-label-sm text-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const flipBtn = document.getElementById('flipIndicatorBtn');
+      const cardSideLabel = document.getElementById('cardSideLabel');
+      const backDetails = document.getElementById('backDetails');
+      let isFront = true;
+
+      flipBtn.addEventListener('click', () => {
+        isFront = !isFront;
+        cardSideLabel.textContent = isFront ? 'Front • Formula' : 'Back • Error Context';
+        backDetails.classList.toggle('hidden', isFront);
+      });
+
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const langEn = document.getElementById('langEn');
+      const langTe = document.getElementById('langTe');
+      const trickText = document.getElementById('trickText');
+      let isEnglish = true;
+
+      const enHtml = 'Always divide by what the dealer <strong class="text-primary-container font-semibold">actually gives out (False weight)</strong>, not what they claim (1000g). Example: 900g instead of 1000g → 100 / 900 = 11.11% gain.';
+      const teHtml = 'వ్యాపారి చెప్పే బరువు (1000g) కాకుండా, <strong class="text-primary-container font-semibold">అసలు ఇచ్చే తప్పుడు బరువు (False weight)</strong> తో భాగించాలి. ఉదా: 1000g బదులు 900g ఇస్తే → 100 / 900 = 11.11% లాభం.';
+
+      langToggleBtn.addEventListener('click', () => {
+        isEnglish = !isEnglish;
+        trickText.innerHTML = isEnglish ? enHtml : teHtml;
+        langEn.classList.toggle('text-primary-container', isEnglish);
+        langEn.classList.toggle('font-bold', isEnglish);
+        langTe.classList.toggle('text-primary-container', !isEnglish);
+        langTe.classList.toggle('font-bold', !isEnglish);
+      });
+
+      const deckPills = document.querySelectorAll('.deck-pill');
+      deckPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          deckPills.forEach((p) => {
+            p.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+            p.classList.add('bg-surface-container', 'border', 'border-outline-variant/40', 'text-on-surface-variant');
+          });
+          pill.classList.remove('bg-surface-container', 'border', 'border-outline-variant/40', 'text-on-surface-variant');
+          pill.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+        });
+      });
+
+      const toast = document.getElementById('feedbackToast');
+      const feedbackText = document.getElementById('feedbackText');
+      let toastTimer;
+
+      function showToast(msg) {
+        feedbackText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 2200);
+      }
+
+      document.querySelectorAll('.sr-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast('Scheduled: ' + btn.getAttribute('data-sr'));
+        });
+      });
+
+      document.getElementById('exportMdBtn').addEventListener('click', () => {
+        showToast('Exported Formula_Deck.md for NotebookLM');
+      });
+    })();
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

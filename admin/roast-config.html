@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Roast &amp; Guardrail Config</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#93000a",
+            "on-tertiary": "#3d2f00",
+            "inverse-primary": "#006d36",
+            "surface-container-low": "#1a1b21",
+            "outline": "#849585",
+            "tertiary": "#fffaf7",
+            "on-secondary-container": "#c9aeff",
+            "on-primary": "#003919",
+            "surface-tint": "#00e478",
+            "secondary-fixed": "#eaddff",
+            "error": "#ffb4ab",
+            "on-surface-variant": "#b9cbb9",
+            "primary-container": "#00ff87",
+            "secondary": "#d2bbff",
+            "tertiary-container": "#ffdb79",
+            "surface-variant": "#34343b",
+            "secondary-container": "#6001d1",
+            "on-tertiary-container": "#795f01",
+            "surface-container-high": "#292a30",
+            "on-secondary": "#3f008e",
+            "secondary-fixed-dim": "#d2bbff",
+            "primary": "#f1ffef",
+            "on-surface": "#e3e1ea",
+            "primary-fixed-dim": "#00e478",
+            "inverse-surface": "#e3e1ea",
+            "tertiary-fixed-dim": "#e5c364",
+            "primary-fixed": "#60ff98",
+            "surface-container": "#1e1f26",
+            "background": "#121319",
+            "on-tertiary-fixed": "#241a00",
+            "surface-container-highest": "#34343b",
+            "inverse-on-surface": "#2f3037",
+            "surface": "#121319",
+            "on-primary-fixed-variant": "#005227",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-error": "#690005",
+            "on-background": "#e3e1ea",
+            "outline-variant": "#3b4b3d",
+            "surface-dim": "#121319",
+            "surface-bright": "#383940",
+            "surface-container-lowest": "#0d0e14",
+            "tertiary-fixed": "#ffe08d",
+            "on-primary-container": "#007138",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#584400"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant flex flex-col justify-between px-space-md py-space-lg z-30">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand & Mentor Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<div class="w-9 h-9 rounded-xl bg-primary-container/15 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<div class="text-headline-sm font-headline-sm text-primary-container dark:text-primary-container tracking-tight">GRIND100</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Mentor Admin</div>
+</div>
+</div>
+<!-- Mentor Profile Pill -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container border border-outline-variant/40">
+<img class="w-9 h-9 rounded-full object-cover border border-primary-container/40" data-alt="Portrait of a sharp, focused Indian male exam-prep mentor in his early thirties wearing minimalist dark-rimmed glasses and a dark charcoal crewneck sweater, illuminated by subtle neon green rim lighting against a deep obsidian studio background, high-contrast modern editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDjPYkOjIdvfQrkgIop0CjNoE9jdZ-AEgkon2atnd6n6G1tvh5L86WqyKVn2Qb69CWvyj-9xujyeJT3S27uUVbTyL-LkjV2QDPsLOkpiooJ8UR_i7A-dJdiS2luE01Hls3OL5fvWAf_lZLrO-OhOfmKZCCNDyE3b9YIOckWetHbNFlGDx8kd5lh3z5Xm_2zsKTtHFCrklgjNEuPme-3mCKMqGCJjbD6-9B0XR5ZVI"/>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface truncate">Mentor Admin</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">GRIND100 Coach</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98 font-label-lg text-label-lg" href="index.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98 font-label-lg text-label-lg" href="student-detail.html">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98 font-label-lg text-label-lg" href="study-plans.html">
+<span class="material-symbols-outlined text-[20px]">event_note</span>
+<span>Study Plans</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98 font-label-lg text-label-lg" href="reschedules.html">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span>Reschedules</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-r-xl bg-surface-container text-primary-container dark:text-primary-container border-l-2 border-primary-container dark:border-primary-container transition-all duration-150 active:scale-98 font-label-lg text-label-lg" href="roast-config.html">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span>Roast Config</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="flex flex-col gap-space-md">
+<button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md border border-outline-variant/60 transition-all duration-150 active:scale-98 flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary-container">download</span>
+<span>Export Weekly Report</span>
+</button>
+<div class="flex flex-col gap-space-xs pt-space-xs border-t border-outline-variant/40">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span>Help</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Shell -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 h-16 bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-space-lg">
+<!-- Left: Search Bar -->
+<div class="flex items-center gap-space-md flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant/60 font-body-md text-body-md pl-10 pr-4 py-2 rounded-xl border border-outline-variant/60 focus:border-primary-container focus:ring-0 focus:outline-none transition-colors" placeholder="Search roast templates, triggers, or rules..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-space-md">
+<button class="px-space-md py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md border border-outline-variant/60 transition-all duration-150 active:scale-98 flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span>Export Report</span>
+</button>
+<button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="Portrait of a sharp, focused Indian male exam-prep mentor in his early thirties wearing minimalist dark-rimmed glasses and a dark charcoal crewneck sweater, illuminated by subtle neon green rim lighting against a deep obsidian studio background, high-contrast modern editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJX_bZdg1PAxsLxZBkiwFxSSOhao0S8GDskxiB5JUYeGHuY9Zz9FmFf64QGJFB2mljHu31Vi0uK5x3PQbCpRdIGJv5BbE0vMymAFeDb6cywctdSZwyumhrrMJrDsIkxedYaFJgEGfspsF43GfgGX3VcPPhDiCPozrAEkb7pESXPolJpBB1TrMB8eBQjmHeTUy8ZxfdP4b_4uD9UuaHxvS9zVXClVcz25ksMU0DNpc"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-space-lg max-w-[1440px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Roast &amp; Guardrail Config</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure accountability roast intensity, automated mentor alerts, and streak-protection guardrails.</p>
+</div>
+<button class="min-h-[48px] px-space-lg py-space-sm rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:brightness-110 transition-all duration-150 active:scale-98 flex items-center gap-space-xs shadow-[0_0_16px_rgba(0,255,135,0.2)] shrink-0" id="createCustomRoastBtn">
+<span>+ Create Custom Roast</span>
+</button>
+</div>
+<!-- 2-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left/Center Column (~65% -> 8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- 1) Default Cohort Roast Intensity Selector Card -->
+<section class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Default Cohort Roast Intensity</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Select the baseline tone applied when students miss scheduled study blocks.</p>
+</div>
+<button class="px-space-md py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md border border-outline-variant/60 transition-all duration-150 active:scale-98 flex items-center gap-space-xs" id="testRoastBtn">
+<span class="material-symbols-outlined text-[18px] text-primary-container">play_arrow</span>
+<span>Test Roast Preview</span>
+</button>
+</div>
+<!-- 3 Selectable Tiers -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md" id="intensityTiers">
+<!-- Tier 1: Light -->
+<button class="tier-card text-left p-space-md rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-outline-variant transition-all flex flex-col justify-between gap-space-sm" data-tier="light" type="button">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 text-primary-container border border-primary-container/30 font-label-sm text-label-sm">Light</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant tier-check hidden">check_circle</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Light — Gentle Nudge</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Supportive reminders for minor delays.</p>
+</div>
+</button>
+<!-- Tier 2: Medium -->
+<button class="tier-card text-left p-space-md rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-outline-variant transition-all flex flex-col justify-between gap-space-sm" data-tier="medium" type="button">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 font-label-sm text-label-sm">Medium</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant tier-check hidden">check_circle</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Medium — Firm Accountability</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Direct, metric-backed reality checks.</p>
+</div>
+</button>
+<!-- Tier 3: Savage (Active by default) -->
+<button class="tier-card active text-left p-space-md rounded-xl bg-error-container/25 border border-error/60 transition-all flex flex-col justify-between gap-space-sm" data-tier="savage" type="button">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-error border border-error/40 font-label-sm text-label-sm">Savage</span>
+<span class="material-symbols-outlined text-[18px] text-error tier-check" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Savage — Zero Excuses</div>
+<p class="font-body-md text-body-md text-error/90 mt-1">High-stakes wake-up calls + mentor ping.</p>
+</div>
+</button>
+</div>
+</section>
+<!-- 2) Automated Trigger Rules Card -->
+<section class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Automated Trigger Rules</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Guardrails that fire automatically when adherence thresholds are breached.</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/10 text-primary-container border border-primary-container/30 font-label-sm text-label-sm tabular-nums">4 Active Rules</span>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Rule 1 -->
+<div class="py-space-md first:pt-0 last:pb-0 flex items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-error-container/30 border border-error/40 flex items-center justify-center text-error shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Missed 2 Consecutive Study Blocks</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-0.5">Action: <span class="text-error font-label-md text-label-md">Trigger Savage Roast + Alert Mentor</span></div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface peer-checked:after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+<!-- Rule 2 -->
+<div class="py-space-md first:pt-0 last:pb-0 flex items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-tertiary-container/15 border border-tertiary-container/30 flex items-center justify-center text-tertiary-container shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">bedtime</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">No Activity by 9:00 PM</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-0.5">Action: <span class="text-tertiary-container font-label-md text-label-md">Push Accountability Ping</span></div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface peer-checked:after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+<!-- Rule 3 -->
+<div class="py-space-md first:pt-0 last:pb-0 flex items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-secondary-container/30 border border-secondary/40 flex items-center justify-center text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">alarm_off</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Snoozed 06:00 AM Alarm &gt; 5 Mins</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-0.5">Action: <span class="text-secondary font-label-md text-label-md">Deduct 14-Day Streak Freeze</span></div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface peer-checked:after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+<!-- Rule 4 -->
+<div class="py-space-md first:pt-0 last:pb-0 flex items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-surface-container-high border border-outline-variant/60 flex items-center justify-center text-on-surface-variant shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Mastery Gate Failed (&lt; 80%)</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-0.5">Action: <span class="text-on-surface font-label-md text-label-md">Lock New Topics for 24h</span></div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface peer-checked:after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- 3) Roast Message Templates List -->
+<section class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Roast Message Templates</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Preview and customize push copy for each accountability tier.</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Savage Template -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-error/40 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-error border border-error/40 font-label-sm text-label-sm">Savage</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/15 text-primary-container border border-primary-container/30 font-label-sm text-label-sm">Active</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">"Missed 10 AM Reasoning? Toppers don't negotiate with their alarm. Get back to work."</p>
+</div>
+<button class="px-space-md py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md border border-outline-variant/60 transition-all shrink-0">Edit</button>
+</div>
+<!-- Medium Template -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 font-label-sm text-label-sm">Medium</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">"You're 45 mins behind your Quant target. Lock in now to protect your 14-day streak."</p>
+</div>
+<button class="px-space-md py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md border border-outline-variant/60 transition-all shrink-0">Edit</button>
+</div>
+<!-- Light Template -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 text-primary-container border border-primary-container/30 font-label-sm text-label-sm">Light</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">"Quick check-in: Ready to knock out your next 25-min Verbal drill?"</p>
+</div>
+<button class="px-space-md py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md border border-outline-variant/60 transition-all shrink-0">Edit</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right-hand Rail (~35% -> 4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- 1) Live Mobile Notification Preview Card -->
+<section class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live Mobile Notification Preview</h2>
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+</div>
+<!-- Phone Frame Mockup -->
+<div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-space-md flex flex-col gap-space-md">
+<!-- Status Bar -->
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm tabular-nums px-1">
+<span>10:15 AM</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[14px]">battery_full</span>
+</div>
+</div>
+<!-- Push Notification Banner -->
+<div class="rounded-xl bg-surface-container-low border border-error/50 p-space-md shadow-[0_0_20px_rgba(147,0,10,0.25)] transition-all" id="mobilePushCard">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">GRIND100</span>
+<span class="px-1.5 py-0.5 rounded-full bg-error-container/60 text-error font-label-sm text-label-sm" id="previewBadge">Savage</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">now</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface mb-1" id="previewTitle">Savage Roast</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug" id="previewBody">"Missed 10 AM Reasoning? Toppers don't negotiate with their alarm. Get back to work."</p>
+</div>
+</div>
+</section>
+<!-- 2) Recent Roast & Alert History Log -->
+<section class="bg-surface-container rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Roast &amp; Alert History</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live Log</span>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Log 1 -->
+<div class="py-space-sm first:pt-0 last:pb-0 flex items-start gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-error mt-2 shrink-0"></span>
+<div class="min-w-0">
+<div class="font-body-md text-body-md text-on-surface">Savage Roast -&gt; Karthik R. (Missed Quant drill)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 tabular-nums">12m ago</div>
+</div>
+</div>
+<!-- Log 2 -->
+<div class="py-space-sm first:pt-0 last:pb-0 flex items-start gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container mt-2 shrink-0"></span>
+<div class="min-w-0">
+<div class="font-body-md text-body-md text-on-surface">Medium Nudge -&gt; Priya M. (Late check-in)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 tabular-nums">3h ago</div>
+</div>
+</div>
+<!-- Log 3 -->
+<div class="py-space-sm first:pt-0 last:pb-0 flex items-start gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary mt-2 shrink-0"></span>
+<div class="min-w-0">
+<div class="font-body-md text-body-md text-on-surface">Guardrail Alert -&gt; Mentor (Karthik R. 41% adherence)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 tabular-nums">4h ago</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const tierData = {
+      light: {
+        badge: 'Light',
+        title: 'Gentle Nudge',
+        body: '"Quick check-in: Ready to knock out your next 25-min Verbal drill?"',
+        badgeClass: 'px-1.5 py-0.5 rounded-full bg-primary-container/15 text-primary-container font-label-sm text-label-sm',
+        cardBorder: 'border-primary-container/50'
+      },
+      medium: {
+        badge: 'Medium',
+        title: 'Firm Accountability',
+        body: '"You\'re 45 mins behind your Quant target. Lock in now to protect your 14-day streak."',
+        badgeClass: 'px-1.5 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary-container font-label-sm text-label-sm',
+        cardBorder: 'border-tertiary-container/50'
+      },
+      savage: {
+        badge: 'Savage',
+        title: 'Savage Roast',
+        body: '"Missed 10 AM Reasoning? Toppers don\'t negotiate with their alarm. Get back to work."',
+        badgeClass: 'px-1.5 py-0.5 rounded-full bg-error-container/60 text-error font-label-sm text-label-sm',
+        cardBorder: 'border-error/50'
+      }
+    };
+
+    const tierCards = document.querySelectorAll('.tier-card');
+    const previewBadge = document.getElementById('previewBadge');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewBody = document.getElementById('previewBody');
+    const mobilePushCard = document.getElementById('mobilePushCard');
+    const testRoastBtn = document.getElementById('testRoastBtn');
+
+    tierCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const tier = card.dataset.tier;
+        tierCards.forEach(c => {
+          c.classList.remove('active', 'bg-error-container/25', 'border-error/60', 'bg-primary-container/10', 'border-primary-container/60', 'bg-tertiary-container/10', 'border-tertiary-container/60');
+          c.classList.add('bg-surface-container-low', 'border-outline-variant/40');
+          c.querySelector('.tier-check').classList.add('hidden');
+        });
+
+        card.classList.remove('bg-surface-container-low', 'border-outline-variant/40');
+        if (tier === 'savage') {
+          card.classList.add('active', 'bg-error-container/25', 'border-error/60');
+        } else if (tier === 'medium') {
+          card.classList.add('active', 'bg-tertiary-container/10', 'border-tertiary-container/60');
+        } else {
+          card.classList.add('active', 'bg-primary-container/10', 'border-primary-container/60');
+        }
+        card.querySelector('.tier-check').classList.remove('hidden');
+
+        const data = tierData[tier];
+        previewBadge.textContent = data.badge;
+        previewBadge.className = data.badgeClass;
+        previewTitle.textContent = data.title;
+        previewBody.textContent = data.body;
+        mobilePushCard.className = `rounded-xl bg-surface-container-low border ${data.cardBorder} p-space-md transition-all`;
+      });
+    });
+
+    testRoastBtn.addEventListener('click', () => {
+      mobilePushCard.classList.add('scale-[1.02]');
+      setTimeout(() => mobilePushCard.classList.remove('scale-[1.02]'), 200);
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

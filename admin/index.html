@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Mentor Web Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#f1ffef",
+            "surface-variant": "#34343b",
+            "on-tertiary": "#3d2f00",
+            "error-container": "#93000a",
+            "inverse-on-surface": "#2f3037",
+            "inverse-primary": "#006d36",
+            "outline": "#849585",
+            "on-primary-fixed-variant": "#005227",
+            "on-surface-variant": "#b9cbb9",
+            "on-tertiary-fixed": "#241a00",
+            "secondary-container": "#6001d1",
+            "on-tertiary-container": "#795f01",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed": "#ffe08d",
+            "on-secondary": "#3f008e",
+            "on-tertiary-fixed-variant": "#584400",
+            "secondary-fixed": "#eaddff",
+            "primary-container": "#00ff87",
+            "surface-container-lowest": "#0d0e14",
+            "on-primary-fixed": "#00210c",
+            "error": "#ffb4ab",
+            "primary-fixed-dim": "#00e478",
+            "on-secondary-fixed": "#25005a",
+            "on-background": "#e3e1ea",
+            "background": "#121319",
+            "on-error": "#690005",
+            "surface-bright": "#383940",
+            "surface-container-high": "#292a30",
+            "on-secondary-container": "#c9aeff",
+            "surface": "#121319",
+            "surface-dim": "#121319",
+            "secondary-fixed-dim": "#d2bbff",
+            "primary-fixed": "#60ff98",
+            "tertiary": "#fffaf7",
+            "on-primary-container": "#007138",
+            "secondary": "#d2bbff",
+            "surface-tint": "#00e478",
+            "on-primary": "#003919",
+            "surface-container": "#1e1f26",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "surface-container-highest": "#34343b",
+            "surface-container-low": "#1a1b21",
+            "on-surface": "#e3e1ea",
+            "outline-variant": "#3b4b3d",
+            "inverse-surface": "#e3e1ea",
+            "tertiary-fixed-dim": "#e5c364",
+            "tertiary-container": "#ffdb79"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Left SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 px-space-md py-space-lg bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant shrink-0">
+<div class="flex flex-col gap-space-lg">
+<!-- Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<img alt="Mentor profile avatar" class="w-10 h-10 rounded-xl object-cover border border-outline-variant" data-alt="A high-contrast, minimalist studio portrait of a focused competitive exam mentor wearing dark-rimmed glasses against a deep obsidian background. Subtle neon emerald and electric violet rim lighting highlights the subject's profile, evoking nocturnal precision, authority, and modern dark-mode tech aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvQgxd_BSzbYsI2smc-3eBz31GmyyYXq6uJSlB_eIQIeuu6PvVbVtWzG1d_A9yXQQV0TQ1iEb64uXbmnPhX6GC38lJ0i15xJ7ZdKblX5EWETYLHjjNWM-0cAyeDskLUtfx39X_p0oAksaAwAseMGzxaO1astCJ8FUah2v5_4qdpL78S3uCYLmFtecgCJyUVE4I8383-OfkWy12vW8iOyp_BNCUKp9cL_FfUzPezm8"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Mentor Admin</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">GRIND100 Coach</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Sidebar Navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-r-xl font-label-md text-label-md text-primary-container dark:text-primary-container border-l-2 border-primary-container dark:border-primary-container bg-surface-container transition-all duration-150 active:scale-98" href="index.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-r-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-98" href="student-detail.html">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-r-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-98" href="study-plans.html">
+<span class="material-symbols-outlined text-[20px]">edit_calendar</span>
+<span>Study Plans</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-r-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-98" href="reschedules.html">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span>Reschedules</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-r-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-98" href="roast-config.html">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+<span>Roast Config</span>
+</a>
+</nav>
+</div>
+<!-- CTA & Footer -->
+<div class="flex flex-col gap-space-md">
+<button class="w-full min-h-[44px] px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:opacity-90 transition-all duration-150 active:scale-98 shadow-[0_0_16px_rgba(0,255,135,0.2)]" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Weekly Report</span>
+</button>
+<div class="flex flex-col gap-space-xs pt-space-sm border-t border-outline-variant">
+<a class="flex items-center gap-space-sm px-space-md py-2 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span>Help</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 h-16 flex justify-between items-center w-full px-space-lg bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-space-lg">
+<span class="font-headline-sm text-headline-sm text-primary-container dark:text-primary-container tracking-tight">GRIND100</span>
+<!-- Search Bar on Left -->
+<div class="relative hidden sm:flex items-center w-72 lg:w-80">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors" placeholder="Search students, exams, logs..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-xl bg-surface-container-high border border-secondary-container text-on-surface font-label-md text-label-md hover:bg-surface-bright transition-all duration-150 active:scale-98 flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">ios_share</span>
+<span>Export Report</span>
+</button>
+<button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+<img alt="Mentor profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant ml-space-xs" data-alt="A high-contrast, minimalist studio portrait of a focused competitive exam mentor wearing dark-rimmed glasses against a deep obsidian background. Subtle neon emerald and electric violet rim lighting highlights the subject's profile, evoking nocturnal precision, authority, and modern dark-mode tech aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOSNGryJWZ0DBQcn6y_YnA8aNEhsS6fL38wHsALzTvoGkBws46aQLt8V3mBqSwiKPfp2qLow-89FFyHpAYKBVxyO7TFK6EzSJrfbIpaGYEScPZG2PN1J_iajMgkVKg-3MFzESlRwuRMKQ2eAOjfe1RYUeRIBgLG47OpGhdzKLtRYmJisaevd78k6NC0mhITGpMz07EC4PvS0PaaRRpfI47EI3ZCjwP-1hQuHX879g"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-space-lg max-w-[1440px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- Page Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Cohort Command Center</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time student telemetry, streak accountability, and schedule overrides.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+              LIVE TELEMETRY
+            </span>
+</div>
+</div>
+<!-- 1) Top 4 KPI Cards -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container rounded-xl p-space-md border border-outline-variant flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Students</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container">group</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">24</span>
+<span class="font-label-sm text-label-sm text-primary-container">+2 this week</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container rounded-xl p-space-md border border-outline-variant flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Avg Readiness</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">bolt</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">71%</span>
+<span class="font-label-sm text-label-sm text-secondary">+4.2% vs last wk</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container rounded-xl p-space-md border border-outline-variant flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Pending Reschedules</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary-container">schedule</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">3</span>
+<span class="font-label-sm text-label-sm text-tertiary-container">Needs review</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container rounded-xl p-space-md border border-error/40 flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Accountability Alerts</span>
+<span class="material-symbols-outlined text-[20px] text-error">warning</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-error tabular-nums">2</span>
+<span class="font-label-sm text-label-sm text-error">Roast queued</span>
+</div>
+</div>
+</section>
+<!-- 2) Main 2-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column (Wider: 8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Student Roster & Live Telemetry Table -->
+<section class="bg-surface-container rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-space-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Student Roster &amp; Live Telemetry</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Active cohort readiness, 14-day streak integrity, and today's drill adherence.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">4 Priority Profiles</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/60 font-label-sm text-label-sm text-on-surface-variant">
+<th class="py-3 px-space-md">Student &amp; Target</th>
+<th class="py-3 px-space-md">Readiness</th>
+<th class="py-3 px-space-md">14-Day Streak</th>
+<th class="py-3 px-space-md">Today's Adherence</th>
+<th class="py-3 px-space-md">Status</th>
+<th class="py-3 px-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60 font-body-md text-body-md">
+<!-- Row 1: Aarav K. -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Aarav K.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SSC CGL</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary-container">84%</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 84%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface">14 / 14d</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface">92%</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary-container font-label-sm text-label-sm">On Track</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-bright transition-colors" type="button">Inspect</button>
+<button class="px-2.5 py-1.5 rounded-lg border border-secondary-container text-secondary font-label-sm text-label-sm hover:bg-secondary-container/20 transition-colors" type="button">Push Note</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Priya M. -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Priya M.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">AP SI</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-tertiary-container">66%</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 66%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface">9 / 14d</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface">74%</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-container/15 border border-tertiary-container/30 text-tertiary-container font-label-sm text-label-sm">Borderline</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-bright transition-colors" type="button">Inspect</button>
+<button class="px-2.5 py-1.5 rounded-lg border border-secondary-container text-secondary font-label-sm text-label-sm hover:bg-secondary-container/20 transition-colors" type="button">Push Note</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Karthik R. -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Karthik R.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">RRB NTPC</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-error">48%</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 48%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-error">3 / 14d</td>
+<td class="py-3.5 px-space-md tabular-nums text-error">41%</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container/40 border border-error/40 text-error font-label-sm text-label-sm">Alert Triggered</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-bright transition-colors" type="button">Inspect</button>
+<button class="px-2.5 py-1.5 rounded-lg border border-secondary-container text-secondary font-label-sm text-label-sm hover:bg-secondary-container/20 transition-colors" type="button">Push Note</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Sneha V. -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Sneha V.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SSC CGL</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary-container">88%</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface">14 / 14d</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface">96%</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary-container font-label-sm text-label-sm">On Track</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-bright transition-colors" type="button">Inspect</button>
+<button class="px-2.5 py-1.5 rounded-lg border border-secondary-container text-secondary font-label-sm text-label-sm hover:bg-secondary-container/20 transition-colors" type="button">Push Note</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Weekly Plan & Audit Log Preview -->
+<section class="bg-surface-container rounded-xl p-space-md border border-outline-variant flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Weekly Plan &amp; Audit Log Preview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">7-day target study hours (M–S) and recent automated mentor interventions.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" type="button">Revert</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md hover:opacity-90 transition-colors" type="button">Accept</button>
+</div>
+</div>
+<!-- 7-Day Hours (M-S) -->
+<div class="grid grid-cols-7 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">M</span>
+<span class="font-title-md text-title-md text-primary-container tabular-nums">7.5h</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">T</span>
+<span class="font-title-md text-title-md text-primary-container tabular-nums">8.0h</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">W</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums">6.5h</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">T</span>
+<span class="font-title-md text-title-md text-primary-container tabular-nums">8.5h</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">F</span>
+<span class="font-title-md text-title-md text-tertiary-container tabular-nums">5.0h</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">S</span>
+<span class="font-title-md text-title-md text-primary-container tabular-nums">9.0h</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm border border-outline-variant flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">S</span>
+<span class="font-title-md text-title-md text-secondary tabular-nums">4.0h</span>
+</div>
+</div>
+<!-- Recent Audit Log Entries -->
+<div class="flex flex-col divide-y divide-outline-variant/60 pt-space-xs">
+<div class="py-2.5 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-error">local_fire_department</span>
+<span class="font-body-md text-body-md text-on-surface">Savage Roast triggered for <strong class="font-semibold">Karthik R.</strong> (missed Quant drill)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">12m ago</span>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary-container">auto_fix_high</span>
+<span class="font-body-md text-body-md text-on-surface">Auto-adjusted Reasoning weightage (+15%) for <strong class="font-semibold">Priya M.</strong></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">1h ago</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Pending Reschedule Requests Card -->
+<section class="bg-surface-container rounded-xl p-space-md border border-outline-variant flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface">Pending Reschedule Requests</h2>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary-container font-label-sm text-label-sm tabular-nums">3</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Aarav K.</span>
+<span class="font-label-sm text-label-sm text-primary-container tabular-nums">18:00 → 20:30</span>
+</div>
+<span class="font-label-md text-label-md text-secondary">Maths Speed Set</span>
+<p class="font-body-md text-body-md text-on-surface-variant">"College lab extended until 19:30; requesting late-evening slot."</p>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="py-2 rounded-lg border border-error/40 text-error font-label-md text-label-md hover:bg-error-container/30 transition-colors" type="button">Reject</button>
+<button class="py-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md hover:opacity-90 transition-colors" type="button">Approve</button>
+</div>
+</div>
+</section>
+<!-- Quick Mentor Controls Card -->
+<section class="bg-surface-container rounded-xl p-space-md border border-outline-variant flex flex-col gap-space-md">
+<h2 class="font-title-lg text-title-lg text-on-surface">Quick Mentor Controls</h2>
+<!-- Roast Level Segmented Control -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Roast Level</span>
+<div aria-label="Roast Level" class="grid grid-cols-3 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant" role="group">
+<button class="py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Light</button>
+<button class="py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Medium</button>
+<button class="py-1.5 rounded-lg font-label-md text-label-md bg-error-container text-error border border-error/40 transition-colors" type="button">Savage</button>
+</div>
+</div>
+<!-- Toggles -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">Auto-Adjust Weak Subjects</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary-fixed after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">Lock Today's Plan</span>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-on-primary-fixed after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</section>
+<!-- Push Note to Student Dashboard Card -->
+<section class="bg-surface-container rounded-xl p-space-md border border-outline-variant flex flex-col gap-space-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface">Push Note to Student Dashboard</h2>
+<textarea class="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors resize-none" placeholder="Write a direct accountability note or drill reminder..." rows="3"></textarea>
+<button class="w-full min-h-[44px] rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:opacity-90 transition-all duration-150 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Send</span>
+</button>
+</section>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Error Vault</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#849585",
+            "surface": "#121319",
+            "on-tertiary": "#3d2f00",
+            "surface-container": "#1e1f26",
+            "on-tertiary-container": "#795f01",
+            "secondary-container": "#6001d1",
+            "primary-fixed": "#60ff98",
+            "tertiary-container": "#ffdb79",
+            "surface-tint": "#00e478",
+            "outline-variant": "#3b4b3d",
+            "inverse-primary": "#006d36",
+            "primary": "#f1ffef",
+            "primary-fixed-dim": "#00e478",
+            "on-secondary": "#3f008e",
+            "on-primary": "#003919",
+            "on-primary-container": "#007138",
+            "surface-variant": "#34343b",
+            "tertiary-fixed": "#ffe08d",
+            "on-error": "#690005",
+            "on-background": "#e3e1ea",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "background": "#121319",
+            "error-container": "#93000a",
+            "surface-container-highest": "#34343b",
+            "primary-container": "#00ff87",
+            "surface-container-low": "#1a1b21",
+            "surface-bright": "#383940",
+            "inverse-on-surface": "#2f3037",
+            "on-surface-variant": "#b9cbb9",
+            "secondary-fixed-dim": "#d2bbff",
+            "inverse-surface": "#e3e1ea",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#eaddff",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#0d0e14",
+            "tertiary": "#fffaf7",
+            "surface-dim": "#121319",
+            "tertiary-fixed-dim": "#e5c364",
+            "surface-container-high": "#292a30",
+            "on-secondary-container": "#c9aeff",
+            "on-tertiary-fixed-variant": "#584400",
+            "on-tertiary-fixed": "#241a00",
+            "secondary": "#d2bbff",
+            "on-surface": "#e3e1ea",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-primary-fixed-variant": "#005227"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen pb-24 md:pb-10 antialiased">
+<!-- Shared TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-low dark:bg-surface-container-low">
+<div class="max-w-[1200px] mx-auto flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container dark:text-primary-container" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">GRIND100</span>
+</div>
+<!-- Desktop Navigation Cluster -->
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-xl text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="px-3 py-1.5 rounded-xl text-label-md font-label-md text-primary-container dark:text-primary-container font-bold bg-surface-container dark:bg-surface-container flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="account_tree">account_tree</span>
+<span>Syllabus</span>
+</a>
+<a class="px-3 py-1.5 rounded-xl text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+<span>Planner</span>
+</a>
+<a class="px-3 py-1.5 rounded-xl text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="supervisor_account">supervisor_account</span>
+<span>Mentor</span>
+</a>
+</nav>
+<button aria-label="Notifications" class="p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-[1200px] mx-auto px-4 md:px-8 pt-6 space-y-6">
+<!-- Screen Header -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container border border-secondary-container text-label-sm font-label-sm">STAGE 2 TELEMETRY</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">QUANT &amp; LRDI</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Error Vault</h1>
+</div>
+<button class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,255,135,0.2)] hover:brightness-110 active:scale-[0.98] transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]" data-icon="replay">replay</span>
+<span>Re-attempt Due (8)</span>
+</button>
+</section>
+<!-- Bento Grid: Mistake-to-Rank Impact Card + Quick Telemetry -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Mistake-to-Rank Impact Card -->
+<div class="lg:col-span-8 bg-surface-container-low rounded-xl p-4 md:p-6 border border-outline-variant/40">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">MISTAKE-TO-RANK IMPACT</p>
+<h2 class="font-headline-md text-headline-md text-on-surface tabular-nums">14.5 Marks Lost This Week</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/40 text-error border border-error/30 font-label-sm text-label-sm w-fit">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span>
+<span>-3.2%ile Rank Drag</span>
+</span>
+</div>
+<!-- Horizontal Breakdown Bars -->
+<div class="space-y-3.5">
+<!-- Type A -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-label-md font-label-md">
+<span class="text-on-surface">Type A Concept Gap</span>
+<span class="text-error tabular-nums">4.5 Marks (31%)</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 31%"></div>
+</div>
+</div>
+<!-- Type B -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-label-md font-label-md">
+<span class="text-on-surface">Type B Slow Strategy</span>
+<span class="text-tertiary-container tabular-nums">4.0 Marks (28%)</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<!-- Type C -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-label-md font-label-md">
+<span class="text-on-surface">Type C Calc Slip</span>
+<span class="text-secondary tabular-nums">3.0 Marks (21%)</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 21%"></div>
+</div>
+</div>
+<!-- Type D -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-label-md font-label-md">
+<span class="text-on-surface">Type D Misread</span>
+<span class="text-primary-container tabular-nums">2.0 Marks (14%)</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 14%"></div>
+</div>
+</div>
+<!-- Type E -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-label-md font-label-md">
+<span class="text-on-surface">Type E Time Guess</span>
+<span class="text-on-surface-variant tabular-nums">1.0 Marks (6%)</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 6%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Bento Column: Recovery Target -->
+<div class="lg:col-span-4 bg-surface-container-low rounded-xl p-4 md:p-6 border border-secondary-container/50 flex flex-col justify-between gap-4">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-on-secondary-container">RECOVERY PROJECTION</span>
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<p class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary-container tabular-nums">+11.5</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Recoverable marks by clearing your 8 due Type A &amp; B errors before Sunday's mock.</p>
+</div>
+<div class="bg-surface-container rounded-xl p-3.5 border border-outline-variant/30 space-y-2">
+<div class="flex items-center justify-between text-label-md font-label-md">
+<span class="text-on-surface-variant">Avg. Time Overrun</span>
+<span class="text-tertiary-container tabular-nums">+68s / Q</span>
+</div>
+<div class="flex items-center justify-between text-label-md font-label-md">
+<span class="text-on-surface-variant">Repeat Offenders</span>
+<span class="text-error tabular-nums">3 Topics</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Filter Chips -->
+<section aria-label="Error Type Filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md transition-all duration-200" data-filter="all">
+        All
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-all duration-200" data-filter="type-a">
+        Type A: Concept
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-all duration-200" data-filter="type-b">
+        Type B: Slow
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-all duration-200" data-filter="type-c">
+        Type C: Calc
+      </button>
+</section>
+<!-- Error Log Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4" id="error-cards-container">
+<!-- Card 1: Ratio & Proportion (Type B) -->
+<article class="error-card bg-surface-container-low rounded-xl p-4 md:p-5 border border-outline-variant/40 flex flex-col justify-between gap-4" data-type="type-b">
+<div class="space-y-3">
+<!-- Top Meta Row -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Ratio &amp; Proportion</span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 font-label-sm text-label-sm">Type B • Slow Strategy</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container/40 text-error border border-error/30 font-label-sm text-label-sm tabular-nums">
+<span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span>
+<span>Repeat x3</span>
+</span>
+</div>
+<!-- Question Snippet -->
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            If <span class="font-semibold text-primary">A : B = 2 : 3</span> and <span class="font-semibold text-primary">B : C = 4 : 5</span>, and the sum of A, B, and C is 140, find the ratio of <span class="font-semibold text-primary">(A + B) : (B + C)</span> after increasing C by 20%.
+          </p>
+<!-- Answer Comparison -->
+<div class="grid grid-cols-2 gap-3 bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">Your Answer</p>
+<p class="font-title-md text-title-md text-error tabular-nums">3:4 <span class="font-label-sm text-label-sm text-on-surface-variant">(142s)</span></p>
+</div>
+<div class="border-l border-outline-variant/30 pl-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">Correct</p>
+<p class="font-title-md text-title-md text-primary-container tabular-nums">4:3 <span class="font-label-sm text-label-sm text-on-surface-variant">(Benchmark: 25s)</span></p>
+</div>
+</div>
+</div>
+<!-- Highlighted 15-Sec Shortcut Box -->
+<div class="bg-primary-container/10 border border-primary-container/35 rounded-xl p-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<p class="font-label-md text-label-md text-primary-container mb-0.5">15-Sec Shortcut</p>
+<p class="font-body-md text-body-md text-on-surface">Skip finding actual values using 140. Scale ratios directly: A:B:C = 8:12:15. Increase C by 20% → 18. Ratio = (8+12):(12+18) = 20:30.</p>
+</div>
+</div>
+</article>
+<!-- Card 2: Time & Work (Type A) -->
+<article class="error-card bg-surface-container-low rounded-xl p-4 md:p-5 border border-outline-variant/40 flex flex-col justify-between gap-4" data-type="type-a">
+<div class="space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Time &amp; Work</span>
+<span class="px-2.5 py-1 rounded-full bg-error-container/30 text-error border border-error/30 font-label-sm text-label-sm">Type A • Concept Gap</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 font-label-sm text-label-sm tabular-nums">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+<span>Repeat x2</span>
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            12 men or 18 women can complete a job in 14 days. In how many days will 8 men and 16 women working together finish twice the same job?
+          </p>
+<div class="grid grid-cols-2 gap-3 bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">Your Answer</p>
+<p class="font-title-md text-title-md text-error tabular-nums">9 days <span class="font-label-sm text-label-sm text-on-surface-variant">(98s)</span></p>
+</div>
+<div class="border-l border-outline-variant/30 pl-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">Correct</p>
+<p class="font-title-md text-title-md text-primary-container tabular-nums">18 days <span class="font-label-sm text-label-sm text-on-surface-variant">(Benchmark: 30s)</span></p>
+</div>
+</div>
+</div>
+<div class="bg-primary-container/10 border border-primary-container/35 rounded-xl p-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<p class="font-label-md text-label-md text-primary-container mb-0.5">15-Sec Shortcut</p>
+<p class="font-body-md text-body-md text-on-surface">Convert to 1 unit: 2M = 3W. So 8M + 16W = 12W + 16W = 28W. Days = (18 × 14 × 2) / 28 = 18 days. Don't miss "twice the job"!</p>
+</div>
+</div>
+</article>
+<!-- Card 3: Percentages (Type C) -->
+<article class="error-card bg-surface-container-low rounded-xl p-4 md:p-5 border border-outline-variant/40 flex flex-col justify-between gap-4" data-type="type-c">
+<div class="space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Percentages</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container border border-secondary/30 font-label-sm text-label-sm">Type C • Calc Slip</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container/40 text-error border border-error/30 font-label-sm text-label-sm tabular-nums">
+<span class="material-symbols-outlined text-[14px]" data-icon="local_fire_department">local_fire_department</span>
+<span>Repeat x3</span>
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            A vendor marks up an item by 40% above cost price and offers two successive discounts of 15% and 10%. Find the net profit percentage.
+          </p>
+<div class="grid grid-cols-2 gap-3 bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">Your Answer</p>
+<p class="font-title-md text-title-md text-error tabular-nums">15.0% <span class="font-label-sm text-label-sm text-on-surface-variant">(64s)</span></p>
+</div>
+<div class="border-l border-outline-variant/30 pl-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">Correct</p>
+<p class="font-title-md text-title-md text-primary-container tabular-nums">7.1% <span class="font-label-sm text-label-sm text-on-surface-variant">(Benchmark: 20s)</span></p>
+</div>
+</div>
+</div>
+<div class="bg-primary-container/10 border border-primary-container/35 rounded-xl p-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<p class="font-label-md text-label-md text-primary-container mb-0.5">15-Sec Shortcut</p>
+<p class="font-body-md text-body-md text-on-surface">Use multiplying factors: 1.4 × 0.85 × 0.90 = 1.4 × 0.765 = 1.071. Net profit = +7.1%.</p>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Shared BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="dashboard">dashboard</span>
+<span class="text-label-sm font-label-sm mt-0.5">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_tree">account_tree</span>
+<span class="text-label-sm font-label-sm mt-0.5">Syllabus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-sm font-label-sm mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="supervisor_account">supervisor_account</span>
+<span class="text-label-sm font-label-sm mt-0.5">Mentor</span>
+</a>
+</nav>
+<script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const errorCards = document.querySelectorAll('.error-card');
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+        });
+
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+        chip.classList.add('bg-primary-container', 'text-on-primary-fixed');
+
+        errorCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-type') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRIND100 — Reschedules &amp; Queue Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#93000a",
+            "on-tertiary": "#3d2f00",
+            "inverse-primary": "#006d36",
+            "surface-container-low": "#1a1b21",
+            "outline": "#849585",
+            "tertiary": "#fffaf7",
+            "on-secondary-container": "#c9aeff",
+            "on-primary": "#003919",
+            "surface-tint": "#00e478",
+            "secondary-fixed": "#eaddff",
+            "error": "#ffb4ab",
+            "on-surface-variant": "#b9cbb9",
+            "primary-container": "#00ff87",
+            "secondary": "#d2bbff",
+            "tertiary-container": "#ffdb79",
+            "surface-variant": "#34343b",
+            "secondary-container": "#6001d1",
+            "on-tertiary-container": "#795f01",
+            "surface-container-high": "#292a30",
+            "on-secondary": "#3f008e",
+            "secondary-fixed-dim": "#d2bbff",
+            "primary": "#f1ffef",
+            "on-surface": "#e3e1ea",
+            "primary-fixed-dim": "#00e478",
+            "inverse-surface": "#e3e1ea",
+            "tertiary-fixed-dim": "#e5c364",
+            "primary-fixed": "#60ff98",
+            "surface-container": "#1e1f26",
+            "background": "#121319",
+            "on-tertiary-fixed": "#241a00",
+            "surface-container-highest": "#34343b",
+            "inverse-on-surface": "#2f3037",
+            "surface": "#121319",
+            "on-primary-fixed-variant": "#005227",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-error": "#690005",
+            "on-background": "#e3e1ea",
+            "outline-variant": "#3b4b3d",
+            "surface-dim": "#121319",
+            "surface-bright": "#383940",
+            "surface-container-lowest": "#0d0e14",
+            "tertiary-fixed": "#ffe08d",
+            "on-primary-container": "#007138",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#25005a",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#584400"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary">
+<div class="flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant flex flex-col justify-between px-space-md py-space-lg z-30">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand / Mentor Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<img alt="Mentor profile avatar" class="w-10 h-10 rounded-xl object-cover border border-outline-variant" data-alt="A sharp, modern portrait of a competitive exam mentor in a dark nocturnal studio setting, illuminated by subtle neon emerald and cool violet rim lighting, wearing minimalist glasses and a dark techwear hoodie, conveying focus and authority in the GRIND100 dark neon aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjZsCs4W0bz3u7zHV5ymQHAdkuklOq0tiaP-zI-ajgle36kmB-d-B8Zqg37vyfesrNx2DMCb_dzgBf32C9fR9MZ-nlfZVlODH32H9wu1tcW8XAl1zMHIDGj1owKc75mImCW6HbQpLNxO_6OG5QfPc2MXiwy1xTumM-QDa7hVCWehw7UwQrn5ie_OMbc3yUoO0tMs9zVgv40fT3-AHvn2_g0clHkDK8WVILdbFI2nU"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Mentor Admin</span>
+<span class="font-label-sm text-label-sm text-primary-container">GRIND100 Coach</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center justify-between px-space-sm py-space-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="index.html">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-lg text-label-lg">Overview</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-space-sm py-space-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="student-detail.html">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-lg text-label-lg">Students</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-space-sm py-space-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="study-plans.html">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">event_note</span>
+<span class="font-label-lg text-label-lg">Study Plans</span>
+</div>
+</a>
+<!-- Active Tab: Reschedules -->
+<a class="flex items-center justify-between px-space-sm py-space-sm rounded-lg bg-surface-container text-primary-container dark:text-primary-container border-l-2 border-primary-container dark:border-primary-container hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all duration-150 active:scale-98" href="reschedules.html">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="font-label-lg text-label-lg">Reschedules</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm tabular-nums" id="sidebar-badge">3</span>
+</a>
+<a class="flex items-center justify-between px-space-sm py-space-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 active:scale-98" href="roast-config.html">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+<span class="font-label-lg text-label-lg">Roast Config</span>
+</div>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA & Footer Links -->
+<div class="flex flex-col gap-space-md">
+<button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md hover:border-primary-container hover:text-primary-container transition-all duration-150 active:scale-98 flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Weekly Report</span>
+</button>
+<div class="flex flex-col gap-space-xs pt-space-sm border-t border-outline-variant">
+<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 h-16 bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant flex justify-between items-center w-full px-space-lg">
+<div class="flex items-center gap-space-lg flex-1">
+<span class="font-headline-sm text-headline-sm text-primary-container dark:text-primary-container tracking-tight">GRIND100</span>
+<!-- Search Bar on Left -->
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-10 pr-4 py-2 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container transition-colors" id="search-input" placeholder="Search reschedule requests, students..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-space-md">
+<button class="px-space-md py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-all duration-150 active:scale-98 flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span>Export Report</span>
+</button>
+<button aria-label="Notifications" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button aria-label="Settings" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<img alt="Mentor profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="A sharp, modern portrait of a competitive exam mentor in a dark nocturnal studio setting, illuminated by subtle neon emerald and cool violet rim lighting, wearing minimalist glasses and a dark techwear hoodie, conveying focus and authority in the GRIND100 dark neon aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxwVHKnmpZdHv2Us9ICScpqgxiHZxI8BPpam83wgqUaVVizsTkRamiZSixzyxGLxiU8mNrA6uT1KcTb_PYsuC7oBk8M_5KV5alWEBmaqe1wAOqdIdymIXB-EZXOpCHnE5TaJP_zo3CUWnoibsnZW0gWd-xCMPMwiJG5q3awSMO-lssyILnQYsm6zMWqkMN7--LtacY1bin7fvdJdmaimEUiaJTIe3-OY0py76WwDg"/>
+</div>
+</header>
+<!-- Page Content -->
+<main class="p-space-xl max-w-[1280px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- Page Header & Filter Bar -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-wrap items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Reschedules &amp; Queue Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Review student slot-shift requests, enforce weekly reschedule quotas, and manage auto-approval rules.</p>
+</div>
+<button class="px-space-md py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:opacity-90 transition-all duration-150 active:scale-98 flex items-center gap-space-sm" id="bulk-approve-btn">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+<span>Bulk Approve Safe Requests</span>
+</button>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-space-sm border-b border-outline-variant pb-space-sm">
+<button class="filter-tab px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-all" data-filter="pending">Pending (3)</button>
+<button class="filter-tab px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" data-filter="approved">Approved</button>
+<button class="filter-tab px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" data-filter="rejected">Rejected</button>
+<button class="filter-tab px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" data-filter="all">All</button>
+</div>
+</section>
+<!-- 2-Column Main Content Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left/Center Column (~65% -> 8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- KPI Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pending Requests</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-primary-container tabular-nums" id="kpi-pending">3</span>
+<span class="font-label-sm text-label-sm text-primary-container">Active Queue</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Avg Approval Time</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">14m</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">-3m vs last wk</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Quota Exceeded Alerts</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-tertiary-container tabular-nums">1</span>
+<span class="font-label-sm text-label-sm text-error">Needs Review</span>
+</div>
+</div>
+</div>
+<!-- Pending Reschedule Request Cards -->
+<div class="flex flex-col gap-space-md" id="requests-list">
+<!-- Card 1: Aarav K. -->
+<article class="request-card bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md transition-all" data-safe="true" data-status="pending" data-student="Aarav K.">
+<div class="flex flex-wrap items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Aarav K. • SSC CGL</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-primary-container font-label-sm text-label-sm">Streak Safe</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md tabular-nums">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>18:00 → 20:30 • Maths Speed Set</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-primary-container font-label-sm text-label-sm tabular-nums">Quota: 1/2 used this week</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm italic">
+                  "College lab extended until 19:30; requesting late-evening slot."
+                </p>
+<div class="flex flex-wrap items-center justify-end gap-space-sm pt-space-xs">
+<button class="suggest-btn px-space-md py-2 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md hover:border-secondary transition-all">Suggest Alt Slot</button>
+<button class="reject-btn px-space-md py-2 rounded-xl bg-surface-container-lowest border border-error-container text-error font-label-md text-label-md hover:bg-error-container hover:text-on-error-container transition-all">Reject</button>
+<button class="approve-btn px-space-md py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-all">Approve</button>
+</div>
+</article>
+<!-- Card 2: Priya M. -->
+<article class="request-card bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md transition-all" data-safe="true" data-status="pending" data-student="Priya M.">
+<div class="flex flex-wrap items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Priya M. • AP SI</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-primary-container font-label-sm text-label-sm">Streak Safe</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md tabular-nums">
+<span class="material-symbols-outlined text-[16px] text-primary-container">schedule</span>
+<span>19:00 → 21:00 • Reasoning Mock Drill</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-primary-container font-label-sm text-label-sm tabular-nums">Quota: 1/2 used this week</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm italic">
+                  "Family commute delayed; need 2-hour shift to complete daily target."
+                </p>
+<div class="flex flex-wrap items-center justify-end gap-space-sm pt-space-xs">
+<button class="suggest-btn px-space-md py-2 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md hover:border-secondary transition-all">Suggest Alt Slot</button>
+<button class="reject-btn px-space-md py-2 rounded-xl bg-surface-container-lowest border border-error-container text-error font-label-md text-label-md hover:bg-error-container hover:text-on-error-container transition-all">Reject</button>
+<button class="approve-btn px-space-md py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-all">Approve</button>
+</div>
+</article>
+<!-- Card 3: Karthik R. -->
+<article class="request-card bg-surface-container border border-error-container rounded-xl p-space-md flex flex-col gap-space-md transition-all" data-safe="false" data-status="pending" data-student="Karthik R.">
+<div class="flex flex-wrap items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Karthik R. • RRB NTPC</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">High Risk: 3/14d streak</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md tabular-nums">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container">schedule</span>
+<span>17:30 → 21:30 • General Awareness Sprint</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm tabular-nums">Quota: 2/2 maxed</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm italic">
+                  "Part-time shift ran late; requesting late-night slot."
+                </p>
+<div class="flex flex-wrap items-center justify-end gap-space-sm pt-space-xs">
+<button class="suggest-btn px-space-md py-2 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md hover:border-secondary transition-all">Suggest Alt Slot</button>
+<button class="reject-btn px-space-md py-2 rounded-xl bg-surface-container-lowest border border-error-container text-error font-label-md text-label-md hover:bg-error-container hover:text-on-error-container transition-all">Reject</button>
+<button class="approve-btn px-space-md py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-all">Approve</button>
+</div>
+</article>
+</div>
+</div>
+<!-- Right-Hand Rail (~35% -> 4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Card 1: Auto-Reschedule Guardrails -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Auto-Reschedule Guardrails</h2>
+<span class="material-symbols-outlined text-secondary text-[20px]">shield</span>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant">
+<!-- Toggle 1 -->
+<label class="flex items-center justify-between py-space-sm cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface pr-space-sm">Auto-Approve Within 2h Window</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5 shrink-0"></div>
+</label>
+<!-- Toggle 2 -->
+<label class="flex items-center justify-between py-space-sm cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface pr-space-sm">Block Reschedules After 9:00 PM</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5 shrink-0"></div>
+</label>
+<!-- Toggle 3 -->
+<label class="flex items-center justify-between py-space-sm cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface pr-space-sm">Require Reason for Streak-at-Risk Students</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5 shrink-0"></div>
+</label>
+<!-- Quota Setting -->
+<div class="flex items-center justify-between pt-space-sm">
+<span class="font-body-md text-body-md text-on-surface">Max Weekly Reschedules Per Student</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant font-title-md text-title-md text-primary-container tabular-nums">2</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Recent Reschedule Log -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Reschedule Log</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">history</span>
+</div>
+<ul class="flex flex-col divide-y divide-outline-variant" id="reschedule-log">
+<li class="py-space-sm flex items-start gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container mt-1.5 shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Approved Sneha V. (17:00 → 19:00)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1h ago</span>
+</div>
+</li>
+<li class="py-space-sm flex items-start gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-error mt-1.5 shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Auto-rejected Karthik R. (Quota exceeded)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Yesterday</span>
+</div>
+</li>
+<li class="py-space-sm flex items-start gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container mt-1.5 shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Approved Rohan D. (07:00 → 08:30)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Yesterday</span>
+</div>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('.request-card');
+      const kpiPending = document.getElementById('kpi-pending');
+      const sidebarBadge = document.getElementById('sidebar-badge');
+      const logList = document.getElementById('reschedule-log');
+      const bulkBtn = document.getElementById('bulk-approve-btn');
+
+      function updateCounts() {
+        const pendingCount = document.querySelectorAll('.request-card[data-status="pending"]').length;
+        kpiPending.textContent = pendingCount;
+        sidebarBadge.textContent = pendingCount;
+        const pendingTab = document.querySelector('.filter-tab[data-filter="pending"]');
+        if (pendingTab) pendingTab.textContent = `Pending (${pendingCount})`;
+      }
+
+      function addLogEntry(text, isApprove) {
+        const li = document.createElement('li');
+        li.className = 'py-space-sm flex items-start gap-space-sm';
+        li.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${isApprove ? 'bg-primary-container' : 'bg-error'} mt-1.5 shrink-0"></span>
+          <div class="flex flex-col">
+            <span class="font-body-md text-body-md text-on-surface">${text}</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant">Just now</span>
+          </div>
+        `;
+        logList.prepend(li);
+      }
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach(t => {
+            t.classList.remove('bg-primary-container', 'text-on-primary');
+            t.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          tab.classList.add('bg-primary-container', 'text-on-primary');
+          tab.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+          const filter = tab.dataset.filter;
+          cards.forEach(card => {
+            if (filter === 'all' || card.dataset.status === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      cards.forEach(card => {
+        const approveBtn = card.querySelector('.approve-btn');
+        const rejectBtn = card.querySelector('.reject-btn');
+        const student = card.dataset.student;
+
+        approveBtn.addEventListener('click', () => {
+          card.dataset.status = 'approved';
+          card.classList.add('hidden');
+          addLogEntry(`Approved ${student} reschedule request`, true);
+          updateCounts();
+        });
+
+        rejectBtn.addEventListener('click', () => {
+          card.dataset.status = 'rejected';
+          card.classList.add('hidden');
+          addLogEntry(`Rejected ${student} reschedule request`, false);
+          updateCounts();
+        });
+      });
+
+      bulkBtn.addEventListener('click', () => {
+        cards.forEach(card => {
+          if (card.dataset.status === 'pending' && card.dataset.safe === 'true') {
+            card.dataset.status = 'approved';
+            card.classList.add('hidden');
+            addLogEntry(`Bulk-approved ${card.dataset.student} (Safe)`, true);
+          }
+        });
+        updateCounts();
+      });
+    });
+  </script>
+<script src="/shared/app.js"></script>
+<script src="/shared/nav.js"></script>
+</body></html>

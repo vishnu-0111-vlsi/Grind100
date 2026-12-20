@@ -40,3 +40,13 @@ Default mentor PIN on setup: `1007` (change it during onboarding).
 Vite SPA + localStorage + Capacitor Android. No backend required.
 
 Legacy Stitch HTML mockups remain under `mobile/` and `admin/` for reference only — the live app is `src/`.
+
+## Claude AI questions (optional)
+
+1. Create an API key at https://console.anthropic.com
+2. In the app: **Progress → Settings → Claude API key** → paste `sk-ant-...`
+3. Keep **Use Claude for new drills** on
+4. Practice / Tough mock will call Claude when online; otherwise local templates
+
+The key is stored only in this phone’s localStorage. Do not publish an APK that already has your key typed in.
+

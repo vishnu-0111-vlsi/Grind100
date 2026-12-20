@@ -9,6 +9,8 @@ const DEFAULTS = () => ({
   examId: "ssc_cgl",
   examDate: "",
   mentorPin: "1007",
+  anthropicApiKey: "", // Claude key — set in Progress settings (personal use)
+  preferAiQuestions: true,
   streak: 0,
   lastCommitDate: null,
   syllabus: [],

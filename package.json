@@ -1,6 +1,6 @@
 {
   "name": "grind100",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "GRIND100 \u2014 simple multi-exam government job daily coach",
   "scripts": {

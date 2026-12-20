@@ -1,15 +1,12 @@
 import { EXAMS, examById } from "./data/exams.js";
-import {
-  questionsForTopics,
-  questionsBySubject,
-  generateTopicMock,
-} from "./data/questions.js";
+import { loadDrillQuestions } from "./lib/aiQuestions.js";
 import * as store from "./lib/store.js";
 
 const app = document.getElementById("app");
 let route = "today";
 let mentorUnlocked = false;
-let practiceSession = null; // { items, index, answers, mode, topicId }
+let practiceSession = null; // { items, index, answers, mode, topicId, source }
+let practiceLoading = null; // string message while Claude generates
 let toastTimer;
 
 function toast(msg) {
@@ -324,48 +321,61 @@ function bindSyllabus() {
   document.querySelectorAll("[data-tough]").forEach((btn) => {
     btn.onclick = () => {
       const topicId = btn.dataset.tough;
-      const items = generateTopicMock(topicId, 10);
-      practiceSession = {
-        items,
-        index: 0,
-        answers: [],
+      route = "practice";
+      startDrillAsync({
+        topicIds: [topicId],
+        hard: true,
+        count: 10,
         mode: "mastery",
         topicId,
-      };
-      route = "practice";
-      toast("Tough mock · need 80% to master this topic");
-      render();
+        loadingMsg: "Claude is writing a tough mock…",
+      });
     };
   });
 }
 
 /* Practice */
 function renderPractice(state) {
+  if (practiceLoading) {
+    return `
+    <section class="screen">
+      <div class="card" style="margin-top:40px;text-align:center">
+        <h2>Generating…</h2>
+        <p class="muted">${escapeHtml(practiceLoading)}</p>
+        <p class="muted" style="margin-top:12px">Uses Claude when API key is set · otherwise local templates</p>
+      </div>
+    </section>`;
+  }
   if (practiceSession) return renderPracticeActive(practiceSession);
 
   const weak = state.syllabus.filter((t) => t.status === "weak" || t.confidence <= 1);
   const locked = state.syllabus.filter((t) => !t.masteryPassed);
+  const hasKey = !!(state.anthropicApiKey && state.anthropicApiKey.startsWith("sk-ant-"));
   return `
   <section class="screen">
     <div class="topbar"><h1 style="font-size:22px">Practice</h1></div>
     <p class="muted">
-      Each drill generates <b>new questions</b> (fresh numbers / shuffled items).
-      Wrong answers go to Error Vault. To mark a syllabus topic <b>done</b>, clear its Tough mock from Syllabus (≥80%).
+      ${
+        hasKey && state.preferAiQuestions
+          ? "Claude will invent a fresh set when online. Local templates are backup."
+          : "Local templates create fresh Quant numbers. Add a Claude API key in Progress for AI questions."
+      }
+      Wrong answers go to Error Vault. Topic <b>Done</b> needs Tough mock ≥80% on Syllabus.
     </p>
     <div class="card">
-      <h2>Quick drill</h2>
+      <h2>Quick drill ${hasKey && state.preferAiQuestions ? '<span class="badge">Claude on</span>' : '<span class="badge">Local</span>'}</h2>
       <div class="stack">
-        <button class="btn btn-primary" id="drill-weak">10 Q · weak topics (new set)</button>
-        <button class="btn btn-ghost" id="drill-quant">10 Q · Quant / Maths (new set)</button>
-        <button class="btn btn-ghost" id="drill-reason">10 Q · Reasoning (new set)</button>
-        <button class="btn btn-ghost" id="drill-eng">10 Q · English (new set)</button>
-        <button class="btn btn-ghost" id="drill-ga">10 Q · GA / GK (new set)</button>
+        <button class="btn btn-primary" id="drill-weak">10 Q · weak topics</button>
+        <button class="btn btn-ghost" id="drill-quant">10 Q · Quant / Maths</button>
+        <button class="btn btn-ghost" id="drill-reason">10 Q · Reasoning</button>
+        <button class="btn btn-ghost" id="drill-eng">10 Q · English</button>
+        <button class="btn btn-ghost" id="drill-ga">10 Q · GA / GK</button>
       </div>
       <p class="muted" style="margin:12px 0 0">
         Today: ${state.today.practiceToday?.attempted || 0} attempted ·
         ${state.today.practiceToday?.correct || 0} correct
         ${weak.length ? `· ${weak.length} weak topics` : ""}
-        · ${locked.length} topics still need tough-mock mastery
+        · ${locked.length} topics need tough-mock mastery
       </p>
     </div>
   </section>`;
@@ -393,7 +403,8 @@ function renderPracticeActive(session) {
     <section class="screen">
       <div class="card">
         <h2>${isMastery ? "Tough mock complete" : "Drill complete"}</h2>
-        <p class="muted">Score: <b style="color:var(--green)">${correct}/${total}</b> (${pct}%)</p>
+        <p class="muted">Score: <b style="color:var(--green)">${correct}/${total}</b> (${pct}%)
+          · source: ${session.source === "claude" ? "Claude" : "Local"}</p>
         ${masteryMsg}
         <button class="btn btn-primary" id="practice-back">${isMastery ? "Back to Syllabus" : "Back to Practice"}</button>
       </div>
@@ -430,13 +441,54 @@ function renderPracticeActive(session) {
   </section>`;
 }
 
-function startDrill(items, extra = {}) {
-  if (!items.length) {
-    toast("No questions available");
-    return;
-  }
-  practiceSession = { items, index: 0, answers: [], mode: "drill", ...extra };
+async function startDrillAsync({
+  topicIds,
+  subject,
+  hard = false,
+  count = 10,
+  mode = "drill",
+  topicId = null,
+  loadingMsg = "Generating questions…",
+} = {}) {
+  const state = store.getState();
+  practiceSession = null;
+  practiceLoading = loadingMsg;
   render();
+  try {
+    const useAi = state.preferAiQuestions !== false;
+    const result = await loadDrillQuestions({
+      apiKey: useAi ? state.anthropicApiKey : "",
+      examId: state.examId,
+      syllabus: state.syllabus,
+      topicIds,
+      subject,
+      count,
+      hard,
+    });
+    if (!result.items.length) {
+      toast("No questions available");
+      practiceLoading = null;
+      render();
+      return;
+    }
+    practiceSession = {
+      items: result.items,
+      index: 0,
+      answers: [],
+      mode,
+      topicId,
+      source: result.source,
+    };
+    if (result.source === "claude") toast("Claude set ready");
+    else if (result.error) toast("AI unavailable · local set");
+    else toast("Local generated set");
+  } catch (e) {
+    toast("Could not start drill");
+    console.error(e);
+  } finally {
+    practiceLoading = null;
+    render();
+  }
 }
 
 function bindPractice(state) {
@@ -444,14 +496,21 @@ function bindPractice(state) {
     const ids = state.syllabus
       .filter((t) => t.status === "weak" || t.confidence <= 1)
       .map((t) => t.id);
-    startDrill(questionsForTopics(ids.length ? ids : state.syllabus.map((t) => t.id), 10));
+    startDrillAsync({
+      topicIds: ids.length ? ids : state.syllabus.map((t) => t.id),
+      loadingMsg: "Building weak-topic drill…",
+    });
   };
   const map = {
     "drill-weak": startWeak,
-    "drill-quant": () => startDrill(questionsBySubject("Quant", 10)),
-    "drill-reason": () => startDrill(questionsBySubject("Reasoning", 10)),
-    "drill-eng": () => startDrill(questionsBySubject("English", 10)),
-    "drill-ga": () => startDrill(questionsBySubject("GA", 10)),
+    "drill-quant": () =>
+      startDrillAsync({ subject: "Quant", loadingMsg: "Building Quant drill…" }),
+    "drill-reason": () =>
+      startDrillAsync({ subject: "Reasoning", loadingMsg: "Building Reasoning drill…" }),
+    "drill-eng": () =>
+      startDrillAsync({ subject: "English", loadingMsg: "Building English drill…" }),
+    "drill-ga": () =>
+      startDrillAsync({ subject: "GA", loadingMsg: "Building GA drill…" }),
   };
   Object.entries(map).forEach(([id, fn]) => {
     const el = document.getElementById(id);
@@ -668,7 +727,19 @@ function renderProgress(state) {
       <div class="field"><label>Your name</label>
         <input id="set-name" value="${escapeHtml(state.studentName)}" />
       </div>
+      <div class="field">
+        <label>Claude API key (Anthropic)</label>
+        <input id="set-apikey" type="password" placeholder="sk-ant-..." value="${escapeHtml(state.anthropicApiKey || "")}" autocomplete="off" />
+      </div>
+      <label class="task" style="margin-bottom:12px">
+        <input type="checkbox" id="set-prefer-ai" ${state.preferAiQuestions !== false ? "checked" : ""} />
+        <div>
+          <div class="task-title">Use Claude for new drills</div>
+          <div class="task-meta">Off = local templates only. Key stays on this phone.</div>
+        </div>
+      </label>
       <button class="btn btn-ghost" id="save-settings">Save settings</button>
+      <p class="muted" style="margin:10px 0 0">Get a key at console.anthropic.com · personal/family use only (don’t share the APK publicly with your key inside).</p>
     </div>
 
     <div class="card">
@@ -715,12 +786,20 @@ function bindProgress(state) {
       const examId = document.getElementById("set-exam").value;
       const examDate = document.getElementById("set-date").value;
       const studentName = document.getElementById("set-name").value.trim();
+      const anthropicApiKey = document.getElementById("set-apikey").value.trim();
+      const preferAiQuestions = document.getElementById("set-prefer-ai").checked;
       if (examId !== state.examId) store.switchExam(examId);
       store.setState({
         examDate,
         studentName: studentName || state.studentName,
+        anthropicApiKey,
+        preferAiQuestions,
       });
-      toast("Settings saved");
+      toast(
+        anthropicApiKey.startsWith("sk-ant-")
+          ? "Saved · Claude ready for drills"
+          : "Saved · local generators only"
+      );
     };
   }
   const unlock = document.getElementById("mentor-unlock");

@@ -43,6 +43,20 @@ function save(state) {
 
 export function getState() {
   const s = loadRaw();
+  // migrate older local saves
+  if (Array.isArray(s.syllabus)) {
+    s.syllabus = s.syllabus.map((t) => ({
+      masteryPassed: false,
+      lastMockPct: null,
+      ...t,
+      // if somehow already "done" without mastery, demote
+      status: t.status === "done" && !t.masteryPassed ? "learning" : t.status,
+      confidence:
+        t.status === "done" && !t.masteryPassed
+          ? Math.min(t.confidence ?? 0, 2)
+          : t.confidence ?? 0,
+    }));
+  }
   return ensureToday(s);
 }
 
@@ -215,19 +229,64 @@ export function commitToday() {
   });
 }
 
+/**
+ * Mastery rule: status "done" is allowed ONLY if masteryPassed === true
+ * (cleared a tough topic mock at the required score).
+ */
 export function setTopicProgress(topicId, { status, confidence }) {
   return updateState((s) => ({
     ...s,
-    syllabus: s.syllabus.map((t) =>
-      t.id === topicId
-        ? {
-            ...t,
-            status: status ?? t.status,
-            confidence: confidence ?? t.confidence,
-          }
-        : t
-    ),
+    syllabus: s.syllabus.map((t) => {
+      if (t.id !== topicId) return t;
+      let nextStatus = status ?? t.status;
+      let nextConf = confidence ?? t.confidence;
+      if (nextStatus === "done" && !t.masteryPassed) {
+        // Block fake mastery — keep learning/weak instead
+        nextStatus = t.status === "done" ? "learning" : t.status;
+        if (nextStatus === "todo") nextStatus = "learning";
+        nextConf = Math.min(nextConf, 2);
+      }
+      if (t.masteryPassed && nextStatus === "done") {
+        nextConf = 3;
+      }
+      return {
+        ...t,
+        status: nextStatus,
+        confidence: nextConf,
+      };
+    }),
   }));
+}
+
+/** Pass tough topic mock (≥80%) → topic can be marked done */
+export function recordTopicMastery(topicId, { correct, total }) {
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  const passed = pct >= 80;
+  return updateState((s) => ({
+    ...s,
+    syllabus: s.syllabus.map((t) => {
+      if (t.id !== topicId) return t;
+      if (!passed) {
+        return {
+          ...t,
+          status: "weak",
+          confidence: Math.min(t.confidence, 1),
+          lastMockPct: pct,
+        };
+      }
+      return {
+        ...t,
+        masteryPassed: true,
+        status: "done",
+        confidence: 3,
+        lastMockPct: pct,
+      };
+    }),
+  }));
+}
+
+export function canMarkDone(topic) {
+  return !!topic?.masteryPassed;
 }
 
 export function recordPractice({ attempted, correct, wrongItems }) {

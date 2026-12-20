@@ -81,6 +81,8 @@ function pack(subject, topics) {
     subject,
     status: "todo", // todo | learning | weak | done
     confidence: 0, // 0-3
+    masteryPassed: false, // done only after tough topic mock ≥80%
+    lastMockPct: null,
   }));
 }
 

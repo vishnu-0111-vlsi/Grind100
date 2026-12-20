@@ -1,11 +1,15 @@
 import { EXAMS, examById } from "./data/exams.js";
-import { questionsForTopics, questionsBySubject } from "./data/questions.js";
+import {
+  questionsForTopics,
+  questionsBySubject,
+  generateTopicMock,
+} from "./data/questions.js";
 import * as store from "./lib/store.js";
 
 const app = document.getElementById("app");
 let route = "today";
 let mentorUnlocked = false;
-let practiceSession = null; // { items, index, answers }
+let practiceSession = null; // { items, index, answers, mode, topicId }
 let toastTimer;
 
 function toast(msg) {
@@ -241,7 +245,10 @@ function renderSyllabus(state) {
       <h1 style="font-size:22px">Syllabus</h1>
       <span class="muted">${examById(state.examId).short}</span>
     </div>
-    <p class="muted" style="margin-top:0">Mark topics as you go. Weak topics feed tomorrow's plan.</p>
+    <p class="muted" style="margin-top:0">
+      Track learning here. <b style="color:var(--green)">Done / Mastered</b> unlocks only after you pass a
+      <b>Tough topic mock (≥80%)</b> — you cannot mark it done by hand.
+    </p>
     ${subjects
       .map((sub) => {
         const topics = state.syllabus.filter((t) => t.subject === sub);
@@ -252,33 +259,33 @@ function renderSyllabus(state) {
             ${topics
               .map((t) => {
                 const pct = Math.round((t.confidence / 3) * 100);
+                const statusOpts = t.masteryPassed
+                  ? ["todo", "learning", "weak", "done"]
+                  : ["todo", "learning", "weak"];
                 return `
                 <div class="topic" data-topic="${t.id}">
                   <div class="row">
                     <div>
                       <div style="font-weight:600">${escapeHtml(t.name)}</div>
-                      <div class="muted" style="font-size:12px;margin-top:2px">${labelStatus(t.status)} · confidence ${t.confidence}/3</div>
+                      <div class="muted" style="font-size:12px;margin-top:2px">
+                        ${labelStatus(t.status)} · conf ${t.confidence}/3
+                        ${t.masteryPassed ? " · mock cleared" : " · mock locked"}
+                        ${t.lastMockPct != null ? ` · last ${t.lastMockPct}%` : ""}
+                      </div>
                     </div>
-                    <span class="badge">${t.status}</span>
+                    <span class="badge">${t.masteryPassed ? "mastered" : t.status}</span>
                   </div>
                   <div class="bar"><i style="width:${pct}%"></i></div>
                   <div class="row">
                     <select data-status="${t.id}">
-                      ${["todo", "learning", "weak", "done"]
+                      ${statusOpts
                         .map(
                           (s) =>
                             `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`
                         )
                         .join("")}
                     </select>
-                    <select data-conf="${t.id}">
-                      ${[0, 1, 2, 3]
-                        .map(
-                          (c) =>
-                            `<option value="${c}" ${t.confidence === c ? "selected" : ""}>${c}/3</option>`
-                        )
-                        .join("")}
-                    </select>
+                    <button class="btn btn-ghost btn-sm" data-tough="${t.id}">Tough mock</button>
                   </div>
                 </div>`;
               })
@@ -304,15 +311,30 @@ function labelStatus(s) {
 function bindSyllabus() {
   document.querySelectorAll("[data-status]").forEach((el) => {
     el.onchange = () => {
+      const topic = store.getState().syllabus.find((t) => t.id === el.dataset.status);
+      if (el.value === "done" && !topic?.masteryPassed) {
+        toast("Pass Tough mock (≥80%) to mark done");
+        el.value = topic?.status || "learning";
+        return;
+      }
       store.setTopicProgress(el.dataset.status, { status: el.value });
       toast("Syllabus updated");
     };
   });
-  document.querySelectorAll("[data-conf]").forEach((el) => {
-    el.onchange = () => {
-      const confidence = Number(el.value);
-      const status = confidence >= 3 ? "done" : confidence === 0 ? undefined : "learning";
-      store.setTopicProgress(el.dataset.conf, { confidence, status });
+  document.querySelectorAll("[data-tough]").forEach((btn) => {
+    btn.onclick = () => {
+      const topicId = btn.dataset.tough;
+      const items = generateTopicMock(topicId, 10);
+      practiceSession = {
+        items,
+        index: 0,
+        answers: [],
+        mode: "mastery",
+        topicId,
+      };
+      route = "practice";
+      toast("Tough mock · need 80% to master this topic");
+      render();
     };
   });
 }
@@ -322,23 +344,28 @@ function renderPractice(state) {
   if (practiceSession) return renderPracticeActive(practiceSession);
 
   const weak = state.syllabus.filter((t) => t.status === "weak" || t.confidence <= 1);
+  const locked = state.syllabus.filter((t) => !t.masteryPassed);
   return `
   <section class="screen">
     <div class="topbar"><h1 style="font-size:22px">Practice</h1></div>
-    <p class="muted">Short timed-feel drills. Wrong answers go to Error Vault automatically.</p>
+    <p class="muted">
+      Each drill generates <b>new questions</b> (fresh numbers / shuffled items).
+      Wrong answers go to Error Vault. To mark a syllabus topic <b>done</b>, clear its Tough mock from Syllabus (≥80%).
+    </p>
     <div class="card">
       <h2>Quick drill</h2>
       <div class="stack">
-        <button class="btn btn-primary" id="drill-weak">10 Q · weak topics</button>
-        <button class="btn btn-ghost" id="drill-quant">10 Q · Quant / Maths</button>
-        <button class="btn btn-ghost" id="drill-reason">10 Q · Reasoning</button>
-        <button class="btn btn-ghost" id="drill-eng">10 Q · English</button>
-        <button class="btn btn-ghost" id="drill-ga">10 Q · GA / GK</button>
+        <button class="btn btn-primary" id="drill-weak">10 Q · weak topics (new set)</button>
+        <button class="btn btn-ghost" id="drill-quant">10 Q · Quant / Maths (new set)</button>
+        <button class="btn btn-ghost" id="drill-reason">10 Q · Reasoning (new set)</button>
+        <button class="btn btn-ghost" id="drill-eng">10 Q · English (new set)</button>
+        <button class="btn btn-ghost" id="drill-ga">10 Q · GA / GK (new set)</button>
       </div>
       <p class="muted" style="margin:12px 0 0">
         Today: ${state.today.practiceToday?.attempted || 0} attempted ·
         ${state.today.practiceToday?.correct || 0} correct
-        ${weak.length ? `· ${weak.length} weak topics in focus` : ""}
+        ${weak.length ? `· ${weak.length} weak topics` : ""}
+        · ${locked.length} topics still need tough-mock mastery
       </p>
     </div>
   </section>`;
@@ -351,12 +378,24 @@ function renderPracticeActive(session) {
   const done = i >= session.items.length;
   if (done) {
     const correct = session.answers.filter((a, idx) => a === session.items[idx].answer).length;
+    const total = session.items.length;
+    const pct = Math.round((correct / total) * 100);
+    const isMastery = session.mode === "mastery";
+    let masteryMsg = "";
+    if (isMastery) {
+      const topic = store.getState().syllabus.find((t) => t.id === session.topicId);
+      masteryMsg =
+        pct >= 80
+          ? `<p style="color:var(--green);font-weight:700">Mastery unlocked for ${escapeHtml(topic?.name || "topic")}. It is now Done.</p>`
+          : `<p style="color:var(--danger);font-weight:700">Need 80%+. You scored ${pct}%. Topic stays locked (marked weak).</p>`;
+    }
     return `
     <section class="screen">
       <div class="card">
-        <h2>Drill complete</h2>
-        <p class="muted">Score: <b style="color:var(--green)">${correct}/${session.items.length}</b></p>
-        <button class="btn btn-primary" id="practice-back">Back to Practice</button>
+        <h2>${isMastery ? "Tough mock complete" : "Drill complete"}</h2>
+        <p class="muted">Score: <b style="color:var(--green)">${correct}/${total}</b> (${pct}%)</p>
+        ${masteryMsg}
+        <button class="btn btn-primary" id="practice-back">${isMastery ? "Back to Syllabus" : "Back to Practice"}</button>
       </div>
     </section>`;
   }
@@ -391,12 +430,12 @@ function renderPracticeActive(session) {
   </section>`;
 }
 
-function startDrill(items) {
+function startDrill(items, extra = {}) {
   if (!items.length) {
     toast("No questions available");
     return;
   }
-  practiceSession = { items, index: 0, answers: [] };
+  practiceSession = { items, index: 0, answers: [], mode: "drill", ...extra };
   render();
 }
 
@@ -425,10 +464,31 @@ function bindPractice(state) {
     render();
   };
   const back = document.getElementById("practice-back");
-  if (back) back.onclick = () => {
-    practiceSession = null;
-    render();
-  };
+  if (back) {
+    back.onclick = () => {
+      const wasMastery = practiceSession?.mode === "mastery";
+      practiceSession = null;
+      route = wasMastery ? "syllabus" : "practice";
+      render();
+    };
+  }
+
+  // Auto-apply mastery when completion screen first shows
+  if (
+    practiceSession &&
+    practiceSession.mode === "mastery" &&
+    practiceSession.index >= practiceSession.items.length &&
+    !practiceSession._masteryApplied
+  ) {
+    practiceSession._masteryApplied = true;
+    const correct = practiceSession.answers.filter(
+      (a, idx) => a === practiceSession.items[idx].answer
+    ).length;
+    store.recordTopicMastery(practiceSession.topicId, {
+      correct,
+      total: practiceSession.items.length,
+    });
+  }
 
   document.querySelectorAll("[data-ans]").forEach((btn) => {
     btn.onclick = () => {
